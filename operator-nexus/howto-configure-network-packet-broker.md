@@ -131,7 +131,7 @@ az networkfabric tap show --name <tap-name> --resource-group <rg-name> --fabric-
 
 > [!NOTE]
 > All destination name values in the TAP must be unique (case-insensitive) within a single NetworkTap and across all NetworkTaps associated with the same NPB. Duplicate names cause PUT, Enable, and Resync operations to fail.
-> Duplicates that predate validation may exist that also block these operations until you disable the affected tap, rename its destination to a unique name using a PATCH operation, and re-enable it. The error given in this case lists all affected taps in the fabric.
+> Duplicates that predate validation might exist. These duplicates block these operations until you disable the affected tap, rename its destination to a unique name by using a PATCH operation, and re-enable it. The error message lists all affected taps in the fabric.
 
 ## Step 4: Enable or disable a network TAP
 
