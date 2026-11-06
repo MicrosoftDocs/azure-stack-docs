@@ -74,9 +74,6 @@ A **neighbor group** defines **destinations** for the traffic that a TAP forward
 * You can also use IP addresses behind Azure Load Balancer as destinations, but traffic goes directly to the specified addresses.
 * Grouping multiple destinations simplifies configuration.
 
-> [!NOTE]
-> All destination name values must be unique (case-insensitive) within a single NetworkTap and across all NetworkTaps associated with the same NPB. Duplicate names cause PUT, Enable, and Resync operations to fail.
-
 **CLI examples:**
 
 ```AzCLI
@@ -132,6 +129,9 @@ az networkfabric tap delete --name <tap-name> --resource-group <rg-name> --fabri
 az networkfabric tap show --name <tap-name> --resource-group <rg-name> --fabric-name <fabric-name>
 ```
 
+> [!NOTE]
+> All destination name values in the TAP must be unique (case-insensitive) within a single NetworkTap and across all NetworkTaps associated with the same NPB. Duplicate names cause PUT, Enable, and Resync operations to fail.
+> Duplicates that predate validation may exist that also block these operations until you disable the affected tap, rename its destination to a unique name using a PATCH operation, and re-enable it. The error given in this case lists all affected taps in the fabric.
 
 ## Step 4: Enable or disable a network TAP
 
