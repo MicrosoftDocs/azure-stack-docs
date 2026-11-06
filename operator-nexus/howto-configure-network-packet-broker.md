@@ -5,7 +5,7 @@ author: dougbristow
 ms.author: dbristow
 ms.service: azure-operator-nexus
 ms.topic: how-to
-ms.date: 07/09/2026
+ms.date: 11/06/2026
 ms.custom: template-how-to, devx-track-Azurecli
 ---
 
@@ -178,6 +178,14 @@ az networkfabric tap update-admin-state \
 | Network tap creation failed as the Administrative state is Enabled in the request payload     | Fix the request payload and retry the operation.                             |
 | Network tap creation failed as the network fabric resource is in Administrative locked state. | Remove the lock on fabric before proceeding with the tap creation operation. |
 
+### ErrorCode: ResourceCreationFailed
+
+| Error Message | User Action |
+| ------------- | ----------- |
+| Destination names on network tap '\<tap-id>' are already used by other network taps in the same Network Fabric: '\<name>' is already used by network tap '\<other-tap-id>'. Destination names must be unique across all network taps within a Network Fabric. Please choose unique destination names and retry. | Use a destination name that no other network tap in the fabric uses, and retry the operation. Names are compared case-insensitively. |
+| Network tap '\<tap-id>' has duplicate destination names (\<name>, ...). Destination names within a network tap must be unique. Please correct the destination names and retry. | Make sure each destination name appears only once in the network tap, and retry the operation. |
+| Destination name '\<name>' referred in taps (\<tap-id>, ...) is not usable. Kindly rename these to unique names before progressing for other operations. If the network taps are enabled, disable the network taps so that renaming is allowed. | Use a different destination name. A name reported as not usable can't be reused. To unblock the listed taps, rename the destination on each of them to a unique name. Disable any enabled taps before renaming, and re-enable them afterward. |
+
 ### ErrorCode: ResourcePatchValidateFailed
 
 | Error Message                                                                                      | User Action                                                          |
@@ -187,6 +195,16 @@ az networkfabric tap update-admin-state \
 | Network tap patch failed as the request payload did not satisfy the patch schema                    | Fix the request following the error message and retry the operation. |
 | Network tap DOWNGRADE patch failed as the request payload did not satisfy the patch schema          | Fix the request following the error message and retry the operation. |
 | Network tap patch failed as the API request is not valid                                            | Fix the request following the error message and retry the operation. |
+
+### ErrorCode: ResourcePatchFailed
+
+| Error Message | User Action |
+| ------------- | ----------- |
+| Destination names on network tap '\<tap-id>' are already used by other network taps in the same Network Fabric: '\<name>' is already used by network tap '\<other-tap-id>'. Destination names must be unique across all network taps within a Network Fabric. Please choose unique destination names and retry. | Use a destination name that no other network tap in the fabric uses, and retry the operation. Names are compared case-insensitively. |
+| Network tap '\<tap-id>' has duplicate destination names (\<name>, ...). Destination names within a network tap must be unique. Please correct the destination names and retry. | Make sure each destination name appears only once in the network tap, and retry the operation. |
+| Destination name '\<name>' referred in taps (\<tap-id>, ...) is not usable. Kindly rename these to unique names before progressing for other operations. If the network taps are enabled, disable the network taps so that renaming is allowed. | Rename the destination to a unique name on every network tap listed in the message. Disable any enabled taps before renaming, and re-enable them afterward. A name reported as not usable can't be reused. |
+| Cannot remove the existing destinations '\<name>,...' from a network tap '\<tap-id>' since it is in an Enabled state. | Disable the network tap, update its destinations, and then re-enable it. Renaming a destination counts as removing the old name. |
+| Failed to get information for resource \<resource-id>. | Retry the operation. If the error persists, contact Microsoft support. |
 
 ### ErrorCode: ResourceDeletionValidateFailed
 
@@ -199,6 +217,14 @@ az networkfabric tap update-admin-state \
 | Error Message                                                                | User Action                                                                        |
 | ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
 | Network tap POST action failed as the action is not supported for Network tap | Check if the POST action is allowed on the tap resource for the given API-version. |
+| Destination name '\<name>' referred in taps (\<tap-id>, ...) is not usable. Kindly rename these to unique names before progressing for other operations. If the network taps are enabled, disable the network taps so that renaming is allowed. | Rename the destination to a unique name on every network tap listed in the message, and retry the Enable or Resync operation. Disable any enabled taps before renaming, and re-enable them afterward. A name reported as not usable can't be reused. |
+| Destination names on network tap '\<tap-id>' are already used by other network taps in the same Network Fabric: '\<name>' is already used by network tap '\<other-tap-id>'. Destination names must be unique across all network taps within a Network Fabric. Please choose unique destination names and retry. | Rename the conflicting destination on the network tap to a unique name, and retry the Enable or Resync operation. If the tap is enabled, disable it before renaming. |
+| Network tap '\<tap-id>' has duplicate destination names (\<name>, ...). Destination names within a network tap must be unique. Please correct the destination names and retry. | Make sure each destination name appears only once in the network tap, and retry the Enable or Resync operation. If the tap is enabled, disable it before renaming. |
+
+> [!NOTE]
+> If a request breaks more than one destination name rule, the error message combines the messages, separated by semicolons. Fix every listed issue before you retry.
+>
+> If two network tap operations run at the same time, the destination name check can instead fail the operation after it's accepted. In that case, the same message is returned in the operation result with error code `BadRequest`.
 
 
 ### Other error codes
