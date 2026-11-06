@@ -73,7 +73,7 @@ Static match conditions define fixed parameters for filtering traffic. Supported
 | Destination port   | Ports 1–65535 or port groups            |
 
 > [!NOTE]
-> - All destination name values must be unique (case-insensitive) within a single NetworkTap and across all NetworkTaps associated with the same NPB. Duplicate names cause PUT, Enable, and Resync operations to fail. Duplicates that predate validation may exist that also block these operations until you disable the affected tap, rename its destination to a unique name using a PATCH operation, and re-enable it. The error given in this case lists all affected taps in the fabric.
+> - All destination name values must be unique (case-insensitive) within a single NetworkTap and across all NetworkTaps associated with the same NPB. Duplicate names cause PUT, Enable, and Resync operations to fail. Duplicates that predate validation might exist that also block these operations until you disable the affected tap, rename its destination to a unique name by using a PATCH operation, and re-enable it. The error given in this case lists all affected taps in the fabric.
 > - IPv4 prefixes in `ipPrefixValues` must be in canonical dotted-decimal form with **no leading zeros** (for example, `10.10.10.0/24`, not `010.10.10.0/24`). Non-canonical IPv4 literals are rejected with a 400 error.
 
 ### Example – VLAN and IP match (IPv4)
