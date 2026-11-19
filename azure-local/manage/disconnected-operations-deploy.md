@@ -657,6 +657,18 @@ For a code example, see [Known issues](./disconnected-operations-known-issues.md
 
 After you create the Key Vault, wait 5 minutes before you continue with the next portal deployment step.
 
+## Review Azure Local update platform expansion packs
+
+In some cases - there might be security fixes or hotfixes to Azure Local that is shipped after the control plane monthly release. 
+Always review if there are newer Azure Local updates available that should be installed prior to deploying Azure Local instances.
+
+Follow these steps:
+1. Access the Azure portal from a browser of your choice.
+1. Navigate to your Azure Local disconnected operations instance
+1. Navigate to Platform expansion packs
+1. Look for the name 'azure-local-platform' and compatible with version matching your control plane version
+1. Download the expansion pack and install it using the steps in [Manage platform expansion packs for disconnected operations](../manage/disconnected-operations-platform-expansion-packs.md).  
+
 ## Deploy the management cluster (first Azure Local instance)
 
 With the control plane deployed and configured - you can complete the management cluster by deploying Azure Local using your local control plane.
