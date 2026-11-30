@@ -1,11 +1,11 @@
 ---
 title: Include for Remove-AzureRmAccount 
 description: An include file that explains how to run Remove-AzureRmAccount.
-author: sethmanheim
+author: scompton1045
 
 ms.topic: include
 ms.date: 08/13/2019
-ms.author: sethm
+ms.author: scompton
 ms.reviewer: avishwan
 ms.lastreviewed: 09/17/2019
 ---

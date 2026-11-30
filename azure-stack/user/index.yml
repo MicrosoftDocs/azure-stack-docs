@@ -8,8 +8,8 @@ metadata:
   description: Azure Stack Hub is a hybrid cloud platform that lets you use Azure services from your company's or service provider's datacenter.
   ms.service: azure-stack
   ms.topic: landing-page
-  author: sethmanheim
-  ms.author: sethm
+  author: scompton1045
+  ms.author: scompton
   ms.date: 08/12/2025
 
 # linkListType: architecture | concept | deploy | download | get-started | how-to-guide | learn | overview | quickstart | reference | sample | tutorial | video | whats-new

@@ -2,8 +2,8 @@
 title: Disconnected operations for Azure Local overview
 description: Learn how to use disconnected operations to deploy and manage Azure Local. Build secure, compliant private clouds for remote or sovereign environments.
 ms.topic: overview
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.date: 02/23/2026
 ai-usage: ai-assisted
 ms.subservice: hyperconverged
@@ -63,7 +63,7 @@ To be eligible to procure disconnected operations, you must meet the following c
 
 - **Operational and technical prerequisites**: Your organization must have staff that can deploy and operate disconnected operations or work with a preferred partner to deploy and operate disconnected operations on your behalf. You must identify workloads and application requirements for what you deploy and operate disconnected.
 
-- **Hardware**: Disconnected operations support Premier Solutions for Azure Local. You must bring your own Azure Local hardware and deploy a dedicated management cluster. For supported configurations, see the [Azure Local solutions catalog](https://azurestackhcisolutions.azure.microsoft.com/#/catalog) and [Management cluster hardware requirements](./disconnected-operations-control-plane-appliance.md).
+- **Hardware**: Disconnected operations require premier solutions for Azure Local to be supported. You must bring your own Azure Local hardware and deploy a dedicated management cluster. For supported configurations, see the [Azure Local solutions catalog](https://azurestackhcisolutions.azure.microsoft.com/#/catalog) and [Management cluster hardware requirements](./disconnected-operations-control-plane-appliance.md).
 
 
 ## Get started

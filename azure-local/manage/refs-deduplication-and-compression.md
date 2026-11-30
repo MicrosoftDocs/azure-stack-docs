@@ -1,8 +1,8 @@
 ---
 title: Optimize storage with ReFS deduplication in Azure Local
 description: Learn how to use ReFS deduplication in Azure Local to optimize storage.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.date: 05/14/2026
 ms.subservice: hyperconverged

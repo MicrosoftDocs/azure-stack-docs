@@ -3,8 +3,8 @@ metadata:
   title: Azure Local VMs Enabled by Azure Arc FAQ 
   description: This article provides answers to questions related to Azure Local VM management.
   ms.topic: faq
-  author: ronmiab
-  ms.author: robess
+  author: scompton1045
+  ms.author: scompton
   ms.service: azure-local
   ms.date: 06/29/2026
   ms.subservice: hyperconverged

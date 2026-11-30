@@ -2,8 +2,8 @@
 title: Use Azure PowerShell for Disconnected Operations on Azure Local
 description:  Learn how to use Azure PowerShell for disconnected operations on Azure Local.
 ms.topic: how-to
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.date: 04/05/2026
 ms.reviewer: haraldfianbakken
 ms.subservice: hyperconverged

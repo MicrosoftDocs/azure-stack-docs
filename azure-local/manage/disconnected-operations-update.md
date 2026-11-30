@@ -2,8 +2,8 @@
 title: Apply updates for Azure Local disconnected operations
 description: Learn how to update disconnected operations for Azure Local.
 ms.topic: how-to
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.date: 10/07/2026
 ms.reviewer: haraldfianbakken
 ms.subservice: hyperconverged

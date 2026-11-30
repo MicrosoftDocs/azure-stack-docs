@@ -1,8 +1,8 @@
 ---
 title: Use Azure Local Environment Checker to assess deployment readiness for Azure Local.
 description: How to use the Environment Checker to assess if your environment is ready for deploying Azure Local.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.service: azure-local
 ms.date: 05/05/2026

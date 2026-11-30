@@ -1,10 +1,10 @@
 ---
 title: Release Notes for Disconnected Operations for Azure Local
 description: Read about the known issues and fixed issues for disconnected operations for Azure Local.
-author: ronmiab
+author: scompton1045
 ms.topic: concept-article
 ms.date: 10/26/2026
-ms.author: robess
+ms.author: scompton
 ms.reviewer: haraldfianbakken
 ai-usage: ai-assisted
 ---

@@ -1,10 +1,10 @@
 ---
 title:  Security updates for Azure Local
 description: Security updates for Azure Local.
-author: ronmiab
+author: scompton1045
 ms.topic: release-notes
 ms.date: 11/19/2026
-ms.author: robess
+ms.author: scompton
 ms.subservice: hyperconverged
 ---
 

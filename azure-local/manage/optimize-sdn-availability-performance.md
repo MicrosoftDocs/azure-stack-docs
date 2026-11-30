@@ -1,10 +1,10 @@
 ---
 title: Optimize SDN Availability and Performance
 description: Learn how to improve availability and optimize performance for Software Defined Networking (SDN) deployments in Azure Local. 
-author: ronmiab
+author: scompton1045
 ms.topic: how-to
 ms.date: 11/03/2026
-ms.author: robess
+ms.author: scompton
 ms.service: azure-local
 ms.subservice: hyperconverged
 ---

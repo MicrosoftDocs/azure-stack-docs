@@ -2,8 +2,8 @@
 title: Enhanced management of Azure Local from Azure
 description: Learn how to use enhanced Azure management for Azure Local. This enhanced management is enabled via Managed Identity created for your Azure Local.
 ms.topic: concept-article
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.date: 06/29/2026
 ms.subservice: hyperconverged
 ---

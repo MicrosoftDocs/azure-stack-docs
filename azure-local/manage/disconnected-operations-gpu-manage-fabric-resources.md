@@ -1,8 +1,8 @@
 ---
 title: Manage GPU Fabric Resources in Azure Local disconnected operations (preview)
 description: Learn how to manage GPU fabric resources by using the local Azure portal in Azure Local disconnected operations (preview).
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.date: 11/09/2026
 ms.service: azure-local

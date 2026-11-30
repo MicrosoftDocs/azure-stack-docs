@@ -2,8 +2,8 @@
 title: Deploy Disconnected Operations for Azure Local 
 description: Learn how to deploy disconnected operations for Azure Local in your datacenter 
 ms.topic: how-to
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.date: 10/19/2026
 ms.reviewer: haraldfianbakken
 ms.subservice: hyperconverged
@@ -66,7 +66,7 @@ Before you deploy Azure Local with disconnected operations, you need the followi
 
 ## Deployment sequence  
 
-Deploy Azure Local with disconnected operations on non-premier hardware stock keeping units (SKUs). For more information, see [Azure Local Catalog](https://azurelocalsolutions.azure.microsoft.com/).
+Deploy Azure Local with disconnected operations on premier hardware stock keeping units (SKUs). For more information, see [Azure Local Catalog](https://azurelocalsolutions.azure.microsoft.com/).
 
 You deploy and configure Azure Local with disconnected operations in multiple steps. The following image shows the overall journey, including post-deployment.
 
@@ -656,6 +656,18 @@ Create the Azure Key Vault before you deploy Azure Local to avoid long deploymen
 For a code example, see [Known issues](./disconnected-operations-known-issues.md).
 
 After you create the Key Vault, wait 5 minutes before you continue with the next portal deployment step.
+
+## Review Azure Local update platform expansion packs
+
+In some cases - there might be security fixes or hotfixes to Azure Local that is shipped after the control plane monthly release. 
+Always review if there are newer Azure Local updates available that should be installed prior to deploying Azure Local instances.
+
+Follow these steps:
+1. Access the Azure portal from a browser of your choice.
+1. Navigate to your Azure Local disconnected operations instance
+1. Navigate to Platform expansion packs
+1. Look for the name 'azure-local-platform' and compatible with version matching your control plane version
+1. Download the expansion pack and install it using the steps in [Manage platform expansion packs for disconnected operations](../manage/disconnected-operations-platform-expansion-packs.md).  
 
 ## Deploy the management cluster (first Azure Local instance)
 

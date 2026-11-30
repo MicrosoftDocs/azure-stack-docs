@@ -1,10 +1,10 @@
 ---
 title: Physical Network Requirements for Azure Local Disaggregated Deployments
 description: Learn about physical network requirements for Azure Local disaggregated deployments, including network switches, to ensure optimal performance.
-author: alkohli
+author: scompton1045
 ms.topic: concept-article
 ms.date: 04/09/2026
-ms.author: cedward
+ms.author: scompton
 ms.reviewer: cedward
 ms.subservice: hyperconverged
 ---

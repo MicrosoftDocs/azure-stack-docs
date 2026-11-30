@@ -1,8 +1,8 @@
 ---
 title: Billing for Disconnected Operations for Azure Local
 description: Learn how disconnected operation for Azure Local is billed.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.reviewer: lihou
 ms.date: 02/23/2026
 ms.topic: concept-article
