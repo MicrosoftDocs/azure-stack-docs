@@ -2,8 +2,8 @@
 title: iSCSI 6-NIC disaggregated pattern
 description: Plan to deploy an Azure Local disaggregated cluster using the iSCSI 6-NIC dedicated-path SAN pattern.
 ms.topic: how-to
-author: alkohli
-ms.author: cedward
+author: scompton1045
+ms.author: scompton
 ms.reviewer: alkohli
 ms.service: azure-local
 ms.date: 06/11/2026
