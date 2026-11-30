@@ -1,8 +1,8 @@
 ---
 title: Manage GPU Fabric Resources in Azure Local (preview)
 description: Learn how to monitor and manage GPU fabric resources in Azure Local clusters by using the Azure portal (preview).
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.date: 10/08/2026
 ms.service: azure-local

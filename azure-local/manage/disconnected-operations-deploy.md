@@ -2,8 +2,8 @@
 title: Deploy Disconnected Operations for Azure Local 
 description: Learn how to deploy disconnected operations for Azure Local in your datacenter 
 ms.topic: how-to
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.date: 10/19/2026
 ms.reviewer: haraldfianbakken
 ms.subservice: hyperconverged

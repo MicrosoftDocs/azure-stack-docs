@@ -1,8 +1,8 @@
 ---
 title: Monitor a single Azure Local, version 23H2 system with Insights
 description: Enable logging and monitoring capabilities to monitor a single Azure Local, version 23H2 system using Insights.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.reviewer: saniyaislam
 ms.topic: how-to
 ms.service: azure-local

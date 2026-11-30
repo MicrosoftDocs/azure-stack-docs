@@ -1,8 +1,8 @@
 ---
 title: Attach a GPU to a Linux VM in Azure Local
 description: How to use a GPU with AI workloads running in an Ubuntu Linux VM on Azure Local.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.service: azure-local
 ms.date: 03/28/2025

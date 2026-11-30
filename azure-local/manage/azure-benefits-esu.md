@@ -1,8 +1,8 @@
 ---
 title: Extended Security Updates on Azure Local
 description: Learn how to get extended security updates (ESUs) on Azure Local.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.topic: overview
 ms.reviewer: jlei
 ms.date: 06/29/2026

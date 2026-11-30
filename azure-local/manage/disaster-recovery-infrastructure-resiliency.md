@@ -2,8 +2,8 @@
 title: Infrastructure Resiliency for Azure Local
 description: Infrastructure resiliency considerations for Azure Local.
 ms.topic: concept-article
-author: sipastak
-ms.author: sipastak
+author: scompton1045
+ms.author: scompton
 ms.date: 09/12/2025
 ms.subservice: hyperconverged
 ---

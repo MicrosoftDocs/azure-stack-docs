@@ -1,10 +1,10 @@
 ---
 title: Monitor Disconnected Operations on Azure Local With Grafana
 description: Set up point-in-time monitoring for disconnected operations on Azure Local to ensure system reliability and performance.
-author: amdeocha
+author: scompton1045
 ms.topic: concept-article
 ms.date: 08/17/2026
-ms.author: amdeocha
+ms.author: scompton
 ms.reviewer: robess
 ms.service: azure-local
 ms.subservice: hyperconverged

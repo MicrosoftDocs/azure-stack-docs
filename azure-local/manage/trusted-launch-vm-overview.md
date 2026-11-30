@@ -2,8 +2,8 @@
 title: Overview for Trusted launch for Azure Local VMs enabled by Azure Arc
 description: Learn about Trusted launch for Azure Local VMs enabled by Azure Arc.
 ms.topic: concept-article
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.service: azure-local
 ms.date: 09/14/2026
 ---

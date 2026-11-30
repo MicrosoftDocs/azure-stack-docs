@@ -2,8 +2,8 @@
 title: Monitor at scale using the Azure Local overview and All systems page
 description: Learn to monitor your Azure Local using dashboards in Azure portal. You can view the status of Azure Local as charts or lists.
 ms.topic: how-to
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.date: 06/29/2026
 ms.custom: sfi-image-nochange
 ms.subservice: hyperconverged

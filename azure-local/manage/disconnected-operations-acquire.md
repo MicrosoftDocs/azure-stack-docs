@@ -2,8 +2,8 @@
 title: Acquire Disconnected Operations for Azure Local
 description: Learn how to set up disconnected operations for Azure Local. Create a resource in the Azure portal and download the necessary files.
 ms.topic: how-to
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.date: 09/01/2026
 ms.reviewer: haraldfianbakken
 ai-usage: ai-assisted

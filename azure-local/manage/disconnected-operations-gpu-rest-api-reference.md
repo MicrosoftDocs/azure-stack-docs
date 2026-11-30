@@ -1,8 +1,8 @@
 ---
 title: REST APIs for GPU Management in Azure Local disconnected operations (Preview)
 description: Learn how to use REST APIs to discover GPUs, view GPU capabilities and inventory, and configure GPU partitioning in Azure Local disconnected operations. (preview).
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.reviewer: saniyaislam
 ms.topic: reference
 ms.service: azure-local

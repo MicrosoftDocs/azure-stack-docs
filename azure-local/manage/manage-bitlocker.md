@@ -1,8 +1,8 @@
 ---
 title: Manage BitLocker encryption on Azure Local, version 23H2
 description: Learn how to manage BitLocker encryption on your Azure Local, version 23H2 system.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.service: azure-local
 ms.date: 4/22/2026

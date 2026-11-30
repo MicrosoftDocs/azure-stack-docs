@@ -2,8 +2,8 @@
 title: Prepare Ubuntu Azure Marketplace Image for Azure Local VM Deployment
 description: Learn how to prepare and export a Ubuntu Azure Marketplace VM image for use with Azure Local clusters.
 ms.topic: how-to
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.date: 09/05/2025
 ai-usage: ai-assisted
 ms.custom:

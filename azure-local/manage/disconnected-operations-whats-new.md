@@ -1,10 +1,10 @@
 ---
 title: What's new in disconnected operations
 description: What's new in disconnected operations for Azure Local, including the latest features, security, API, and resource provider updates.
-author: ronmiab
+author: scompton1045
 ms.topic: concept-article
 ms.date: 10/15/2026
-ms.author: robess
+ms.author: scompton
 ms.reviewer: haraldfianbakken
 ai-usage: ai-assisted
 ---

@@ -1,9 +1,9 @@
 ---
 title: Configure Software Load Balancer for high availability ports
 description: Learn how to configure Software Load Balancer for high availability ports.
-ms.author: robess
+ms.author: scompton
 ms.topic: how-to
-author: ronmiab
+author: scompton1045
 ms.date: 01/16/2025
 ms.subservice: hyperconverged
 ---

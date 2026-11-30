@@ -1,8 +1,8 @@
 ---
 title: Update an Azure Local instance running on disconnected operations
 description: Learn how to download and import solution update packages for an Azure Local instance running on disconnected operations.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.reviewer: arduppal
 ms.date: 11/12/2026

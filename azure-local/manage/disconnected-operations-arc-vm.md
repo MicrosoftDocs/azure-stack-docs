@@ -2,8 +2,8 @@
 title: Disconnected operations with Azure Local VMs enabled by Azure Arc
 description: Learn how to manage Azure Local VMs running disconnected.
 ms.topic: concept-article
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.date: 03/09/2026
 ms.reviewer: haraldfianbakken
 ms.subservice: hyperconverged

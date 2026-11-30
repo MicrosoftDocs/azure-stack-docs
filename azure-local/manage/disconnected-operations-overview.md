@@ -2,8 +2,8 @@
 title: Disconnected operations for Azure Local overview
 description: Learn how to use disconnected operations to deploy and manage Azure Local. Build secure, compliant private clouds for remote or sovereign environments.
 ms.topic: overview
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.date: 02/23/2026
 ai-usage: ai-assisted
 ms.subservice: hyperconverged

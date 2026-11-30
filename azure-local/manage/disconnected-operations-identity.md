@@ -2,8 +2,8 @@
 title: Plan your Identity for Disconnected Operations on Azure Local
 description: Plan and integrate your identity on disconnected operations for Azure Local.
 ms.topic: concept-article
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.date: 02/23/2026
 ms.service: azure-local
 ms.subservice: hyperconverged

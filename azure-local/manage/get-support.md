@@ -1,8 +1,8 @@
 ---
 title: Get support for Azure Local
 description: This article provides guidance on how to get support for Azure Local.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.reviewer: thoroet
 ms.date: 11/12/2026

@@ -1,8 +1,8 @@
 ---
 title: Post-Restore Rehydration Overview for Disconnected Operations for Azure Local
 description: Understand the recommended sequence, decision points, and validation checkpoints for rehydrating an Azure Local disconnected operations environment after a restore.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.date: 09/02/2026
 ms.topic: overview
 ms.service: azure-local

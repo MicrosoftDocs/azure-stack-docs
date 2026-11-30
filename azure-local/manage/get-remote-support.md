@@ -1,8 +1,8 @@
 ---
 title: Get remote support for Azure Local
 description: Learn how to get remote support for the Azure Stack HCI Operating System.
-author: sethmanheim
-ms.author: sethm
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.custom: devx-track-azurepowershell
 ms.date: 05/13/2026

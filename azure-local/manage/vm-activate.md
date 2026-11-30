@@ -1,8 +1,8 @@
 ---
 title: Activate Windows Server VMs on Azure Local
 description: This article explains the benefits of using Automatic Virtual Machine Activation and provides instructions on setting up this optional feature on Azure Local.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.date: 06/29/2026
 ms.service: azure-local
