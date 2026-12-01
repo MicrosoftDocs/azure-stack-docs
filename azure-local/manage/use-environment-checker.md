@@ -5,7 +5,7 @@ author: scompton1045
 ms.author: scompton
 ms.topic: how-to
 ms.service: azure-local
-ms.date: 05/05/2026
+ms.date: 12/01/2026
 ms.custom: sfi-image-nochange
 ms.subservice: hyperconverged
 ---
@@ -383,7 +383,7 @@ The following sample is the output from a successful run of the software validat
 
 **Sample output: Failed test**
 
-The following sample is the output from a failed run of the software validator. The output indicates that most checks passed, but one NTP server synchronization issue on V-HOST2 requires remediation, resulting in 4 out of 5 checks (80%) succeeding.
+The following sample is the output from a failed run of the software validator. The output indicates that most checks passed, but one NTP server synchronization issue on one machine requires remediation, resulting in 4 out of 5 checks (80%) succeeding.
 
    :::image type="content" source="./media/use-environment-checker/software-validator-sample-failed.png" alt-text="Screenshot of another failed report after running the software validator." lightbox="./media/use-environment-checker/software-validator-sample-failed.png":::
 
@@ -446,7 +446,7 @@ The following sample is the output from a failed run of the Active Directory val
 To remediate the blocking issues in this output, open the Active Directory tool and pass the following parameters:
 
 ```powershell
-.\AsHciADArtifactsPreCreationTool.ps1 -AsHciDeploymentUserCredential (get-credential) -AsHciOUName "OU=Hci001,DC=contoso,DC=local,DC=stbtest,DC=microsoft,DC=com" -AsHciPhysicalNodeList @("Physical Machine1", "Physical Machine2") -DomainFQDN "'contoso.local " -AsHciClusterName "s-cluster" -AsHciDeploymentPrefix "Hci001"
+.\AsHciADArtifactsPreCreationTool.ps1 -AsHciDeploymentUserCredential (get-credential) -AsHciOUName "OU=Hci001,DC=contoso,DC=local" -AsHciPhysicalNodeList @("Physical Machine1", "Physical Machine2") -DomainFQDN "contoso.local" -AsHciClusterName "s-cluster" -AsHciDeploymentPrefix "Hci001"
 ```
 
 ### [Network](#tab/network)
@@ -586,8 +586,8 @@ The information displayed on each readiness check report varies depending on the
 | Network test | Displays the result of the network test. If the test fails, it displays the results and corresponding remediations. | Network validator report |
 | **Summary** | Lists the count of successful and failed tests. Failed test results are expanded to show the failure details under **Needs Remediation**.| All reports |
 | **Remediation** | Displays only if a test fails. Provides a link to the article that provides guidance on how to remediate the issue. | All reports |
-| **Log location (contains PII)** | Provides the path where the log file is saved. The default path is:<br><br>- `$HOME\.AzStackHci\AzStackHciEnvironmentChecker.log` when you run the Environment Checker in a standalone mode.<br>- `$env:LocalRootFolderPath\MASLogs\AzStackHciEnvironmentChecker.log` (for example, `C:\CloudContent\MASLogs`) when the Environment Checker is run as part of the deployment process. Later validation runs rename the existing file with a date and time suffix, and files older than 14 days are deleted. The deployment log `C:\CloudDeployment\Logs\EnvironmentValidatorFull.<date>.log` also contains the checker's messages.<br><br> In standalone mode, each run of the validator overwrites the existing file.| All reports |
-| **Report Location (contains PII)** | Provides the path where the completed readiness check report is saved in the JSON format. The default path is:<br><br>- `$HOME\.AzStackHci\AzStackHciEnvironmentReport.json` when you run the Environment Checker in a standalone mode.<br>- `$env:LocalRootFolderPath\MASLogs\AzStackHciEnvironmentReport.json` (for example, `C:\CloudContent\MASLogs`) when the Environment Checker is run as part of the deployment process. Later validation runs rename the existing file with a date and time suffix, and files older than 14 days are deleted.<br><br> The report provides detailed diagnostics that are collected during each test. This information can be helpful for system integrators or when you need to contact the support team to troubleshoot the issue. In standalone mode, each run of the validator overwrites the existing file. | All reports |
+| **Log location (contains PII)** | Provides the path where the log file is saved. The default path is:<br><br>- `$HOME\.AzStackHci\AzStackHciEnvironmentChecker.log` when you run the Environment Checker in a standalone mode. Each run adds its entries to the end of the existing file.<br>- `$env:LocalRootFolderPath\MASLogs\AzStackHciEnvironmentChecker.log` when the Environment Checker runs as part of deployment or another lifecycle operation. To see this folder, run `$env:LocalRootFolderPath` in PowerShell on the machine. At the start of each of these runs, the Environment Checker deletes its files in this folder that are older than 14 days, and then renames the existing log file with a date and time suffix. The deployment logs in `C:\CloudDeployment\Logs` also contain the Environment Checker messages.| All reports |
+| **Report Location (contains PII)** | Provides the path where the completed readiness check report is saved in the JSON format. The default path is:<br><br>- `$HOME\.AzStackHci\AzStackHciEnvironmentReport.json` when you run the Environment Checker in a standalone mode. Each run overwrites the existing file.<br>- `$env:LocalRootFolderPath\MASLogs\AzStackHciEnvironmentReport.json` when the Environment Checker runs as part of deployment or another lifecycle operation. At the start of each of these runs, the Environment Checker deletes its files in this folder that are older than 14 days, and then renames the existing report file with a date and time suffix.<br><br> The report provides detailed diagnostics that are collected during each test. This information can be helpful for system integrators or when you need to contact the support team to troubleshoot the issue. | All reports |
 | Completion message | At the end of the report, displays a message that the validation check is completed.| All reports|
 
 ## Environment Checker results
