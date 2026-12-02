@@ -43,7 +43,7 @@ items:
       items:
       - name: Hyperconverged
         href: whats-new.md
-      - name: Multi-rack (preview)
+      - name: Multi-rack
         href: ./multi-rack/multi-rack-whats-new.md
       - name: Small form factor
         href: ./small-form-factor/small-form-factor-overview.md
