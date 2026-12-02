@@ -5,7 +5,7 @@ ms.topic: overview
 author: scompton1045
 ms.author: scompton
 ms.service: azure-local
-ms.date: 11/19/2026
+ms.date: 12/02/2026
 ms.subservice: hyperconverged
 ---
 
@@ -17,7 +17,7 @@ This article lists the features and improvements that are available in hyperconv
 
 ## Features and improvements in 2611
 
-The November 2026 release of hyperconverged deployments of Azure Local is version **12.2611.1004.9**. For more information, see [Release information summary](./release-information-23h2.md).
+The November 2026 release of hyperconverged deployments of Azure Local is version **12.2611.1004.10**. For more information, see [Release information summary](./release-information-23h2.md).
 
 This release includes various reliability improvements and bug fixes.
 
@@ -49,9 +49,9 @@ This section describes release highlights and any subsequent security updates fo
 
 ### Security updates
 
-#### November 2026 (solution version 12.2610.1004.55)
+#### November 2026 (solution version 12.2610.1004.57)
 
-The November 2026 security update to Azure Local 2610 for hyperconverged deployments is version **12.2610.1004.55**, displayed as **2026.10 Feature Update + November Security Updates**. For more information, see [November OS security update for Azure Local](./security-update/security-update.md?view=azloc-2610&preserve-view=true#november-os-security-update-kb5131080-for-azure-local).
+The November 2026 security update to Azure Local 2610 for hyperconverged deployments is version **12.2610.1004.57**, displayed as **2026.10 Feature Update + November Security Updates**. For more information, see [November OS security update for Azure Local](./security-update/security-update.md?view=azloc-2610&preserve-view=true#november-os-security-update-kb5131080-for-azure-local).
 
 - **OS changes**:
   - This update includes OS build **26100.33822**. For available solution builds and the default build for new deployments, see [Release information summary](./release-information-23h2.md).
