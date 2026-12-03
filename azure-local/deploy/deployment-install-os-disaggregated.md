@@ -172,6 +172,7 @@ You must complete the following steps for connecting to the SAN on every machine
 
 > [!IMPORTANT]
 > Starting with Azure Local version 2610, for connected and disconnected deployments, **don't manually enable iSCSI on the machines before deployment**. The deployment wizard now includes iSCSI configuration as part of the deployment process. To learn more, see [Specify configuration settings](deploy-via-portal-disaggregated.md#specify-configuration-settings) in the disaggregated deployment via Azure portal article.
+> 
 > For earlier versions, follow the steps in this section to enable iSCSI manually.
 
 # [FC](#tab/fc)
