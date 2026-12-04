@@ -1185,7 +1185,11 @@ items:
           - name: Guest attestation for CVMs
             href: manage/guest-attestation-confidential-vm.md
           - name: Troubleshooting
-            href: manage/troubleshoot-confidential-vm.md
+            items:
+            - name: Overview
+              href: manage/troubleshoot-confidential-vm.md
+            - name: Troubleshoot a confidential VM degraded state
+              href: manage/troubleshoot-confidential-vm-degraded-state.md
 
         # --- Unmanaged VMs ---
         - name: Unmanaged VMs
