@@ -2,8 +2,8 @@
 title: Enable nested virtualization in Azure Local
 description: Learn how to enable nested virtualization in Azure Local.
 ms.topic: how-to
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.service: azure-local
 ms.date: 10/17/2025
 ms.subservice: hyperconverged

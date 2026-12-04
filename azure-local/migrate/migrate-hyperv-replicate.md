@@ -1,10 +1,10 @@
 --- 
 title: Discover and replicate Hyper-V VMs for migration to Azure Local using Azure Catalyst (preview)
 description: Learn the discovery and replication process for Hyper-V VMs to Azure Local using Azure Catalyst (preview).
-author: ronmiab
+author: scompton1045
 ms.topic: how-to
 ms.date: 11/13/2026
-ms.author: robess
+ms.author: scompton
 ms.custom: sfi-image-nochange
 ms.subservice: hyperconverged
 ---
@@ -51,7 +51,7 @@ Ensure all VMs that you wish to migrate are powered on and have [Hyper-V integra
 
 ### Create the source appliance
 
-You can install the source appliance by using either a template (.VHD file) or a script (.zip file) that you download to your Hyper-V server. For more information about appliances for Azure Catalyst and how to manage them, see [Azure Migrate appliance](/azure/migrate/migrate-appliance).
+You can install the source appliance by using either a template (.VHD file) or a script (.zip file) that you download to your Hyper-V server.
 
 #### Install using a template (.VHD file)
 

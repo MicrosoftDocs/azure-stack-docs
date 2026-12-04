@@ -2,8 +2,8 @@
 title: Decommission Azure Local
 description: Learn how to decommission Azure Local.
 ms.topic: how-to
-author: sipastak
-ms.author: sipastak
+author: scompton1045
+ms.author: scompton
 ms.date: 05/04/2026
 ms.service: azure-local
 ms.subservice: hyperconverged

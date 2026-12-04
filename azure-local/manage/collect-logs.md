@@ -1,8 +1,8 @@
 ---
 title: Collect diagnostic logs for Azure Local
 description: Learn how to collect diagnostic logs and share them with Microsoft.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.service: azure-local
 ms.date: 02/08/2026

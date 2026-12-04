@@ -2,7 +2,7 @@
 title: Configure a Network Security Group
 description: Learn how to configure network security group rules to allow Azure Managed Lustre file system support as part of a locked-down, Zero Trust networking strategy. 
 ms.topic: how-to
-ms.date: 07/29/2026
+ms.date: 11/30/2026
 author: akashdubey
 ms.author: akashdubey
 ms.reviewer: mayabishop
@@ -133,6 +133,25 @@ The outbound security rules in the Azure portal should look similar to the follo
 :::image type="content" source="media/network-security-group/outbound-security-rules.png" alt-text="Screenshot that shows outbound security rules for a network security group in the Azure portal." lightbox="media/network-security-group/outbound-security-rules.png":::
 
 This figure is provided as an example. For the complete list of rules, see the preceding table. Adjust the subnet IP address, the CIDR range, and other settings for your deployment.
+
+## Check connectivity from the file system subnet
+
+The [client network check script](https://github.com/microsoft/amlFilesystem-tools/blob/main/tools/client/client_network_check.bash) can help diagnose DNS, routing, and outbound connectivity issues after you configure the rules. Run it on a Linux VM in the intended Azure Managed Lustre **cluster subnet** so the VM encounters the same subnet network security group and routes. A VM in a peered subnet with equivalent routing and rules provides only indicative results. The VM needs Bash, `curl`, `getent`, `timeout`, and common Linux utilities; the script doesn't require `sudo`.
+
+Download and run the script without Azure CLI checks:
+
+```bash
+curl -fLO https://raw.githubusercontent.com/microsoft/amlFilesystem-tools/main/tools/client/client_network_check.bash
+bash client_network_check.bash --skip-az
+```
+
+Without `--skip-az`, the script also attempts effective network security group and route checks for the VM's network interface. Install Azure CLI and sign in first with `az login --identity` (for an assigned managed identity) or `az login`. The identity needs permission to read the VM and its network resources, and the effective-rule and route checks require the applicable permissions; these checks can be skipped if access is unavailable.
+
+If you use HSM storage integration, you can pass the full HTTPS storage endpoint URL from your configuration with `--storage-url`, for example `--storage-url https://myacct.blob.core.windows.net`. Without this option, the storage check is skipped; don't infer the endpoint from the storage account name.
+
+On an Azure US Government VM, the script can detect `AzureUSGovernment` from instance metadata. If detection isn't available, specify `--cloud AzureUSGovernment` (for example, `bash client_network_check.bash --skip-az --cloud AzureUSGovernment`). This setting selects the government Azure Resource Manager (`management.usgovcloudapi.net`), sign-in (`login.microsoftonline.us`), Geneva logging (`gcs.monitoring.core.usgovcloudapi.net`), and Watson (`analysisservice.watson.azure.us`) endpoints instead of the public-cloud endpoints.
+
+The script is a diagnostic aid, not a validation of every Azure Managed Lustre dependency or the Lustre protocol ports. A successful run doesn't guarantee that all required paths are open; investigate any failures alongside your network security group, routes, DNS, and private endpoint configuration.
 
 ## Related content
 

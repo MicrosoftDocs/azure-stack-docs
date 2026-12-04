@@ -1,8 +1,8 @@
 ---
 title: Prepare GPUs for Azure Local instance
 description: Learn how to prepare GPUs for an Azure Local instance.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.date: 10/27/2026
 ms.service: azure-local

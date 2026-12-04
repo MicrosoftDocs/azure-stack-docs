@@ -1,7 +1,7 @@
 ---
 title: Validated ISV Solutions for Azure Local Sovereign Cloud
 description: Azure Local validated ISV solutions span security, data, BCDR, and DevOps for Sovereign Private Cloud. Explore partners and confirm supported configurations.
-ms.date: 11/17/2026
+ms.date: 11/18/2026
 ms.topic: overview
 author: bandhand
 ms.author: badutta
@@ -40,11 +40,11 @@ Security and identity partners help organizations control access to Azure Local 
 
 ### F5 BIG-IP VE
 
-F5 BIG-IP Virtual Edition (VE) delivers application delivery controller capabilities, including load balancing, traffic management, and web application security as a virtual appliance. BIG-IP VE is validated on Azure Local connected deployments. Validation in the Azure Local multi-rack lab remains in progress.
+F5 BIG-IP is F5's application delivery and security platform. BIG-IP Virtual Edition (VE) packages the same suite of services that runs on F5's physical BIG-IP appliances as a virtual appliance, so you can reuse configurations and policies across datacenter, edge, and cloud environments. Its modules cover local and global traffic management with BIG-IP Local Traffic Manager (LTM) and BIG-IP DNS, web application and API protection with BIG-IP Advanced Web Application Firewall (WAF), secure application access with single sign-on and multifactor authentication through BIG-IP Access Policy Manager (APM), and network firewall and distributed denial-of-service (DDoS) protection with BIG-IP Advanced Firewall Manager (AFM). Operators can program traffic handling with iRules and offload TLS encryption to the platform, giving fine-grained control over how application traffic is routed, secured, and optimized. On Azure Local, you can deploy the workload on a virtual machine (VM) or on Azure Kubernetes Service (AKS) enabled by Azure Arc, so the same application delivery and security services can front both traditional VM-based applications and containerized services. It's validated on Azure Local connected deployments, with validation in the Azure Local multi-rack lab still in progress.
 
 *Website: https://www.f5.com/products/big-ip-services/virtual-editions*
 
-### F5 (EOB)
+### F5 EOB
 
 F5 eBPF Observability (EOB) is an F5 observability solution that uses extended Berkeley Packet Filter (eBPF) technology. It's built on technology from F5's August 2025 acquisition of MantisNet, an innovator in cloud-native, eBPF-powered observability and real-time network intelligence. Deployed as a guest-kernel probe, it captures low-latency network telemetry directly from the operating-system kernel of workload virtual machines and containers, giving operators deep visibility into traffic flows, including east-west traffic inside containerized environments that legacy monitoring tools typically overlook.
 

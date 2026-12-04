@@ -1,8 +1,8 @@
 ---
 title:  Azure Local Remote Support Arc extension and remote support overview
 description: This article describes the remote support arc extension and remote support in Azure Local.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.topic: overview
 ms.reviewer: shisab
 ms.lastreviewed: 07/31/2025

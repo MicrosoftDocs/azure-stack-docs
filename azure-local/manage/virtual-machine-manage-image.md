@@ -1,8 +1,8 @@
 ---
 title: Manage Azure Local VM Images via CLI or Portal
 description: Learn how to list, view properties, and delete virtual machine images on Azure Local using Azure CLI or Azure portal.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.reviewer: kimlam
 ms.date: 12/18/2025
 ms.topic: how-to

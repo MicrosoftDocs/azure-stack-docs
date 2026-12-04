@@ -1,9 +1,9 @@
 ---
 description: "Learn more about: Health Service settings"
 title: Modify Health Service settings
-ms.author: robess
+ms.author: scompton
 ms.topic: how-to
-author: ronmiab
+author: scompton1045
 ms.date: 07/28/2025
 ms.subservice: hyperconverged
 ---

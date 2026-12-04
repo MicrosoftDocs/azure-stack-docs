@@ -2,8 +2,8 @@
 title: Network reference patterns overview for Azure Local disaggregated deployments
 description: Learn about the different supported network reference patterns for Azure Local disaggregated deployments.
 ms.topic: concept-article
-author: alkohli
-ms.author: cedward
+author: scompton1045
+ms.author: scompton
 ms.reviewer: alkohli
 ms.service: azure-local
 ms.date: 04/14/2026

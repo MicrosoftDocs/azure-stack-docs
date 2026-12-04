@@ -1,10 +1,10 @@
 ---
 title: Configure local availability zones for disaggregated deployments
 description: Learn how to configure local availability zones for disaggregated deployments.
-author: ronmiab
+author: scompton1045
 ms.topic: how-to
 ms.date: 07/17/2026
-ms.author: robess
+ms.author: scompton
 ms.service: azure-local
 ms.custom: devx-track-azurepowershell
 ms.subservice: hyperconverged

@@ -1,8 +1,8 @@
 ---
 title: Create logical networks for Azure Local virtual machines enabled by Azure Arc
 description: Learn how to create logical networks on Azure Local. The Azure Local VMs enabled by Azure Arc running on your system use this logical network.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.service: azure-local
 ms.date: 07/23/2026

@@ -2,8 +2,8 @@
 title: Protect your Hyper-V virtual machine workloads on Azure Local with Azure Site Recovery 
 description: Use Azure Site Recovery to protect Hyper-V VM workloads running on Azure Local.
 ms.topic: how-to
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.date: 11/09/2026
 ms.custom: sfi-image-nochange
 ms.subservice: hyperconverged

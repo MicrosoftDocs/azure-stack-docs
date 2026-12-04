@@ -1,10 +1,10 @@
 ---
 title: Troubleshoot Azure Local Virtual Machines enabled by Azure Arc
 description: Learn how to troubleshoot issues you experience with Azure Local Virtual Machines (VMs).
-author: ronmiab
+author: scompton1045
 ms.topic: how-to
 ms.date: 01/08/2026
-ms.author: robess
+ms.author: scompton
 ms.reviewer: vlakshmanan
 ms.service: azure-local
 ms.custom: sfi-image-nochange

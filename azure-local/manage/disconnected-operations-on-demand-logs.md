@@ -2,8 +2,8 @@
 title: Collect Logs On-Demand with Azure Local Disconnected Operations
 description: Learn how to use the PowerShell module to collect logs on-demand with disconnected operations for Azure Local.
 ms.topic: how-to
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.date: 03/02/2026
 ai-usage: ai-assisted
 ms.service: azure-local

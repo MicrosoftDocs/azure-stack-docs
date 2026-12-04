@@ -1,6 +1,6 @@
 ---
-author: sethmanheim
-ms.author: sethm
+author: scompton1045
+ms.author: scompton
 ms.service: azure-stack
 ms.topic: include
 ms.date: 01/23/2025

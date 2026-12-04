@@ -3,12 +3,14 @@ author: dominicbetts
 ms.author: dobett
 ms.service: azure-local
 ms.topic: include
-ms.date: 11/16/2026
+ms.date: 12/03/2026
 ai-usage: ai-assisted
 ---
 
 | OS Build | Download URI | Notes / SHA256 |
 | -- | -- | -- |
+| 26100.33822 | [12.2611.1004.10](https://azurestackreleases.download.prss.microsoft.com/dbazure/AzureLocal/CombinedSolutionBundle/12.2611.1004.10/CombinedSolutionBundle.12.2611.1004.10.zip) <br><br> Availability date: 2026-12-02 | 1FA73AF42DB74AD4B5AAD10A116072A55392E35D7576BE76B84522030AD4F319 |
+| 26100.33822 | [12.2610.1004.57](https://azurestackreleases.download.prss.microsoft.com/dbazure/AzureLocal/CombinedSolutionBundle/12.2610.1004.57/CombinedSolutionBundle.12.2610.1004.57.zip) <br><br> Availability date: 2026-12-02 | SHA256: 9E647DD75D098A433D34E2FE41619D1E2D7AA092667524171967A4AB0CDAA22B |
 | 26100.33822 | [12.2610.1004.54](https://azurestackreleases.download.prss.microsoft.com/dbazure/AzureLocal/CombinedSolutionBundle/12.2610.1004.54/CombinedSolutionBundle.12.2610.1004.54.zip) <br><br> Availability date: 2026-11-14 | 730CDD48D9DCD38D63A3F38E552FE589FD7C3A1FF8976DE6DCB95F5AC2E26BEE |
 | 26100.33438 | [12.2609.1003.7](https://azurestackreleases.download.prss.microsoft.com/dbazure/AzureLocal/CombinedSolutionBundle/12.2609.1003.7/CombinedSolutionBundle.12.2609.1003.7.zip) <br><br> Availability date: 2026-09-11 | C0DD738362B3B44FBA9E801483C297011B706B740A2A5F5482B0A71D0A70F054 |
 | 26100.33296 | [12.2608.1003.9](https://azurestackreleases.download.prss.microsoft.com/dbazure/AzureLocal/CombinedSolutionBundle/12.2608.1003.9/CombinedSolutionBundle.12.2608.1003.9.zip) <br><br> Availability date: 2026-09-01 | 150ED78820BE0E8EA75ACF9F1D3F7F375199D98749C1A762134E674CE406FAC4 |

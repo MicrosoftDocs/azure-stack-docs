@@ -2,8 +2,8 @@
 title: Security Controls with Disconnected Operations for Azure Local
 description: Learn about the security considerations and compliance regulations for disconnected operations for Azure Local.
 ms.topic: concept-article
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.date: 02/23/2026
 ms.service: azure-local
 ms.subservice: hyperconverged

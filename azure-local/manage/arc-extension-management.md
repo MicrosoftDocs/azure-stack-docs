@@ -1,8 +1,8 @@
 ---
 title:  Azure Arc extension management on Azure Local
 description: This article describes how to manage Azure Arc extensions on Azure Local.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.reviewer: arduppal
 ms.date: 07/31/2025

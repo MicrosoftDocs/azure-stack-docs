@@ -1,10 +1,10 @@
 ---
 title: Assign a public IP address to a virtual machine
 description: Learn how to assign a public IP address to a virtual machine in Software Defined Networking managed by on-premises tools.
-author: ronmiab
+author: scompton1045
 ms.topic: how-to
 ms.date: 10/16/2025
-ms.author: robess
+ms.author: scompton
 ms.subservice: hyperconverged
 ---
 

@@ -2,8 +2,8 @@
 title: Virtual Machine Resiliency for Azure Local
 description: Virtual machine resiliency considerations for Azure Local.
 ms.topic: reliability-article
-author: sipastak
-ms.author: sipastak
+author: scompton1045
+ms.author: scompton
 ms.date: 11/03/2026
 ms.subservice: hyperconverged
 ---

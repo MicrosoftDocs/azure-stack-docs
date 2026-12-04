@@ -1,10 +1,10 @@
 ---
 title: What's new in disconnected operations
 description: What's new in disconnected operations for Azure Local, including the latest features, security, API, and resource provider updates.
-author: ronmiab
+author: scompton1045
 ms.topic: concept-article
 ms.date: 10/15/2026
-ms.author: robess
+ms.author: scompton
 ms.reviewer: haraldfianbakken
 ai-usage: ai-assisted
 ---
@@ -19,7 +19,8 @@ This article describes new features and improvements in disconnected operations 
  - Security and quality updates.
  - Fixed issue in Operationsmodule and certificate generation for conditions where CA Name contained whitespace.
  - Support for Azure Local 2610 and its associated capabilities.
-
+ - Added support for Azure Local updates through platform expansion packs 
+ 
 ::: moniker-end
 
 ::: moniker range="=azloc-2609"
@@ -70,7 +71,9 @@ This article describes new features and improvements in disconnected operations 
   
 ::: moniker-end
 
-::: moniker range="=azloc-2605"
+::: moniker range="=azloc-previous"
+
+This feature is available only in Azure Local 2602 or later.
 
 ## Features and improvements in 2605
 
@@ -79,12 +82,6 @@ This article describes new features and improvements in disconnected operations 
 - Improved support diagnostics.
 - Scalability and reliability improvements.
 - Support for Add and Repair node. 
-
-::: moniker-end
-
-::: moniker range="=azloc-previous"
-
-This feature is available only in Azure Local 2602 or later.
 
 ## Features and improvements in 2604
 

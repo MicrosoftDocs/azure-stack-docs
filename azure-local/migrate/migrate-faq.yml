@@ -3,8 +3,8 @@ metadata:
   title: Azure Catalyst FAQ
   description: Find answers to common questions about migrating Hyper-V and VMware virtual machines to Azure Local using Azure Catalyst.
   ms.topic: faq
-  author: ronmiab
-  ms.author: robess
+  author: scompton1045
+  ms.author: scompton
   ms.service: azure-local
   ms.date: 11/09/2026
   ms.subservice: hyperconverged

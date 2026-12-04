@@ -1,8 +1,8 @@
 ---
 title: Manage security defaults for Azure Local
 description: Learn how to manage security default settings available for Azure Local.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.service: azure-local
 ms.date: 10/23/2025

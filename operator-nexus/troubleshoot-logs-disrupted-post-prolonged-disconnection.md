@@ -16,6 +16,9 @@ Nexus resources stream logs through an observability pipeline that collects logs
 
 ## Mitigation steps
 
+> [!NOTE]
+> This article addresses token expiration after a prolonged Azure disconnection. If OTel collector pods instead fail to start with CSI mount `input/output error` messages after storage-path loss, follow [Recover OpenTelemetry collectors after storage-path loss](./troubleshoot-opentelemetry-storage-path-loss.md). Don't use a rollout restart as a substitute for that procedure's cleanup checks.
+
 Post reconnection, if you notice that the logs aren't flowing to Azure, you can follow the following steps to resolve the issue.
 Identify the cluster, which isn't sending logs to Azure by checking the last log timestamp in Azure Data Explorer for the respective cluster. Identify a controller node for the cluster.
 

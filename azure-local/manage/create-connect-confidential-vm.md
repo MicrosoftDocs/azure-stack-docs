@@ -1,8 +1,8 @@
 ---
 title: Create and Connect to an Azure Local Confidential VM
 description: Learn how to create a confidential VM (CVM) on Azure Local by using the Azure portal or Azure CLI, and how to connect to the VM to verify attestation.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.service: azure-local
 ms.date: 11/02/2026
