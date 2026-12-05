@@ -91,7 +91,7 @@ To suspend a machine, follow these steps:
     False
     ```
 
-    `False` means the removed node (for example, ASRRLS3LRL5U11) is no longer in the active Azure Local VM Configuration.
+    `False` means the removed node (for example, ASRRLS3LRL5U11) is no longer in the active Azure Local VM configuration.
 
 ## Resume a machine
 
@@ -171,7 +171,7 @@ To resume a machine, follow these steps:
     True
     ```
 
-    `True` means the added node (for example, ASRRLS3LRL5U11) is back in the active Azure Local VM Configuration.
+    `True` means the added node (for example, ASRRLS3LRL5U11) is back in the active Azure Local VM configuration.
 
 1. Verify that your storage pool is healthy.
 
