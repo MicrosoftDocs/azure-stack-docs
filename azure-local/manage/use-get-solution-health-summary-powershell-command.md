@@ -4,9 +4,10 @@ description: Learn how to use the Get-SolutionHealthSummary PowerShell command w
 author: dominicbetts
 ms.author: dobett
 ms.topic: how-to
-ms.date: 10/19/2026
+ms.date: 12/07/2026
 ms.custom: sfi-image-nochange
 ms.subservice: hyperconverged
+ai-usage: ai-assisted
 ---
 
 # Use the Get-SolutionHealthSummary PowerShell command
@@ -27,6 +28,14 @@ Get-SolutionHealthSummary [-CriticalFailures] [-WarningFailures] [-IncludeInform
 `Get-SolutionHealthSummary` returns a customer-friendly summary of the latest health check results for the Azure Local cluster. The most common way to run it is with no parameters: the default output lists the failing `Critical` and `Warning` checks with just the fields needed to act on them (Severity, DisplayName, Title, Description, and Remediation), followed by a status line and an aggregate statistics footer. The optional switches described in the following section let you adjust the view when needed.
 
 The cmdlet automatically selects the most recent health check run results. When you schedule an update and a recent pre-update health check exists, the cmdlet uses the pre-update health check. Otherwise, the cmdlet uses the most recent daily system health check. The top-level `Info` block reports the selected source and its most recent health check time.
+
+::: moniker range=">=azloc-2610"
+
+Starting with Azure Local release 2610, daily checks use the prepared update's health-check packages when those packages are available. A daily check can therefore validate a prepared update before that version is installed. The daily or pre-update label identifies the selected report, not necessarily a different version of the health-check definitions.
+
+Newer completed daily results are also reflected in the matching prepared update's health-check results. A newer successful daily check for that update counts toward health-check freshness. If preparation is cleared or no applicable prepared package is available, daily checks fall back to the installed definitions. For details, see [Daily checks after update preparation](../update/update-phases-23h2.md#daily-checks-after-update-preparation).
+
+::: moniker-end
 
 By default, the `Results` list includes only failing checks, while the footer statistics reflect every check (including those that passed). The switches adjust which severities are listed and how much detail is returned:
 
