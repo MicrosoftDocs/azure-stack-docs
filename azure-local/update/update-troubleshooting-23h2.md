@@ -4,9 +4,10 @@ description: Learn how to troubleshoot solution updates applied to Azure Local, 
 author: dominicbetts
 ms.author: dobett
 ms.topic: how-to
-ms.date: 10/19/2026
+ms.date: 12/07/2026
 ms.custom: sfi-image-nochange
 ms.subservice: hyperconverged
+ai-usage: ai-assisted
 ---
 
 # Troubleshoot solution updates for Azure Local
@@ -44,7 +45,23 @@ The following table lists update failure scenarios and remediation guidelines.
 
 ## Searching for known issues in Azure Local release notes
 
-The Azure Local release notes list known issues specific to each version of Azure Local. If you're troubleshooting an update issue, look at the release notes for the version of Azure Local to which you're updating (the newer "to" version for your update). If you're troubleshooting a daily system update readiness (system health check) failure, a preupdate health check failure, or a failure to start the update, review the release notes for the installed version of Azure Local (the "from" version for your update).
+The Azure Local release notes list known issues specific to each version of Azure Local. If you're troubleshooting an update issue, look at the release notes for the version of Azure Local to which you're updating (the newer "to" version for your update).
+
+::: moniker range="<azloc-2610"
+
+If you're troubleshooting a daily system update readiness (system health check) failure, a preupdate health check failure, or a failure to start the update, review the release notes for the installed version of Azure Local (the "from" version for your update).
+
+::: moniker-end
+
+::: moniker range=">=azloc-2610"
+
+For health-check failures, review the release notes for the installed version and the version that supplies the failing health-check definitions. After an update is prepared, daily system checks can use the prepared update's health-check packages even though that version isn't installed yet. Review the prepared update's release notes for those checks. If no applicable prepared update is available, daily checks use the installed definitions.
+
+- For Azure Local release 2610 or newer, use the source and timestamp in `Get-SolutionHealthSummary` to identify the selected health-check report, and confirm which update is prepared. Don't assume that a daily check uses installed definitions solely because it's labeled as a daily check. For details about health-check sources, see [Daily checks after update preparation](update-phases-23h2.md#daily-checks-after-update-preparation).
+
+For failures to start the update, also review the installed version's release notes.
+
+::: moniker-end
 
 ## Searching for known issues in GitHub
 

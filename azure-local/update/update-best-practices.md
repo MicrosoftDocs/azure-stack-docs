@@ -3,10 +3,11 @@ title: Best Practices for managing Azure Local Updates
 description: Learn the best practices for managing Azure Local updates.
 author: scompton1045
 ms.topic: overview
-ms.date: 09/10/2025
+ms.date: 12/07/2026
 ms.author: scompton
 ms.service: azure-local
 ms.subservice: hyperconverged
+ai-usage: ai-assisted
 ---
 
 # Best practices for managing Azure Local updates
@@ -81,6 +82,12 @@ Follow these practices to ensure smooth, reliable updates for Azure Local instan
 
    - Limited connectivity update workflow. See [Import and discover update packages with limited connectivity](./import-discover-updates-offline-23h2.md).
 
+::: moniker range=">=azloc-2610"
+
+   Preparing an update early also lets subsequent daily system health checks use the prepared update's health-check packages before installation. Use this workflow to identify readiness issues before your maintenance window. For details, see [Daily checks after update preparation](update-phases-23h2.md#daily-checks-after-update-preparation).
+
+::: moniker-end
+
 > [!IMPORTANT]
 > Azure Local systems with more than 16 nodes may experience longer update runtimes. To help ensure updates complete within planned maintenance windows, consider performing the Solution Builder Extension update separately from the solution update for systems of this size.
 
@@ -92,7 +99,7 @@ Avoid the following practices when managing Azure Local updates, as they can lea
 
    Updating Azure Local machines manually and outside of the coordinated update workflow can break cluster awareness and cause downtime. For example, applying updates to all nodes simultaneously or skipping role draining can violate cluster-aware updating process and bring down clustered VMs.
 
-   **Best practice:** Always initiate updates through AUM, which ensures rolling updates, readiness checks, and high-availability. In summary, treat Azure Local as a clustered system and not as standalone servers.
+   **Best practice:** Always initiate updates through AUM, which ensures rolling updates, readiness checks, and high availability. In summary, treat Azure Local as a clustered system and not as standalone servers.
 
 1. **Don’t modify cluster nodes outside approved configurations.**
 

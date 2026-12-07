@@ -4,7 +4,7 @@ description: Learn how to use PowerShell to apply operating system, service, and
 author: scompton1045
 ms.author: scompton
 ms.topic: how-to
-ms.date: 11/30/2026
+ms.date: 12/07/2026
 ms.subservice: hyperconverged
 ---
 
@@ -14,7 +14,7 @@ ms.subservice: hyperconverged
 
 This article describes how to apply a solution update to your Azure Local by using PowerShell.
 
-The procedure in this article applies to both single node and multi-node systems that run the latest version of Azure Local with the orchestrator (Lifecycle Manager) installed. If you created your system by deploying Azure Local, the orchestrator was automatically installed as part of the deployment.
+The procedure in this article applies to both single-node and multinode systems that run the latest version of Azure Local with the orchestrator (Lifecycle Manager) installed. If you created your system by deploying Azure Local, the orchestrator was automatically installed as part of the deployment.
 
 [!INCLUDE [WARNING](../includes/hci-applies-to-23h2-cluster-updates.md)]
 
@@ -143,6 +143,13 @@ Before you discover the updates, make sure that your system is running Azure Loc
 1. Note the `CurrentVersion` on your system. The current version reflects the solution version that your system is running.
 
 1. Review the `HealthState` on your system and verify that your system is in good health. If the HealthState is `Failure`, `Error`, or `Warning`, see [Troubleshoot readiness checks](./update-troubleshooting-23h2.md) before you proceed.
+
+::: moniker range=">=azloc-2610"
+
+> [!NOTE]
+> After an update is prepared, daily system health checks can use its health-check packages even though `CurrentVersion` still shows the installed solution version. For details, see [Daily checks after update preparation](update-phases-23h2.md#daily-checks-after-update-preparation).
+
+::: moniker-end
 
 ## Step 2: Discover the updates
 
@@ -387,6 +394,12 @@ You can download the update and run checks to verify your cluster's update readi
     </details>
 
 1. When the readiness checks finish, the system is ready to install updates. The `State` of the update shows as `ReadyToInstall`. If the `State` of the update shows as `HealthCheckFailed`, see [Troubleshoot readiness checks](update-troubleshooting-23h2.md) before you proceed.
+
+::: moniker range=">=azloc-2610"
+
+After preparation makes the health-check packages available, subsequent daily system checks use them. A newer successful daily check for the same prepared update also counts toward health-check freshness. If preparation is cleared, daily checks fall back to the installed definitions. For details, see [Daily checks after update preparation](update-phases-23h2.md#daily-checks-after-update-preparation).
+
+::: moniker-end
 
 > [!NOTE]
 > If you performed the update readiness check by using the `-PrepareOnly` parameter, you must update by using PowerShell. Moving to Azure portal to start the update isn't supported and might lead to unexpected issues.
