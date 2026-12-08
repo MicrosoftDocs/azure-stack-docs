@@ -1,21 +1,21 @@
 ---
-title: Troubleshoot deployment validation issues in Azure Local, version 23H2 via Azure portal
-description: Learn how to troubleshoot the deployment validation failures for Azure Local, version 23H2 when deployed via the Azure portal.
+title: Troubleshoot deployment issues in Azure Local, version 23H2 via Azure portal
+description: Learn how to troubleshoot the deployment failures for Azure Local, version 23H2 when deployed via the Azure portal.
 ms.topic: how-to
 ms.author: scompton
+ms.reviewer: mindydiep
 author: scompton1045
-ms.date: 01/28/2026
+ms.date: 12/08/2026
 ms.subservice: hyperconverged
 ---
 
-
-# Troubleshoot Azure portal deployment validation issues for Azure Local
+# Troubleshoot Azure portal deployment issues for Azure Local
 
 > Applies to: Azure Local 2405 and later
 
-This article provides guidance on how to troubleshoot deployment validation issues experienced during the deployment of Azure Local via the Azure portal.
+This article provides guidance on how to troubleshoot deployment issues experienced during the deployment of Azure Local via the Azure portal.
 
-## Error - deployment validation failure
+## Deployment validation issues
 
 When deploying Azure Local via the Azure portal, you might encounter a deployment validation failure.
 The "Azure Local Network - Check network requirements" validation task fails with the following error:
@@ -34,7 +34,7 @@ If you go to the **Networking** tab in Azure portal deployment, within the **Net
 The selected physical network adapter is not binded to the management virtual switch.
 ```
 
-## Cause
+### Cause
 
 This issue occurs on deployments triggered after August 6. The issue happens if the deployment validation was triggered on the system and the validation result was a failure, with subsequent validation retries.
 
@@ -43,7 +43,7 @@ The issue occurs for the following reason:
 - Validation on the device creates a VM switch for network related tests and is deleted at the end of tests.
 - `DeviceManagementExtension` extension isn't detecting the deletion of the VM switch.
 
-## Recommended resolution
+### Recommended resolution
 
 The multi-step resolution process includes the following steps:
 
@@ -57,7 +57,7 @@ The multi-step resolution process includes the following steps:
 > [!NOTE]
 > All the steps in this article need to be performed on the first machine.
 
-### Remove the lock from the first machine
+#### Remove the lock from the first machine
 
 Follow these steps to remove the lock from the first machine:
 
@@ -74,13 +74,15 @@ Some resources failed to be deleted (run with `--verbose` for more information):
 
 Here's the example output when run with the `--verbose` switch:
 
-```Output
+```
+
+Output
 (ScopeLocked) The scope '/subscriptions/<Subscription ID>/resourceGroups/<Resource Group Name>/providers/Microsoft.HybridCompute/machines/<Machine Name>/providers/Microsoft.AzureStackHCI/edgeDevices/default' cannot perform delete operation because following scope(s) are locked: '/subscriptions/<subid>/resourceGroups/<rgname>/providers/Microsoft.HybridCompute/machines/<Machine Name>'. Please remove the lock and try again.
 Code: ScopeLocked
 Message: The scope '/subscriptions/<subid>/resourceGroups/<rgname>/providers/Microsoft.HybridCompute/machines/<Machine Name>/providers/Microsoft.AzureStackHCI/edgeDevices/default' cannot perform delete operation because following scope(s) are locked: '/subscriptions/<subid>/resourceGroups/<rgname>/providers/Microsoft.HybridCompute/machines/<Machine Name>'. Please remove the lock and try again.
 ```
 
-### Remove the validation error
+#### Remove the validation error
 
 With the lock removed, follow these steps to remove the validation error.
 
@@ -102,7 +104,7 @@ With the lock removed, follow these steps to remove the validation error.
 
 Continue with the cleanup steps.
 
-### Clean up the Edge Device Azure Resource with incorrect VM switch information
+#### Clean up the Edge Device Azure Resource with incorrect VM switch information
 
 After the VM switch on the device is removed, clean up the Edge Device ARM resource containing the incorrect VM switch information via the Azure CLI.
 
@@ -114,7 +116,9 @@ After the VM switch on the device is removed, clean up the Edge Device ARM resou
     
     ```AzureCLI
     az login --tenant <tenant ID> --use-device-code
-    ```  
+    ```
+
+  
 
     For more information, [Sign in interactively with Azure CLI](/cli/azure/authenticate-azure-cli-interactively)
    
@@ -177,7 +181,7 @@ After the VM switch on the device is removed, clean up the Edge Device ARM resou
     Message: The resource 'Microsoft.HybridCompute/machines/<Machine Name>/providers/Microsoft.AzureStackHCI/edgeDevices/default' could not be found.
     ```
 
-### Refresh the cloud `edgeDevices` data
+#### Refresh the cloud `edgeDevices` data
 
 With the ARM resource and all the unintentional VM switches removed, refresh the cloud-side `edgeDevices` data again.
 
@@ -194,7 +198,7 @@ Follow these steps to refresh the cloud data:
     `"switchName": "ConvergedSwitch(managementcompute)",`
     `"switchType": "External"`
 
-### Restart the deployment via Azure portal
+#### Restart the deployment via Azure portal
 
 With device and cloud data now back in sync, you can go to the Azure portal and provide the deployment inputs. The previous step prevents any cached information from previous attempts.
 
@@ -212,18 +216,36 @@ Follow these steps in the Azure portal:
 
 1. If no other validation issues occur, start the deployment.
 
-### Recreate the lock on the first machine
+#### Recreate the lock on the first machine
 
 After the mitigation is complete, we strongly recommend that you recreate the lock on the first machine.
 
 Follow these steps to recreate the lock:
 
 1. In the Azure portal, go to the object via the resource group or within **Machines - Azure Arc**.  
-1. Go to **Settings > Locks**.  
-1. Select **+ Add** at the top of the page.
-    1. For **Lock name**, enter **DoNotDelete**.
-    1. For **Lock type**, select **Delete** from the dropdown.
-1. Select **OK** to save the lock.
+2. Go to **Settings > Locks**.  
+3. Select **+ Add** at the top of the page.
+   1. For **Lock name**, enter **DoNotDelete**.
+   2. For **Lock type**, select **Delete** from the dropdown.
+4. Select **OK** to save the lock.
+
+## Node configuration issues
+
+If deployment fails during node configuration, use the local logs to investigate the failure in more detail. These logs are useful when the error shown in the Azure portal doesn't provide enough information to identify the failed configuration step or understand the underlying issue.
+
+Connect to the affected Azure Local machine and review the following log files:
+
+| Purpose | Path |
+| --- | --- |
+| Detailed NodeConfiguration steps and errors | `C:\maslogs\LCMECELiteLogs\InvokeConfiguration*.log` |
+| Action-plan summary | `C:\maslogs\LCMECELiteLogs\summary.*.log.xml` |
+
+Use the logs together to narrow down the issue:
+
+1. Start with the action-plan summary to identify the failed action.
+1. Review the detailed NodeConfiguration logs for the corresponding configuration steps and error messages. These details can help you investigate the cause and determine the appropriate troubleshooting steps.
+
+The asterisks (`*`) in the paths represent wildcards that match the corresponding log files. If multiple files are present, review the files associated with the deployment attempt you're investigating.
 
 ## Next steps
 
