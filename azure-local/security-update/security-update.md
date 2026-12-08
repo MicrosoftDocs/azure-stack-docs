@@ -138,6 +138,10 @@ For more information about security vulnerabilities addressed by this update, se
 
 To get a list of the files provided in this update, download the file information for [cumulative update KB5131080](https://go.microsoft.com/fwlink/?LinkId=2388155).
 
+::: moniker-end
+
+::: moniker range="=azloc-2610"
+
 ## October OS security update (KB5126646) for Azure Local
 
 This section describes the 2610 security updates associated with OS build **26100.33650** released on October 13, 2026 ([KB5126646](https://support.microsoft.com/help/5126646)).
