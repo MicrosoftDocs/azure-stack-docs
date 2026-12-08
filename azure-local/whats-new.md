@@ -15,6 +15,10 @@ This article lists the features and improvements that are available in hyperconv
 
 ::: moniker range="=azloc-2611"
 
+## Features and improvements in 2611
+
+This section describes release highlights and any subsequent security updates for hyperconverged deployments of Azure Local. For available solution builds and the default build for new deployments, see [Release information summary](./release-information-23h2.md).
+
 ### Security updates
 
 #### December 2026 (solution version 12.2611.1004.12)
