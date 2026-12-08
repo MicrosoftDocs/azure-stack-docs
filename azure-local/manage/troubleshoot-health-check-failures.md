@@ -4,10 +4,11 @@ description: Learn how to troubleshoot health check failures for Azure Local.
 author: dominicbetts
 ms.author: dobett
 ms.topic: how-to
-ms.date: 10/19/2026
+ms.date: 12/07/2026
 ms.custom: sfi-image-nochange
 ms.subservice: hyperconverged
 zone_pivot_groups: management-tool-portal-powershell
+ai-usage: ai-assisted
 ---
 
 # Troubleshoot health check failures for Azure Local
@@ -46,7 +47,21 @@ The Azure Local health check framework runs various tests, sometimes referred to
 
 ## Differences between preupdate and other health checks
 
-The results of the daily system health checks and preupdate readiness checks might differ. Both system and preupdate readiness checks perform similar validations. However, preupdate checks use the latest version of the tests from the update that you’re preparing to install. Due to improvements in the new update, a health check that is currently failing in the daily system check might pass in the preupdate check. Because of this difference, run the update preparation before your planned update to ensure your system is ready for the update. For more information, see:
+::: moniker range="<azloc-2610"
+
+The results of the daily system health checks and preupdate readiness checks might differ. Both system and preupdate readiness checks perform similar validations. However, preupdate checks use the latest version of the tests from the update that you're preparing to install. Due to improvements in the new update, a health check that is currently failing in the daily system check might pass in the preupdate check.
+
+::: moniker-end
+
+::: moniker range=">=azloc-2610"
+
+Starting with Azure Local release 2610, daily system checks use health-check packages from the prepared update when those packages are available. Before preparation, or after preparation is cleared, daily checks use the installed health-check definitions. Preparing an update doesn't change the installed solution version.
+
+Daily and preupdate checks still run at different times, so results can differ as cluster conditions change. A newer successful daily check for the same prepared update also counts toward health-check freshness. For details, see [Daily checks after update preparation](../update/update-phases-23h2.md#daily-checks-after-update-preparation).
+
+::: moniker-end
+
+Run update preparation before your planned update to assess readiness using the update's health-check packages. For more information, see:
 
 - [Understand update phases](../update/update-phases-23h2.md)
 - [Recommendation to use Predownload and check update readiness](../update/update-via-powershell-23h2.md#step-4-recommended-predownload-and-check-update-readiness)
@@ -132,7 +147,13 @@ For example, suppose you update three clusters. For two clusters, the daily syst
 
 :::image type="content" source="media/troubleshoot-health-check-failures/portal-failure-details.png" alt-text="Screenshot of Install updates failure details pane." lightbox="media/troubleshoot-health-check-failures/portal-failure-details.png":::
 
-System daily health check provide a daily snapshot of the health of your clusters, but are not required to be successful and should not deter you from attempting to prepare an update if you believe the issue reported has been recently addressed. As part of preparing to install the update or staring the update, the [preupdate health check](#preupdate-health-checks) will run the latest validation tests to determine if it is appropriate to install the update.
+Daily system health checks provide a snapshot of your clusters' health. If you recently addressed a reported issue, you can prepare an update to run the [preupdate health check](#preupdate-health-checks) and reassess readiness. Continuing past a daily check failure doesn't bypass the checks that block installation.
+
+::: moniker range=">=azloc-2610"
+
+After preparation makes the health-check packages available, subsequent daily checks use those packages too. Don't assume that a failed daily check uses older definitions or that preparing the same update again changes the validation logic. Review the source and timestamp of the results and address the reported failures.
+
+::: moniker-end
 
 In the **Install updates** page, the **Next** button is enabled even if there are failed system daily health check results:
 

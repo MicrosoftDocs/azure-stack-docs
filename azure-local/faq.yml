@@ -3,10 +3,10 @@ metadata:
   title: Azure Local FAQ
   description: The Azure Local FAQ provides information about deployment types, Azure connectivity, data handling, and supported services.
   ms.topic: faq
-  author: ronmiab
-  ms.author: robess
+  author: scompton1045
+  ms.author: scompton
   ms.service: azure-local
-  ms.date: 12/17/2025
+  ms.date: 11/23/2026
   ms.subservice: hyperconverged
 title: Azure Local FAQ
 summary: The Azure Local FAQ provides information about deployment types, Azure connectivity, data handling, and supported services.
@@ -37,7 +37,7 @@ sections:
 
           - Hyperconverged deployments of Azure Local use the supported hardware offered in the [Azure Local catalog](https://aka.ms/AzureStackHCICatalog).
 
-          - Multi-rack deployments of Azure Local are in Preview. Reach out to the Azure Local Product team through your Account teams for more information and inclusion into the Preview. For more information, see [Get started with multi-rack deployments of Azure Local](./multi-rack/multi-rack-overview.md#get-started).
+          - Multi-rack deployments of Azure Local use a prescriptive hardware bill of materials (BOM) with preintegrated racks that contain SAN storage, servers, and network devices. To get started, contact your account team. For more information, see [Get started with multi-rack deployments of Azure Local](./multi-rack/multi-rack-overview.md#get-started).
 
           - Microsoft 365 Local runs Microsoft 365 applications on Azure Local infrastructure. For more information, see [What is Microsoft 365 Local](/azure/azure-sovereign-clouds/private/m365-local/microsoft-365-local-overview).
 
@@ -59,7 +59,7 @@ sections:
         answer: |
           For hyperconverged deployments of Azure Local, there is a broad catalog of [validated OEM hardware](https://aka.ms/AzureStackHCICatalog). You can reuse the existing hardware if it matches a supported configuration in the catalog. Otherwise, hardware upgrades or new hardware would be required.
 
-          Multi-rack deployments is in preview for qualified opportunities and requires prescriptive hardware bill of materials (BOM) featuring pre-integrated racks that contain SAN storage, servers, and network devices. At this time, re-use of existing hardware is not supported for multi-rack deployments.
+          Multi-rack deployments require a prescriptive hardware bill of materials (BOM) featuring preintegrated racks that contain SAN storage, servers, and network devices. Reuse of existing hardware isn't supported for multi-rack deployments.
 
       - question: Does Azure Local require connectivity to the cloud?
         answer: |

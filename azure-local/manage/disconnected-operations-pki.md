@@ -2,8 +2,8 @@
 title: Understand Public Key Infrastructure (PKI) requirements for disconnected operations on Azure Local
 description: Learn about public key infrastructure (PKI) requirements for disconnected operations on Azure Local. Discover how to create certificates to secure endpoints and ensure a trusted deployment.
 ms.topic: concept-article
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.date: 02/23/2026
 ms.reviewer: haraldfianbakken
 ai-usage: ai-assisted

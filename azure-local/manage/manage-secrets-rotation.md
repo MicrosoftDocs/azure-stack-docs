@@ -1,8 +1,8 @@
 ---
 title: Change deployment user password on Azure Local, version 23H2
 description: This article describes how to manage internal secret rotation on Azure Local, version 23H2.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.date: 06/16/2025
 ms.service: azure-local

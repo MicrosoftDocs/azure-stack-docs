@@ -1,8 +1,8 @@
 ---
 title: Suspend and resume Azure Local machines for planned maintenance operations
 description: Learn how to suspend and resume Azure Local machines for planned maintenance operations.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.custom:
   - devx-track-azurecli

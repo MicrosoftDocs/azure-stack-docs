@@ -2,8 +2,8 @@
 title: Fiber Channel disaggregated pattern with backup network
 description: Plan to deploy an Azure Local disaggregated cluster using Fiber Channel SAN with a dedicated backup network.
 ms.topic: how-to
-author: alkohli
-ms.author: cedward
+author: scompton1045
+ms.author: scompton
 ms.reviewer: alkohli
 ms.service: azure-local
 ms.date: 04/14/2026

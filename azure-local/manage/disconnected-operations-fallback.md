@@ -2,8 +2,8 @@
 title: Appliance Fallback Log Collection for Disconnected Operations with Azure Local VMs Enabled by Azure Arc
 description: Export and send logs for disconnected operations with Azure Local VMs enabled by Azure Arc.
 ms.topic: how-to
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.date: 02/23/2026
 ai-usage: ai-assisted
 ms.service: azure-local

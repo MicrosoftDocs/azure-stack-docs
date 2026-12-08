@@ -2,8 +2,8 @@
 title: Add a Node on Azure Local for Disaggregated Deployments
 description: Learn how to manage capacity on your Azure Local disaggregated deployment by adding a node.
 ms.topic: how-to
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.date: 11/04/2026
 ms.subservice: hyperconverged
 ---

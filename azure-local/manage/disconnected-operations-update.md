@@ -2,8 +2,8 @@
 title: Apply updates for Azure Local disconnected operations
 description: Learn how to update disconnected operations for Azure Local.
 ms.topic: how-to
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.date: 10/07/2026
 ms.reviewer: haraldfianbakken
 ms.subservice: hyperconverged
@@ -47,7 +47,7 @@ Keep your disconnected operations appliance up to date. Follow these steps to do
 1. From the Azure portal, navigate to your disconnected operations appliance.
 1. Select **Updates** and then select the latest version.
 1. Select **Download** and wait for the download to complete in your browser. You can also use the script based download.
-1. Verify that you have downloaded the following files: `Docker.wim`, `OS.wim`, `Package.zip`, `EFI.wim`, `Manifest.xml`, `OperationsModule.zip`, and `Notice.txt`.
+1. Verify that you downloaded the following files: `Docker.wim`, `OS.wim`, `Package.zip`, `EFI.wim`, `Manifest.xml`, `OperationsModule.zip`, `PlatformExtensionPack.zip`, `UpgradeKnowledgeStoreRBACRules.json`, and `Notice.txt`. The file list might be different for different versions. 
 1. Copy the files to a staging folder on the first machine (seed node), such as `C:\AzureLocalDisconnectedOperations\Update`.
 1. Extract `OperationsModule.zip` on the first machine (seed node) to a folder, such as `C:\AzureLocalDisconnectedOperations\Update`.
 
@@ -66,6 +66,22 @@ $context = Set-DisconnectedOperationsClientContext -ManagementEndpointClientCert
 # If you previously exported your bitlocker keys - you can skip the prompt asking you for this during update and enable full automation.
 $env:BypassBitlockerRecoveryKeysPrompt = $true; 
 ```
+
+::: moniker-end
+
+::: moniker range=">=azloc-2609"
+## Install the control plane appliance update
+On the seed node, in the same session as the preceding section, run the following command to install the update.
+
+```powershell
+# Specify the update package path
+$updatePath = "C:\AzureLocalDisconnectedOperations\Update\"
+$updateResult = Install-ApplianceUpdate -UpdatePackagePath $updatePath     
+```
+
+::: moniker-end
+
+::: moniker range="<azloc-2609"
 
 ## Upload the update
 
@@ -109,8 +125,35 @@ On the seed node, in the same session as the preceding section, run the followin
 Start-ApplianceUpdate -TargetVersion $updatePackageResult.UpdatePackageVersion -Wait
 ```
 
+::: moniker-end
+
+::: moniker range=">=azloc-2602"
+
 > [!NOTE]  
 > Update can take several hours and might reboot the control plane appliance. If update fails, the system attempts to roll back to the last known good state and boot back.
+
+::: moniker-end
+
+::: moniker range=">=azloc-2611"
+
+### Back up before and after an update
+
+Add the optional `-EnableBackup` switch to `Start-ApplianceUpdate` to automatically back up the control plane immediately before the update and after it succeeds.
+
+Before using this switch:
+
+- Ensure the installed appliance and the OperationsModule are version 2611 or later.
+- [Create or update the default backup configuration](disconnected-operations-back-up-restore.md#create-or-update-the-default-configuration) with an accessible SMB share, valid share credentials, and an encryption certificate. Both backups use this configuration, not a named configuration. A backup schedule isn't required.
+To enable automatic backups before and after the update, run the following command instead of the preceding `Start-ApplianceUpdate` command.
+```powershell
+Start-ApplianceUpdate -TargetVersion $updatePackageResult.UpdatePackageVersion -EnableBackup -Wait
+```
+
+`-Wait` waits for both backups and the update. A failed pre-update backup prevents the update from starting. A failed post-update backup is reported but doesn't roll back the update.
+
+::: moniker-end
+
+::: moniker range=">=azloc-2602"
 
 ## Get update history
 

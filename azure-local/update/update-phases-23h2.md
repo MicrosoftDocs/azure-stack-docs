@@ -4,8 +4,9 @@ description: Understand the various phases of solution updates applied to Azure 
 author: dominicbetts
 ms.author: dobett
 ms.topic: concept-article
-ms.date: 10/26/2026
+ms.date: 12/07/2026
 ms.subservice: hyperconverged
+ai-usage: ai-assisted
 ---
 
 # Understand update phases of Azure Local
@@ -114,9 +115,23 @@ To inspect the health check results:
     Format-List Title, Status, Severity, Description, Remediation
     ```
 
-By default, an update in the `ReadyToInstall` state transitions to a `HealthCheckExpired` state after three days. If an update installation is triggered in this state, the health check repeats before starting the installation action plan.
+By default, health check results are valid for three days. An update in the `ReadyToInstall` state transitions to `HealthCheckExpired` when it no longer has a current successful health check. If an update installation is triggered in this state, the health check repeats before starting the installation action plan.
 
 For help with troubleshooting updates, see [Troubleshoot updates](update-troubleshooting-23h2.md). For help with troubleshooting health check failures, see [Troubleshoot health check failures](../manage/troubleshoot-health-check-failures.md#preupdate-health-checks).
+
+::: moniker range=">=azloc-2610"
+
+### Daily checks after update preparation
+
+Starting with Azure Local release 2610, daily system health checks use the health-check packages from the prepared update once those packages are extracted and available. Daily checks no longer rely only on the installed health-check definitions while an applicable prepared update is available. You don't need to install the update to use these definitions.
+
+If preparation is cleared or no applicable prepared package is available, daily checks fall back to the installed health-check definitions. Downloading or importing an update alone doesn't switch the daily checks to that update's definitions.
+
+The Update service associates daily check results with the prepared update used to run them. Newer completed daily results are also reflected in the matching update's health-check results. A newer successful daily check for that same prepared update counts when the service evaluates the three-day validity period. A check for a different update, or a check that's still in progress, doesn't refresh that update's health-check validity.
+
+Daily and preparation checks still run at different times. Sharing health-check packages doesn't guarantee identical results if cluster conditions change between runs. Critical and warning failures still require attention before installation.
+
+::: moniker-end
 
 ## Monitor the preparation phase
 

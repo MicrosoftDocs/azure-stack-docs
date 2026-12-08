@@ -4,10 +4,10 @@ metadata:
   titleSuffix: Azure Stack Hub
   description: List of Azure Stack Hub Marketplace FAQs for Windows Server.
   ms.service: azure-stack-hub
-  author: sethmanheim
+  author: scompton1045
   ms.topic: faq
   ms.date: 11/19/2020
-  ms.author: sethm
+  ms.author: scompton
   ms.reviewer: avishwan
   ms.lastreviewed: 11/19/2020
   

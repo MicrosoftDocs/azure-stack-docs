@@ -2,8 +2,8 @@
 title: Use Azure CLI for Disconnected Operations for Azure Local
 description: Learn how to configure Azure CLI for disconnected operations on Azure Local, including cloud setup, certificate trust, and extension installation.
 ms.topic: how-to
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.date: 02/23/2026
 ms.reviewer: haraldfianbakken
 ms.subservice: hyperconverged

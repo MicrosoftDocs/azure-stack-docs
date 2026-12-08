@@ -2,8 +2,8 @@
 title: Plan Your Network for Disconnected Operations on Azure Local
 description: Plan and integrate your network for disconnected operations on Azure Local.
 ms.topic: concept-article
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.date: 02/23/2026
 ai-usage: ai-assisted
 ms.subservice: hyperconverged

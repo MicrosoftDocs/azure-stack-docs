@@ -2,8 +2,8 @@
 title: Deploy Windows Server Azure Edition VMs on Azure Local, version 23H2
 description: Learn how to deploy Windows Server Azure Edition VMs on Azure Local, version 23H2 starting with an image in Azure Local Marketplace or Azure Marketplace.
 ms.topic: install-set-up-deploy
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.service: azure-local
 ms.custom:
   - devx-track-azurecli

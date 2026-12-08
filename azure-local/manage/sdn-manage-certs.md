@@ -2,8 +2,8 @@
 title: Manage certificates for Software Defined Networking (SDN) managed by on-premises tools
 description: Learn how to manage certificates for Network Controller Northbound and Southbound communications when you deploy Software Defined Networking (SDN) managed by on-premises tools.
 ms.topic: how-to
-ms.author: robess
-author: ronmiab
+ms.author: scompton
+author: scompton1045
 ms.date: 09/05/2025
 ms.subservice: hyperconverged
 ---

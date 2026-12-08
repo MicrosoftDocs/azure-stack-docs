@@ -1,8 +1,8 @@
 ---
 title: Manage resources for Azure Local VMs enabled by Azure Arc
 description: Learn how to manage resources like data disks and network interfaces on an Azure Local VM enabled by Azure Arc.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.service: azure-local
 ms.date: 01/14/2026

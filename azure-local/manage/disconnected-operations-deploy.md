@@ -2,8 +2,8 @@
 title: Deploy Disconnected Operations for Azure Local 
 description: Learn how to deploy disconnected operations for Azure Local in your datacenter 
 ms.topic: how-to
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.date: 10/19/2026
 ms.reviewer: haraldfianbakken
 ms.subservice: hyperconverged
@@ -66,7 +66,7 @@ Before you deploy Azure Local with disconnected operations, you need the followi
 
 ## Deployment sequence  
 
-Deploy Azure Local with disconnected operations on non-premier hardware stock keeping units (SKUs). For more information, see [Azure Local Catalog](https://azurelocalsolutions.azure.microsoft.com/).
+Deploy Azure Local with disconnected operations on premier hardware stock keeping units (SKUs). For more information, see [Azure Local Catalog](https://azurelocalsolutions.azure.microsoft.com/).
 
 You deploy and configure Azure Local with disconnected operations in multiple steps. The following image shows the overall journey, including post-deployment.
 
@@ -493,15 +493,15 @@ Verify the deployment before creating local Azure resources.
 
 To initialize each node, run this PowerShell script. Modify the variables necessary to match your environment details:
 
-| Azure Local Disconnected Operations | Target Solution Version |
+| Azure Local disconnected operations | Target solution version |
 | --- | --- |
-| 2604 | 12.2604.1003.1005 |
-| 2605 | 12.2605.1003.1003 |
-| 2606 | 12.2606.1003.205 |
-| 2607 | 12.2607.1003.73 |
-| 2608 | 12.2608.1003.9 | 
-| 2609 | 12.2609.1003.7 | 
 | 2610 | 12.2610.1004.41 |
+| 2609 | 12.2609.1003.7 |
+| 2608 | 12.2608.1003.9 |
+| 2607 | 12.2607.1003.73 |
+| 2606 | 12.2606.1003.205 |
+| 2605 | 12.2605.1003.1003 |
+| 2604 | 12.2604.1003.1005 |
 
 ::: moniker-end
 
@@ -656,6 +656,18 @@ Create the Azure Key Vault before you deploy Azure Local to avoid long deploymen
 For a code example, see [Known issues](./disconnected-operations-known-issues.md).
 
 After you create the Key Vault, wait 5 minutes before you continue with the next portal deployment step.
+
+## Review Azure Local update platform expansion packs
+
+In some cases - there might be security fixes or hotfixes to Azure Local that is shipped after the control plane monthly release. 
+Always review if there are newer Azure Local updates available that should be installed prior to deploying Azure Local instances.
+
+Follow these steps:
+1. Access the Azure portal from a browser of your choice.
+1. Navigate to your Azure Local disconnected operations instance
+1. Navigate to Platform expansion packs
+1. Look for the name 'azure-local-platform' and compatible with version matching your control plane version
+1. Download the expansion pack and install it using the steps in [Manage platform expansion packs for disconnected operations](../manage/disconnected-operations-platform-expansion-packs.md).  
 
 ## Deploy the management cluster (first Azure Local instance)
 

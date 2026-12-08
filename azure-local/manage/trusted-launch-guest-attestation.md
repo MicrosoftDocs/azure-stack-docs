@@ -2,8 +2,8 @@
 title: Guest attestation for Trusted launch for Azure Local VMs
 description: Learn how guest attestation works for Trusted launch for Azure Local VMs.
 ms.topic: how-to
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.service: azure-local
 ms.date: 10/21/2025
 ms.subservice: hyperconverged
