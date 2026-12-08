@@ -3,7 +3,7 @@ title: Register Azure Local with Azure Arc without using Arc Gateway
 description: Learn how to register Azure Local with Azure Arc with and without proxy setup. The proxy configuration can be done via an Arc script or via the Configurator app on Azure Local. 
 author: scompton1045
 ms.topic: how-to
-ms.date: 10/13/2026
+ms.date: 12/01/2026
 ms.author: scompton
 ms.service: azure-local
 zone_pivot_groups: register-arc-options
@@ -101,8 +101,7 @@ $ArmAccessToken = [System.Net.NetworkCredential]::new("", $armTokenResponse.Toke
 
 # Optional: The target Azure Local solution version for initial deployment after Azure Arc registration. If omitted, select a version from the available options.
 $TargetSolutionVersion = "<solution-version>"
-```
-
+``` 
 <details>
 <summary>Expand this section to see an example output.</summary>
 
@@ -117,6 +116,8 @@ PS C:\Users\SetupUser> $TargetSolutionVersion = "12.2602.1002.10"
 ```
 
 </details>
+
+[!INCLUDE [optional-handle-target-solution-version](../includes/optional-handle-target-solution-version.md)]
 
 ## Step 3: Run registration script
 
@@ -176,7 +177,6 @@ Make sure the following prerequisites are met before proceeding:
 
 ## Step 1: Review script parameters
 
-
 Review the parameters used in the script:
 
 | Parameters | Description |
@@ -231,6 +231,7 @@ PS C:\Users\SetupUser> $TargetSolutionVersion = "12.2602.1002.10"
 ```
 </details>
 
+[!INCLUDE [optional-handle-target-solution-version](../includes/optional-handle-target-solution-version.md)]
 
 ## Step 3: Run registration script
 
@@ -245,7 +246,6 @@ PS C:\Users\SetupUser> $TargetSolutionVersion = "12.2602.1002.10"
 
 > [!NOTE]
 > Once an Azure Local machine is registered with Azure Arc, the only way to undo the registration is to install the operating system again on the machine.
-
 
 # [Via Configurator app](#tab/app)
 
@@ -264,7 +264,6 @@ PS C:\Users\SetupUser> $TargetSolutionVersion = "12.2602.1002.10"
 ---
 
 ::: zone-end
-
 
 ## Next steps
 
@@ -297,12 +296,10 @@ Make sure the following prerequisites are met before proceeding:
 - You have access to Azure Local machines running release 2503 or 2504. 
 - You have assigned the appropriate permissions to the subscription used for registration. For more information, see [Assign required permissions for Azure Local deployment](deployment-arc-register-server-permissions.md).
 
-
 > [!IMPORTANT]
 > Run these steps as a local administrator on every Azure Local machine that you intend to cluster.
 
 ## Review script parameters
-
 
 Review the parameters used in the script:
 
@@ -316,9 +313,7 @@ Review the parameters used in the script:
 |`AccountID`        |The user who registers and deploys the instance.        |
 |`DeviceCode`       |The device code displayed in the console at `https://microsoft.com/devicelogin` and is used to sign in to the device.       |
 
-
 ## Set parameters
-
 
 1. Set the parameters required for the registration script.
 
@@ -386,10 +381,7 @@ Review the parameters used in the script:
 
     </details>
    
-
-
 ## Run registration script
-
 
 1. Finally run the Arc registration script. The script takes a few minutes to run.
 
@@ -581,12 +573,10 @@ Make sure the following prerequisites are met before proceeding:
 - You have access to Azure Local machines running release 2503 or 2504.
 - You have assigned the appropriate permissions to the subscription used for registration. For more information, see [Assign required permissions for Azure Local deployment](deployment-arc-register-server-permissions.md).
 
-
 > [!IMPORTANT]
 > Run these steps as a local administrator on every Azure Local machine that you intend to cluster.
 
 ## Review script parameters
-
 
 Review the parameters used in the script:
 
@@ -600,7 +590,6 @@ Review the parameters used in the script:
 |`DeviceCode`       |The device code displayed in the console at `https://microsoft.com/devicelogin` and is used to sign in to the device.       |
 
 ## Set parameters
-
 
 1. Set the parameters.
 
@@ -618,7 +607,6 @@ Review the parameters used in the script:
     $Region = "eastus"
     
     ```
-
 
     <details>
     <summary>Expand this section to see an example output.</summary>
@@ -663,7 +651,6 @@ Review the parameters used in the script:
     ```
 
     </details>
-
 
 ## Run registration script
 
@@ -710,7 +697,6 @@ PS C:\Users\Administrator>
 
 > [!NOTE]
 > Once an Azure Local machine is registered with Azure Arc, the only way to undo the registration is to install the operating system again on the machine.
-
 
 # [Via Configurator app (Preview)](#tab/app)
 
@@ -779,7 +765,6 @@ Before you begin, make sure that you complete the following prerequisites:
 1. On the **Arc agent setup** tab, provide the following inputs:
 
    :::image type="content" source="media/deployment-without-azure-arc-gateway/arc-agent-setup-tab-no-gateway.png" alt-text="Screenshot of the Arc agent setup tab in the Configurator app for Azure Local." lightbox="media/deployment-without-azure-arc-gateway/arc-agent-setup-tab-no-gateway.png":::
-
 
    1. The **Cloud type** is populated automatically as `Azure`.
 
