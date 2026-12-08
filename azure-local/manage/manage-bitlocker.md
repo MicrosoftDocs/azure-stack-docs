@@ -201,6 +201,7 @@ Follow these steps to disable volume encryption by using BitLocker:
 
 > [!NOTE]
 > If the cluster is domain joined, you can retrieve BitLocker keys at any time from your local Active Directory. If the cluster is down and you don't have the keys, you might be unable to access the encrypted data on the cluster. To save your BitLocker recovery keys, we recommend that you export and store them in a secure external location such as Azure Key Vault.
+> 
 > For clusters deployed using local identity with Azure Key Vault, you can retrieve BitLocker Keys from the cluster Key Vault.
 
 To export the recovery keys for your cluster, follow these steps:
