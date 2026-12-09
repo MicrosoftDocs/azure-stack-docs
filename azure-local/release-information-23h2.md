@@ -5,8 +5,9 @@ author: scompton1045
 ms.author: scompton
 ms.topic: release-notes
 ms.service: azure-local
-ms.date: 12/02/2026
+ms.date: 12/09/2026
 ms.subservice: hyperconverged
+ai-usage: ai-assisted
 ---
 
 # Azure Local release information
@@ -39,6 +40,8 @@ The following diagram illustrates the feature builds, cumulative updates, securi
 
 - To keep your Azure Local solution in a supported state, install updates within the N-6 released build window, where N is the latest released build. For example, when 2611 is the latest released build (N), 2605 is six releases behind (N-6) and is the oldest supported build.
 
+- Before you apply an Azure Local update, review the release notes for that build. Each release can include security updates, new features and improvements, and fixes for known issues. Use this information to plan updates based on your organization's needs. You don't need to install every update, but you must follow supported update paths and keep your solution within the N-6 support window.
+
 - Azure Arc resource bridge requires solution updates to be applied within one year. This requirement is critical to keep certificates valid and the Azure Local VM functionality working.
 
 - If the `AzureEdgeAlerts` extension is installed, update it to version 12.2607.5.0 or later before updating Azure Local to version 2610.
@@ -70,17 +73,42 @@ If your cluster supports [Solution Builder Extension software updates](./update/
 The following tables summarize the release information for Azure Local across all supported versions. All dates are listed in ISO 8601 format: *YYYY-MM-DD*. After you upgrade your solution, you might see 12.x versions. These versions are supported.
 
 > [!IMPORTANT]
-> New deployments use build **12.2611.1004.10** by default unless you select another version.
+> New deployments use build **12.2611.1004.12** by default unless you select another version.
 
-| Solution version | OS build | Security update | What's new | Known issues |
-| ------ | ------- | --------------- | ---------- | ------------ |
-| 12.2611.1004.12 <br><br> Availability date: 2026-12-10 <br><br> 12.2611.1004.10 <br><br> Availability date: 2026-12-02 <br><br> Supersedes: 12.2611.1004.9 <br><br> Availability date: 2026-11-20 | 26100.34029 (12.2611.1004.12)<br><br>26100.33822 (12.2611.1004.10 and 12.2611.1004.9) | [December OS security update](./security-update/security-update.md#december-os-security-update-kb5134635-for-azure-local)<br><br>[November OS security update](./security-update/security-update.md?view=azloc-2611&preserve-view=true#november-os-security-update-kb5131080-for-azure-local) | [Features and improvements](./whats-new.md#features-and-improvements-in-2611) | [Known issues](./known-issues.md?view=azloc-2611&preserve-view=true) |
-| 12.2610.1004.58 <br><br> Availability date: 2026-12-10 <br><br> Supersedes: 12.2610.1004.57 <br><br> Availability date: 2026-12-02 <br><br> Supersedes: 12.2610.1004.55 <br><br> Availability date: 2026-11-20 <br><br> Supersedes: 12.2610.1004.54 <br><br> Availability date: 2026-11-14 <br><br> 12.2610.1004.50 <br><br> Availability date: 2026-11-02 <br><br> Supersedes: 12.2610.1004.41 <br><br> Availability date: 2026-10-22 | 26100.33822 (12.2610.1004.58, 12.2610.1004.57, 12.2610.1004.55, and 12.2610.1004.54) <br><br> 26100.33650 (12.2610.1004.50 and 12.2610.1004.41) | [November OS security update](security-update/security-update.md?view=azloc-2610&preserve-view=true#november-os-security-update-kb5131080-for-azure-local) <br><br> [October OS security update](security-update/security-update.md?view=azloc-2610&preserve-view=true&tabs=new-deployments) | [Features and improvements](./whats-new.md?view=azloc-2610&preserve-view=true#features-and-improvements-in-2610) | [Known issues](./known-issues.md?view=azloc-2610&preserve-view=true) |
-| 12.2609.1003.7 <br><br> Availability date: 2026-09-11 | 26100.33438 | [September OS security update](security-update/security-update.md?view=azloc-2609&preserve-view=true&tabs=new-deployments) | [Features and improvements](./whats-new.md?view=azloc-2609&preserve-view=true#features-and-improvements-in-2609) | [Known issues](./known-issues.md?view=azloc-2609&preserve-view=true) |
-| 12.2608.1003.9 <br><br> Availability date: 2026-09-01 <br><br> Supersedes: 12.2608.1003.8 <br><br> Availability date: 2026-08-18 | 26100.33296 | [August OS security update](security-update/security-update.md?view=azloc-2608&preserve-view=true&tabs=new-deployments) | [Features and improvements](./whats-new.md?view=azloc-2608&preserve-view=true#features-and-improvements-in-2608) | [Known issues](./known-issues.md?view=azloc-2608&preserve-view=true) |
-| 12.2607.1003.73 <br><br> Availability date: 2026-08-07 <br><br> Supersedes: 12.2607.1003.71 <br><br> Availability date: 2026-07-29 <br><br> Supersedes: 12.2607.1003.69 <br><br> Availability date: 2026-07-22 | 26100.33158 | [July OS security update](security-update/security-update.md?view=azloc-2607&preserve-view=true&tabs=new-deployments) | [Features and improvements](./whats-new.md?view=azloc-2607&preserve-view=true#features-and-improvements-in-2607) | [Known issues](./known-issues.md?view=azloc-2607&preserve-view=true) |
-| 12.2606.1003.205 <br><br> Availability date: 2026-06-15 | 26100.32995 | [June OS security update](security-update/security-update.md?view=azloc-2606&preserve-view=true&tabs=new-deployments) | [Features and improvements](./whats-new.md?view=azloc-2606&preserve-view=true#features-and-improvements-in-2606) | [Known issues](./known-issues.md?view=azloc-2606&preserve-view=true) |
-| 12.2605.1003.1003 <br><br> Availability date: 2026-06-18 <br><br> Supersedes 12.2605.1003.210 <br><br> Availability date: 2026-05-28 | 26100.32860 | [May OS security update](security-update/security-update.md?view=azloc-2605&preserve-view=true&tabs=new-deployments) | [Features and improvements](./whats-new.md?view=azloc-2605&preserve-view=true#features-and-improvements-in-2605) | [Known issues](./known-issues.md?view=azloc-2605&preserve-view=true) |
+Each row maps a solution version to its OS build and security update. The availability date appears beneath the solution version, followed by **Superseded by** when a replacement version is listed.
+
+| Solution version | OS build | Security update |
+| ------ | ------- | --------------- |
+| **12.2611.1004.12**<br>Availability date: 2026-12-10 | 26100.34029 | [December OS security update](./security-update/security-update.md#december-os-security-update-kb5134635-for-azure-local) |
+| **12.2611.1004.10**<br>Availability date: 2026-12-02Superseded by: 12.2611.1004.12 | 26100.33822 | [November OS security update](./security-update/security-update.md?view=azloc-2611&preserve-view=true#november-os-security-update-kb5131080-for-azure-local) |
+| **12.2611.1004.9**<br>Availability date: 2026-11-20<br>Superseded by: 12.2611.1004.10 | 26100.33822 | [November OS security update](./security-update/security-update.md?view=azloc-2611&preserve-view=true#november-os-security-update-kb5131080-for-azure-local) |
+| **12.2610.1004.58**<br>Availability date: 2026-12-10 | 26100.33822 | [November OS security update](security-update/security-update.md?view=azloc-2610&preserve-view=true#november-os-security-update-kb5131080-for-azure-local) |
+| **12.2610.1004.57**<br>Availability date: 2026-12-02<br>Superseded by: 12.2610.1004.58 | 26100.33822 | [November OS security update](security-update/security-update.md?view=azloc-2610&preserve-view=true#november-os-security-update-kb5131080-for-azure-local) |
+| **12.2610.1004.55**<br>Availability date: 2026-11-20<br>Superseded by: 12.2610.1004.57 | 26100.33822 | [November OS security update](security-update/security-update.md?view=azloc-2610&preserve-view=true#november-os-security-update-kb5131080-for-azure-local) |
+| **12.2610.1004.54**<br>Availability date: 2026-11-14<br>Superseded by: 12.2610.1004.55  | 26100.33822 | [November OS security update](security-update/security-update.md?view=azloc-2610&preserve-view=true#november-os-security-update-kb5131080-for-azure-local) |
+| **12.2610.1004.50**<br>Availability date: 2026-11-02<br>Superseded by: 12.2610.1004.54 | 26100.33650 | [October OS security update](security-update/security-update.md?view=azloc-2610&preserve-view=true&tabs=new-deployments) |
+| **12.2610.1004.41**<br>Availability date: 2026-10-22<br>Superseded by: 12.2610.1004.50 | 26100.33650 | [October OS security update](security-update/security-update.md?view=azloc-2610&preserve-view=true&tabs=new-deployments) |
+| **12.2609.1003.7**<br>Availability date: 2026-09-11 | 26100.33438 | [September OS security update](security-update/security-update.md?view=azloc-2609&preserve-view=true&tabs=new-deployments) |
+| **12.2608.1003.9**<br>Availability date: 2026-09-01 | 26100.33296 | [August OS security update](security-update/security-update.md?view=azloc-2608&preserve-view=true&tabs=new-deployments) |
+| **12.2608.1003.8**<br>Availability date: 2026-08-18<br>Superseded by: 12.2608.1003.9 | 26100.33296 | [August OS security update](security-update/security-update.md?view=azloc-2608&preserve-view=true&tabs=new-deployments) |
+| **12.2607.1003.73**<br>Availability date: 2026-08-07 | 26100.33158 | [July OS security update](security-update/security-update.md?view=azloc-2607&preserve-view=true&tabs=new-deployments) |
+| **12.2607.1003.71**<br>Availability date: 2026-07-29<br>Superseded by: 12.2607.1003.73 | 26100.33158 | [July OS security update](security-update/security-update.md?view=azloc-2607&preserve-view=true&tabs=new-deployments) |
+| **12.2607.1003.69**<br>Availability date: 2026-07-22<br>Superseded by: 12.2607.1003.71 | 26100.33158 | [July OS security update](security-update/security-update.md?view=azloc-2607&preserve-view=true&tabs=new-deployments) |
+| **12.2606.1003.205**<br>Availability date: 2026-06-15 | 26100.32995 | [June OS security update](security-update/security-update.md?view=azloc-2606&preserve-view=true&tabs=new-deployments) |
+| **12.2605.1003.1003**<br>Availability date: 2026-06-18 | 26100.32860 | [May OS security update](security-update/security-update.md?view=azloc-2605&preserve-view=true&tabs=new-deployments) |
+| **12.2605.1003.210**<br>Availability date: 2026-05-28<br>Superseded by: 12.2605.1003.1003 | 26100.32860 | [May OS security update](security-update/security-update.md?view=azloc-2605&preserve-view=true&tabs=new-deployments) |
+
+The following table provides feature and known issue information for each supported release train.
+
+| Release train | What's new | Known issues |
+| ------ | ---------- | ------------ |
+| 2611 | [Features and improvements](./whats-new.md#features-and-improvements-in-2611) | [Known issues](./known-issues.md?view=azloc-2611&preserve-view=true) |
+| 2610 | [Features and improvements](./whats-new.md?view=azloc-2610&preserve-view=true#features-and-improvements-in-2610) | [Known issues](./known-issues.md?view=azloc-2610&preserve-view=true) |
+| 2609 | [Features and improvements](./whats-new.md?view=azloc-2609&preserve-view=true#features-and-improvements-in-2609) | [Known issues](./known-issues.md?view=azloc-2609&preserve-view=true) |
+| 2608 | [Features and improvements](./whats-new.md?view=azloc-2608&preserve-view=true#features-and-improvements-in-2608) | [Known issues](./known-issues.md?view=azloc-2608&preserve-view=true) |
+| 2607 | [Features and improvements](./whats-new.md?view=azloc-2607&preserve-view=true#features-and-improvements-in-2607) | [Known issues](./known-issues.md?view=azloc-2607&preserve-view=true) |
+| 2606 | [Features and improvements](./whats-new.md?view=azloc-2606&preserve-view=true#features-and-improvements-in-2606) | [Known issues](./known-issues.md?view=azloc-2606&preserve-view=true) |
+| 2605 | [Features and improvements](./whats-new.md?view=azloc-2605&preserve-view=true#features-and-improvements-in-2605) | [Known issues](./known-issues.md?view=azloc-2605&preserve-view=true) |
 
 ### Unsupported versions of Azure Local
 
