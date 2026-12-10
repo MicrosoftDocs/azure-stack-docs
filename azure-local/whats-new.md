@@ -69,9 +69,9 @@ This section describes release highlights and any subsequent security updates fo
 
 ### Security updates
 
-#### November 2026 (solution version 12.2610.1004.58)
+#### November 2026 (solution version 12.2610.1004.57)
 
-The November 2026 security update to Azure Local 2610 for hyperconverged deployments is version **12.2610.1004.58**, displayed as **2026.10 Feature Update + November Security Updates**. For more information, see [November OS security update for Azure Local](./security-update/security-update.md?view=azloc-2610&preserve-view=true#november-os-security-update-kb5131080-for-azure-local).
+The November 2026 security update to Azure Local 2610 for hyperconverged deployments is version **12.2610.1004.57**, displayed as **2026.10 Feature Update + November Security Updates**. For more information, see [November OS security update for Azure Local](./security-update/security-update.md?view=azloc-2610&preserve-view=true#november-os-security-update-kb5131080-for-azure-local).
 
 - **OS changes**:
   - This update includes OS build **26100.33822**. For available solution builds and the default build for new deployments, see [Release information summary](./release-information-23h2.md).

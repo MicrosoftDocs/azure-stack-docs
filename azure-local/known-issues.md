@@ -102,10 +102,10 @@ The latest update for the 2610 release of Azure Local is:
 
 | Solution version | OS build |
 | -- | -- |
-| 12.2610.1004.58 | 26100.33822 |
+| 12.2610.1004.57 | 26100.33822 |
 
 > [!IMPORTANT]
-> New deployments of this software use the **12.2610.1004.58** build.
+> New deployments of this software use the **12.2610.1004.57** build.
 The release notes for this version include the issues fixed in this release, known issues in this release, and known issues carried over from previous versions.
 
 For OS security update details, see [Security updates for Azure Local](./security-update/security-update.md?view=azloc-2610&preserve-view=true).
@@ -119,7 +119,6 @@ The following table lists the fixed issues in this release:
 
 | Feature | Issue | Comments | Solution version |
 | ------ | ------ | ------- | -------- |
-| Security <!--40961310--> | Automatic internal certificate rotation might not run as expected 10 days before expiration, putting internal certificates at risk of expiring. | The issue preventing automatic internal certificate rotation before expiration is resolved. | 12.2610.1004.58 |
 | Update <!--40909356--> | Updates to Azure Local versions 2610 and 2611 required version 2609 as an intermediate update because of an issue with older .NET installers. | The installer issue is resolved. Version 2609 is no longer required as an intermediate update. | 12.2610.1004.57 |
 | Storage <!--40773129--> | On initial deployment of clusters with NVMe and HDD storage, Storage Spaces Direct (S2D) cache can be incorrectly disabled because the storage configuration is detected as HDD-only. | Initial deployment now correctly enables S2D cache on clusters with NVMe and HDD storage. | 12.2610.1004.55 |
 | Update orchestration | An SMB-related issue can cause a cluster node to stop with error code `0x50`. |The update process now applies the required registry configuration before Cluster-Aware Updating to prevent the SMB-related `0x50` stop error.| 12.2610.1004.54 |
