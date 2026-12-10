@@ -4,7 +4,7 @@ description: Read about the known issues and fixed issues in Azure Local.
 author: scompton1045
 ms.author: scompton
 ms.topic: troubleshooting-general
-ms.date: 12/09/2026
+ms.date: 12/10/2026
 ms.subservice: hyperconverged
 ---
 
@@ -43,7 +43,6 @@ The following table lists the issues fixed in this release:
 
 | Feature | Issue | Comments | Solution version |
 |---|---|---|---|
-| Security <!--40961311--> | Automatic internal certificate rotation might not run as expected 10 days before expiration, putting internal certificates at risk of expiring. | The issue preventing automatic internal certificate rotation before expiration is resolved. | 12.2611.1004.12 |
 | Security <!--40594474--> | Microsoft Defender flags OpenSSL in the IGVM agent. | This release addresses the OpenSSL issue flagged by Microsoft Defender in the IGVM agent. | 12.2611.1004.12 |
 | <!--40909356--> Update | Updates to Azure Local versions 2610 and 2611 required version 2609 as an intermediate update because of an issue with older .NET installers. | The installer issue is resolved. Version 2609 is no longer required as an intermediate update. | 12.2611.1004.10 |
 | <!--40412688--> Update | Zero-downtime updates can fail when Azure Local Deployment Orchestrator (ALDO) encounters a download-tool dependency. | The update process now resolves the download-tool dependency so zero-downtime updates can continue. | 12.2611.1004.9 |
