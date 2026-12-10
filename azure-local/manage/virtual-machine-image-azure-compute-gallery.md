@@ -62,7 +62,7 @@ To transfer your Azure Compute Gallery image to be an Azure Local compatible ima
     ```
 
     ```azurecli
-    az disk grant-access --resource-group $resource_group --name $diskName --duration-in-seconds $sasExpiryDuration --query [accessSas] -o tsv
+    az disk grant-access --resource-group $resource_group --name $diskName --duration-in-seconds $sasExpiryDuration --query [accessSAS] -o tsv
     ```
 
 ### Set parameters
