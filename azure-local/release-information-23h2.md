@@ -80,7 +80,7 @@ Each row maps a solution version to its OS build and security update. The availa
 | Solution version | OS build | Security update |
 | ------ | ------- | --------------- |
 | **12.2611.1004.12**<br>Availability date: 2026-12-10 | 26100.34029 | [December OS security update](./security-update/security-update.md#december-os-security-update-kb5134635-for-azure-local) |
-| **12.2611.1004.10**<br>Availability date: 2026-12-02Superseded by: 12.2611.1004.12 | 26100.33822 | [November OS security update](./security-update/security-update.md?view=azloc-2611&preserve-view=true#november-os-security-update-kb5131080-for-azure-local) |
+| **12.2611.1004.10**<br>Availability date: 2026-12-02<br>Superseded by: 12.2611.1004.12 | 26100.33822 | [November OS security update](./security-update/security-update.md?view=azloc-2611&preserve-view=true#november-os-security-update-kb5131080-for-azure-local) |
 | **12.2611.1004.9**<br>Availability date: 2026-11-20<br>Superseded by: 12.2611.1004.10 | 26100.33822 | [November OS security update](./security-update/security-update.md?view=azloc-2611&preserve-view=true#november-os-security-update-kb5131080-for-azure-local) |
 | **12.2610.1004.58**<br>Availability date: 2026-12-10 | 26100.33822 | [November OS security update](security-update/security-update.md?view=azloc-2610&preserve-view=true#november-os-security-update-kb5131080-for-azure-local) |
 | **12.2610.1004.57**<br>Availability date: 2026-12-02<br>Superseded by: 12.2610.1004.58 | 26100.33822 | [November OS security update](security-update/security-update.md?view=azloc-2610&preserve-view=true#november-os-security-update-kb5131080-for-azure-local) |
