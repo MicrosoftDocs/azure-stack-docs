@@ -4,7 +4,7 @@ description: Read about the known issues and fixed issues in Azure Local.
 author: scompton1045
 ms.author: scompton
 ms.topic: troubleshooting-general
-ms.date: 12/02/2026
+ms.date: 12/10/2026
 ms.subservice: hyperconverged
 ---
 
@@ -23,14 +23,15 @@ For more information about new features in this release, see [What's new for Azu
 
 ## Known issues for version 2611
 
-For the 2611 release of Azure Local, Microsoft released the following update:
+For the 2611 release of Azure Local, Microsoft released the following updates:
 
 | Solution version | OS build |
 | -- | -- |
+| 12.2611.1004.12 | 26100.34029 |
 | 12.2611.1004.10 | 26100.33822 |
 
 > [!IMPORTANT]
-> New deployments of this software use the **12.2611.1004.10** build.
+> New deployments of this software use the **12.2611.1004.12** build.
 The release notes for this version include the issues fixed in this release, known issues in this release, and known issues carried over from previous versions.
 
 > [!NOTE]
@@ -42,6 +43,7 @@ The following table lists the issues fixed in this release:
 
 | Feature | Issue | Comments | Solution version |
 |---|---|---|---|
+| Security <!--40594474--> | Microsoft Defender flags OpenSSL in the IGVM agent. | This release addresses the OpenSSL issue flagged by Microsoft Defender in the IGVM agent. | 12.2611.1004.12 |
 | <!--40909356--> Update | Updates to Azure Local versions 2610 and 2611 required version 2609 as an intermediate update because of an issue with older .NET installers. | The installer issue is resolved. Version 2609 is no longer required as an intermediate update. | 12.2611.1004.10 |
 | <!--40412688--> Update | Zero-downtime updates can fail when Azure Local Deployment Orchestrator (ALDO) encounters a download-tool dependency. | The update process now resolves the download-tool dependency so zero-downtime updates can continue. | 12.2611.1004.9 |
 | <!--40422158--> Deployment and node lifecycle | On multi-node deployments, installation can fail when the `Add-CauClusterRole` operation can't add the Cluster-Aware Updating role. | The deployment workflow has been updated to address the failure when adding the Cluster-Aware Updating role. | 12.2611.1004.9 |
@@ -116,7 +118,7 @@ The following table lists the fixed issues in this release:
 
 | Feature | Issue | Comments | Solution version |
 | ------ | ------ | ------- | -------- |
-| <!--40909356--> Update | Updates to Azure Local versions 2610 and 2611 required version 2609 as an intermediate update because of an issue with older .NET installers. | The installer issue is resolved. Version 2609 is no longer required as an intermediate update. | 12.2610.1004.57 |
+| Update <!--40909356--> | Updates to Azure Local versions 2610 and 2611 required version 2609 as an intermediate update because of an issue with older .NET installers. | The installer issue is resolved. Version 2609 is no longer required as an intermediate update. | 12.2610.1004.57 |
 | Storage <!--40773129--> | On initial deployment of clusters with NVMe and HDD storage, Storage Spaces Direct (S2D) cache can be incorrectly disabled because the storage configuration is detected as HDD-only. | Initial deployment now correctly enables S2D cache on clusters with NVMe and HDD storage. | 12.2610.1004.55 |
 | Update orchestration | An SMB-related issue can cause a cluster node to stop with error code `0x50`. |The update process now applies the required registry configuration before Cluster-Aware Updating to prevent the SMB-related `0x50` stop error.| 12.2610.1004.54 |
 | Update orchestration <!--40312999--> | Update preparation telemetry can be missing, limiting diagnostic information available during update preparation. | Update preparation now generates the expected telemetry for improved diagnostics. | 12.2610.1004.50 |

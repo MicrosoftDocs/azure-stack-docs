@@ -17,6 +17,26 @@ This article lists the features and improvements that are available in hyperconv
 
 ## Features and improvements in 2611
 
+This section describes release highlights and any subsequent security updates for hyperconverged deployments of Azure Local. For available solution builds and the default build for new deployments, see [Release information summary](./release-information-23h2.md).
+
+### Security updates
+
+#### December 2026 (solution version 12.2611.1004.12)
+
+The December 2026 security update to Azure Local 2611 for hyperconverged deployments is version **12.2611.1004.12**, displayed as **2026.11 Feature Update + December Security Updates**. For more information, see [December OS security update for Azure Local](./security-update/security-update.md#december-os-security-update-kb5134635-for-azure-local).
+
+- **OS changes**:
+  - This update includes OS build **26100.34029**. For available solution builds and the default build for new deployments, see [Release information summary](./release-information-23h2.md).
+
+- **.NET updates**:
+  - This build uses .NET version **8.0.34** for both .NET Runtime and ASP.NET Core. For more information, see [Download .NET 8.0](https://dotnet.microsoft.com/download/dotnet/8.0).
+
+  - This build uses .NET version **10.0.16** for both .NET Runtime and ASP.NET Core. For more information, see [Download .NET 10.0](https://dotnet.microsoft.com/download/dotnet/10.0).
+
+- **PowerShell updates**: This build uses PowerShell version **7.6.11** (built on .NET 10). For more information, see [PowerShell 7.6 changelog](https://github.com/PowerShell/PowerShell/blob/master/CHANGELOG/7.6.md).
+
+### Release highlights
+
 The November 2026 release of hyperconverged deployments of Azure Local is version **12.2611.1004.10**. For more information, see [Release information summary](./release-information-23h2.md).
 
 This release includes various reliability improvements and bug fixes.
