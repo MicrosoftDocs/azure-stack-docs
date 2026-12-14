@@ -40,6 +40,7 @@ Follow these steps to assign Azure permissions for deployment from the Azure por
 
     - **Azure Stack HCI Administrator**
     - **Reader**
+    - **Cloud Application Administrator** 
 
 1. In the Azure portal, go to the resource group used to register the machines on your subscription. In the left pane, select **Access control (IAM)**. In the right pane, select **+ Add** and from the dropdown list, select **Add role assignment**.
 
