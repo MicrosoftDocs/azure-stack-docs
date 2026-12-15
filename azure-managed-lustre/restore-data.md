@@ -2,7 +2,7 @@
 title: Restore data from Azure Blob Storage to Azure Managed Lustre
 description: Learn how to prefetch blob contents in an Azure Managed Lustre file system by using Lustre HSM restore commands.
 ms.topic: how-to
-ms.date: 10/16/2026
+ms.date: 12/15/2026
 author: akashdubey
 ms.author: akashdubey
 ms.reviewer: brianl
@@ -14,15 +14,9 @@ By default, an import adds the blob names and metadata to the file system namesp
 
 For certain workloads and scenarios, you might prefer to restore blob data from a container before it is first accessed. You can prefetch the contents of blobs to avoid the initial delay when a client accesses the data for the first time after import.
 
-To prefetch the contents of blobs, use the Lustre `lfs hsm_restore` command from a mounted client with `sudo` capabilities. The following command prefetches the contents of the blobs into the file system:
+To prefetch the contents of blobs, use the Lustre `lfs hsm_restore` command from a mounted client with `sudo` capabilities.
 
-```bash
-nohup find local/directory -type f -print0 | xargs -0 -n 1 sudo lfs hsm_restore &
-```
-
-This command tells the metadata server to asynchronously process a restoration request. The command line doesn't wait for the restore to complete. The command line can queue up a large number of entries for restore at the metadata server. This approach can overwhelm the metadata server and degrade performance for restores.
-
-To avoid this potential performance issue, create a basic script that attempts to walk the path and issues restore requests in batches of a specified size. To achieve reasonable performance and avoid overwhelming the metadata server, use batch sizes from 1,000 to 5,000 requests.
+To safely restore many files in batches, see the following script.
 
 ## Example: Create a batch restore script
 
