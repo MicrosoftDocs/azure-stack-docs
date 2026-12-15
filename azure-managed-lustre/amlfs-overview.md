@@ -67,12 +67,12 @@ Kubernetes can simplify configuring and deploying virtual client endpoints for y
 
 - Deploying a CSI node plugin as a DaemonSet.
 
-To learn more about this feature, see [Use the Azure Managed Lustre CSI driver with Azure Kubernetes Service](use-csi-driver-kubernetes.md).
+To learn more about this feature, see [Use the Azure Managed Lustre CSI driver with Azure Kubernetes Service](/azure/aks/azure-managed-lustre-overview).
 
-To find out which driver versions to use, see [Compatible Kubernetes versions](use-csi-driver-kubernetes.md#supported-kubernetes-and-aks-versions).
+To find out which driver versions to use, see [Compatible Kubernetes versions](/azure/aks/azure-managed-lustre-overview#supported-kubernetes-and-aks-versions).
 
 ## Related content
 
 - Deploy an Azure Managed Lustre file system by using the [Azure portal](create-file-system-portal.md), [Azure Resource Manager (ARM) templates](create-file-system-resource-manager.md), or [Terraform](create-aml-file-system-terraform.md).
 - Learn more about [Blob Storage integration](blob-integration.md).
-- Learn more about using [Azure Managed Lustre with Kubernetes](use-csi-driver-kubernetes.md).
+- Learn more about using [Azure Managed Lustre with Kubernetes](/azure/aks/azure-managed-lustre-overview).

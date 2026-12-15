@@ -81,7 +81,7 @@ landingContent:
           - text: Use Azure Managed Lustre with Secure Boot
             url: client-secure-boot.md
           - text: Use Azure Lustre CSI driver for Kubernetes
-            url: use-csi-driver-kubernetes.md
+            url: /azure/aks/azure-managed-lustre-overview
   - title: Manage a file system
     linkLists:
       - linkListType: how-to-guide
