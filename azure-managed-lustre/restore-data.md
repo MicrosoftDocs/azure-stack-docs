@@ -16,7 +16,7 @@ For certain workloads and scenarios, you might prefer to restore blob data from 
 
 To prefetch the contents of blobs, use the Lustre `lfs hsm_restore` command from a mounted client with `sudo` capabilities.
 
-To safely restore many files in batches, see the following script.
+To safely restore many files in batches, see the following script. Using the script or otherwise working in smaller batches is recommended to avoid creating large backlogs of restores, which can impact foreground workloads on the Lustre MDS in extreme cases.
 
 ## Example: Create a batch restore script
 
