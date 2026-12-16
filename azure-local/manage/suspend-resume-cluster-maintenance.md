@@ -6,7 +6,7 @@ ms.author: scompton
 ms.topic: how-to
 ms.custom:
   - devx-track-azurecli
-ms.date: 01/22/2026
+ms.date: 12/04/2026
 ms.subservice: hyperconverged
 ---
 
@@ -81,19 +81,17 @@ To suspend a machine, follow these steps:
 1. To confirm the node was removed, run the following command:
 
     ```powershell
-    Get-MocPhysicalNode
+    (Get-MocNode -Location (Get-MocConfig).cloudLocation).Name -contains "<MachineName>"
     ```
 
     Here's an example output:
 
     ```console
-    PS C:\programdata\wssdagent> Get-MocPhysicalNode
-
-    NodeName
-    --------
-    ASRRLS3LRL5U09
+    PS C:\programdata\wssdagent> (Get-MocNode -Location (Get-MocConfig).cloudLocation).Name -contains "ASRRLS3LRL5U11"
+    False
     ```
-    The removed node (for example, ASRRLS3LRL5U11) should not appear in the output.
+
+    `False` means the removed node (for example, ASRRLS3LRL5U11) is no longer in the active Azure Local VM configuration.
 
 ## Resume a machine
 
@@ -164,19 +162,16 @@ To resume a machine, follow these steps:
 1. To confirm the node was added, run the following command:
 
     ```powershell
-    Get-MocPhysicalNode
+    (Get-MocNode -Location (Get-MocConfig).cloudLocation).Name -contains "<MachineName>"
     ```
     Here's an example output:
 
     ```console
-    PS C:\programdata\wssdagent> Get-MocPhysicalNode
-    NodeName
-    --------
-    ASRRLS3LRL5U09                
-    ASRRLS3LRL5U11
+    PS C:\programdata\wssdagent> (Get-MocNode -Location (Get-MocConfig).cloudLocation).Name -contains "ASRRLS3LRL5U11"
+    True
     ```
 
-    The added node (for example, ASRRLS3LRL5U11) should now appear in the output
+    `True` means the added node (for example, ASRRLS3LRL5U11) is back in the active Azure Local VM configuration.
 
 1. Verify that your storage pool is healthy.
 
