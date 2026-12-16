@@ -2,8 +2,8 @@
 title: What is Azure Managed Lustre?
 description: Use Azure Managed Lustre to quickly create an Azure-based Lustre file system for cloud-based high-performance computing jobs.
 ms.topic: overview
-author: pauljewellmsft
-ms.author: akashdubey
+author: diberry
+ms.author: diberry
 ms.date: 10/16/2026
 ms.reviewer: mayabishop
 ms.custom: references_regions

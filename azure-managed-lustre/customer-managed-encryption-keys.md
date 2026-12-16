@@ -2,7 +2,7 @@
 title: Use Customer-Managed Encryption Keys
 description: Learn how to use Azure Key Vault to create and manage your own encryption keys for Azure Managed Lustre file systems.
 ms.topic: overview
-author: pauljewellmsft
+author: diberry
 ms.author: pauljewell
 ms.date: 11/11/2024
 

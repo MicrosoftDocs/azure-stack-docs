@@ -4,7 +4,7 @@ description: Learn about network and storage prerequisites to complete before yo
 ms.topic: overview
 ms.date: 10/16/2026
 author: wolfgang-desalvador
-ms.author: akashdubey
+ms.author: diberry
 ms.reviewer: rohogue
 
 # Intent: As an IT Pro, I need to understand network and storage requirements for using an Azure Managed Lustre file system, and I need to configure resource settings.

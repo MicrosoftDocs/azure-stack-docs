@@ -4,7 +4,7 @@ description: This article contains important reference material you need when yo
 ms.date: 08/16/2024
 ms.custom: horz-monitor
 ms.topic: reference
-author: pauljewellmsft
+author: diberry
 ms.author: pauljewell
 ms.service: azure-managed-lustre
 ---

@@ -2,7 +2,7 @@
 title: Install Client Software for Azure Managed Lustre
 description: Learn how to install client software for the Azure Managed Lustre file system using prebuilt kmod packages or DKMS.
 ms.topic: how-to
-author: pauljewellmsft
+author: diberry
 ms.author: pauljewell
 ms.reviewer: dsundarraj
 ms.date: 10/20/2026
