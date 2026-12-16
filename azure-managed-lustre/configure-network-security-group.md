@@ -4,7 +4,7 @@ description: Learn how to configure network security group rules to allow Azure 
 ms.topic: how-to
 ms.date: 11/30/2026
 author: akashdubey
-ms.author: akashdubey
+ms.author: diberry
 ms.reviewer: mayabishop
 ms.custom: sfi-image-nochange
 

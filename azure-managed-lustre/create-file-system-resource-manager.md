@@ -3,7 +3,7 @@ title: Create an Azure Managed Lustre file system by using Azure Resource Manage
 description: Learn how to use Azure Resource Manager templates with JSON or Bicep to create an Azure Managed Lustre file system. 
 ms.topic: overview
 ms.date: 09/01/2026
-author: pauljewellmsft
+author: diberry
 ms.author: pauljewell
 ms.lastreviewed: 11/11/2024
 ms.reviewer: ronhogue

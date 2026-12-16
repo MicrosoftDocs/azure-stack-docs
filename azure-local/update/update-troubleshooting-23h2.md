@@ -1,8 +1,8 @@
 ---
 title: Troubleshoot solution updates for Azure Local, version 23H2
 description: Learn how to troubleshoot solution updates applied to Azure Local, version 23H2.
-author: dominicbetts
-ms.author: dobett
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.date: 12/07/2026
 ms.custom: sfi-image-nochange

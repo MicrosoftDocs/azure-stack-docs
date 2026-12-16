@@ -1,8 +1,8 @@
 ---
 title: Guest Attestation for Confidential VMs on Azure Local
 description: Learn how guest attestation works for confidential VMs (CVMs) on Azure Local, how to run the attestation sample client, and how to set up secure key release.
-author: dominicbetts
-ms.author: dobett
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.service: azure-local
 ms.date: 10/26/2026

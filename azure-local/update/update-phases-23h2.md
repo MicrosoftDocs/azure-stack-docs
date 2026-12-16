@@ -1,8 +1,8 @@
 ---
 title: Understand Update Phases of Azure Local
 description: Understand the various phases of solution updates applied to Azure Local.
-author: dominicbetts
-ms.author: dobett
+author: scompton1045
+ms.author: scompton
 ms.topic: concept-article
 ms.date: 12/07/2026
 ms.subservice: hyperconverged

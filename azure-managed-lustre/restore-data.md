@@ -4,7 +4,7 @@ description: Learn how to prefetch blob contents in an Azure Managed Lustre file
 ms.topic: how-to
 ms.date: 12/15/2026
 author: akashdubey
-ms.author: akashdubey
+ms.author: diberry
 ms.reviewer: brianl
 ---
 

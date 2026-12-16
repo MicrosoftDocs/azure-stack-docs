@@ -2,7 +2,7 @@
 title: Enable and Validate Virtual Network Encryption
 description: Learn how to enable and test virtual network encryption for the Azure Managed Lustre file system.
 ms.topic: how-to
-author: pauljewellmsft
+author: diberry
 ms.author: pauljewell
 ms.reviewer: brianl
 ms.date: 07/18/2025

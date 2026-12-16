@@ -1,8 +1,8 @@
 ---
 title: Use the Get-SolutionHealthSummary PowerShell command
 description: Learn how to use the Get-SolutionHealthSummary PowerShell command with Azure Local.
-author: dominicbetts
-ms.author: dobett
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.date: 12/07/2026
 ms.custom: sfi-image-nochange

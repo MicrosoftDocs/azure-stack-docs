@@ -1,8 +1,8 @@
 ---
 title: Create and deploy an integrity-protected VM image for Azure Local confidential VMs
 description: Learn how to use the Integrity-Protected CVM Image Builder to create Ubuntu-based confidential VM (CVM) images for Azure Local.
-author: dominicbetts
-ms.author: dobett
+author: scompton1045
+ms.author: scompton
 ms.date: 10/26/2026
 ms.topic: how-to
 ms.service: azure-local

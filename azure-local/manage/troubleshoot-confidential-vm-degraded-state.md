@@ -1,8 +1,8 @@
 ---
 title: Troubleshoot Confidential VM degraded state on Azure Local
 description: Learn how to identify affected machines and resolve a degraded Confidential VM state on Azure Local.
-ms.author: dobett
-author: dominicbetts
+ms.author: scompton
+author: scompton1045
 ms.date: 12/04/2026
 ms.topic: how-to
 ms.service: azure-local
