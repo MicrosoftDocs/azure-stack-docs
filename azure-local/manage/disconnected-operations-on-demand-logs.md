@@ -4,7 +4,7 @@ description: Learn how to use the PowerShell module to collect logs on-demand wi
 ms.topic: how-to
 author: scompton1045
 ms.author: scompton
-ms.date: 03/02/2026
+ms.date: 12/16/2026
 ai-usage: ai-assisted
 ms.service: azure-local
 ms.subservice: hyperconverged
@@ -563,7 +563,7 @@ Example output:
     IsAutomaticUpdatePreparation :
     ExternalTimeServers          :
     IsTelemetryOptOut            : False
-    ExternalDomainSuffix         : autonomous.cloud.private
+    ExternalDomainSuffix         : aldo.cloud.private
     ImageVersion                 : 7.1064750419.18210
     IngressNICPrefixLength       : 24
     DeviceARMResourceUri         : /subscriptions/<Subcription ID>/resourceGroups/<Resource group>/providers/Microsoft.Edge/winfields/7dfd0b

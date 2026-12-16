@@ -5,7 +5,7 @@ author: scompton1045
 ms.author: scompton
 ms.topic: how-to
 ms.reviewer: arduppal
-ms.date: 11/12/2026
+ms.date: 12/16/2026
 ms.subservice: hyperconverged
 ---
 
@@ -58,7 +58,7 @@ This article describes how to identify, download, import, and install an eligibl
 Use the following PowerShell script to patch and update each Azure Local node in a disconnected environment.
 
 ```powershell
-$applianceFQDN = 'autonomous.cloud.private'
+$applianceFQDN = 'aldo.cloud.private'
 # Reboot the node for this to take effect
 [System.Environment]::SetEnvironmentVariable("NUGET_CERT_REVOCATION_MODE", "offline", "Machine")
 
@@ -117,7 +117,7 @@ Follow these steps to download, import, and install a solution update package fo
    Replace `<FQDN>` with your disconnected operations fully qualified domain name, and `<YYMM>` with your installed disconnected operations control-plane version. For example, if your control-plane version is 2607 and you want to update your Azure Local version to 2607, use the following URL:
 
    ```https
-   https://edgeartifacts.blob.autonomous.cloud.private/clouddeployment/Download-SolutionUpdate_2607.ps1
+   https://edgeartifacts.blob.aldo.cloud.private/clouddeployment/Download-SolutionUpdate_2607.ps1
    ```
 
 1. Run the script. It downloads the update bundle for Azure Local instance from disconnected operations storage.
@@ -141,7 +141,7 @@ Follow these steps to download, import, and install a solution update package fo
    For example, use the following PowerShell script to patch and update each Azure Local node in a disconnected environment.
 
    ```powershell
-   $applianceFQDN = 'autonomous.cloud.private'
+   $applianceFQDN = 'aldo.cloud.private'
    # Reboot the node for this to take effect
    [System.Environment]::SetEnvironmentVariable("NUGET_CERT_REVOCATION_MODE", "offline", "Machine")
 

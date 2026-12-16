@@ -4,7 +4,7 @@ description: Plan and integrate your network for disconnected operations on Azur
 ms.topic: concept-article
 author: scompton1045
 ms.author: scompton
-ms.date: 02/23/2026
+ms.date: 12/16/2026
 ai-usage: ai-assisted
 ms.subservice: hyperconverged
 ---
@@ -126,7 +126,7 @@ You need an explicit zone in your DNS for the FQDN dedicated to your disconnecte
 Here's an example:
 
 ```powershell  
-$externalFqdn = 'autonomous.cloud.private'
+$externalFqdn = 'aldo.cloud.private'
 $IngressIPAddress = '192.168.200.115'
 
 Add-DnsServerPrimaryZone -Name $externalFqdn -ReplicationScope Domain
@@ -142,13 +142,13 @@ Add-DnsServerResourceRecordA -Name "*" -IPv4Address $IngressIPAddress -ZoneName 
 Here's an example:
 
 ```console  
-nslookup portal.autonomous.cloud.private
+nslookup portal.aldo.cloud.private
 ```
 
 Here's a sample output:
 
 ```console  
-Name:    portal.autonomous.cloud.private
+Name:    portal.aldo.cloud.private
 Address:  192.168.200.115
 ```
 

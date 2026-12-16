@@ -4,7 +4,7 @@ description: Plan and integrate your identity on disconnected operations for Azu
 ms.topic: concept-article
 author: scompton1045
 ms.author: scompton
-ms.date: 02/23/2026
+ms.date: 12/16/2026
 ms.service: azure-local
 ms.subservice: hyperconverged
 ai-usage: ai-assisted
@@ -280,7 +280,7 @@ Install-AdfsFarm `
 Add-AdfsClient `
     -Name "Azure Local Disconnected operations Sign In Service" `
     -ClientId "11112222-bbbb-3333-cccc-4444dddd5555" `
-    -RedirectUri "https://login.autonomous.cloud.private/signin-oidc"
+    -RedirectUri "https://login.aldo.cloud.private/signin-oidc"
 
 # Import the Active Directory module
 Import-Module ActiveDirectory

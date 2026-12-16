@@ -4,7 +4,7 @@ description: Learn how to deploy disconnected operations for Azure Local in your
 ms.topic: how-to
 author: scompton1045
 ms.author: scompton
-ms.date: 10/19/2026
+ms.date: 12/16/2026
 ms.reviewer: haraldfianbakken
 ms.subservice: hyperconverged
 ai-usage: ai-assisted
@@ -200,7 +200,7 @@ Populate the required parameters based on your deployment planning. Modify the e
         IngressNetworkGateway = $NodeGw  
         IngressIpAddress = $IngressIpAddress  
         IngressNetworkPrefixLength = $NICPrefixLength  
-        ExternalDomainSuffix = "autonomous.cloud.private"
+        ExternalDomainSuffix = "aldo.cloud.private"
     }  
     $ingressNetworkConfiguration = New-ApplianceIngressNetworkConfiguration @ingressNetworkConfigurationParams  
     ```  
@@ -367,7 +367,7 @@ For environments prior to version 2607, use the legacy `Add-AzEnvironment` appro
 ```powershell
 # Legacy approach from prior to 2607 adding a private cloud environment
 $applianceCloudName = "azure.local"
-$applianceFQDN = "autonomous.cloud.private"
+$applianceFQDN = "aldo.cloud.private"
 
 $AdminManagementEndPointUri = "https://armmanagement.$($applianceFQDN)/"
 $DirectoryTenantId = "98b8267d-e97f-426e-8b3f-7956511fd63f"
@@ -518,7 +518,7 @@ To initialize each node, run this PowerShell script. Modify the variables necess
 $resourcegroup = 'azurelocal-management-cluster' 
 $applianceCloudName = "azure.local"
 $applianceConfigBasePath = "C:\AzureLocalDisconnectedOperations\"
-$applianceFQDN = "autonomous.cloud.private"
+$applianceFQDN = "aldo.cloud.private"
 $subscriptionName = "Operator subscription"
 $targetSolutionVersion = '12.2604.1003.1005' 
 
@@ -676,7 +676,7 @@ With the control plane deployed and configured - you can complete the management
 Follow these steps to create an Azure Local instance (cluster):
 
 1. Access the local portal from a browser of your choice.
-1. Navigate to `portal.FQDN`. For example, `https://portal.autonomous.cloud.private`.
+1. Go to `portal.FQDN`. For example, `https://portal.aldo.cloud.private`.
 1. Select your nodes and complete the deployment steps outlined in [Deploy Azure Local using the Azure portal](../deploy/deploy-via-portal.md).  
 
 > [!NOTE]
