@@ -4,7 +4,7 @@ description: Learn about public key infrastructure (PKI) requirements for discon
 ms.topic: concept-article
 author: scompton1045
 ms.author: scompton
-ms.date: 02/23/2026
+ms.date: 12/16/2026
 ms.reviewer: haraldfianbakken
 ai-usage: ai-assisted
 ms.subservice: hyperconverged
@@ -104,7 +104,7 @@ The following script shows you how to use the OperationsModule to generate certi
   # In the Appendix you can find an alternative to the OperationModule if you prefer writing your own automation
 
   $applianceConfigBasePath = "C:\AzureLocalDisconnectedOperations\"
-  $fqdn = "autonomous.cloud.private" 
+  $fqdn = "aldo.cloud.private" 
   $IngressEndpointsCertsFolder = 'C:\Certs\IngressEndpointsCerts'
   $certPassword  = Read-Host 'Password for output certificate file .pfx' -AsSecureString
   ## Automation alternative
@@ -127,7 +127,7 @@ Here's an example of how to create certificates for securing the management endp
 
 ```powershell
 $applianceConfigBasePath = "C:\AzureLocalDisconnectedOperations\"
-$fqdn = "autonomous.cloud.private" 
+$fqdn = "aldo.cloud.private" 
 $managementEndpointIp = '192.168.100.25'
 $managementEndpointCertsFolder = 'C:\Certs\ManagementEndpointsCerts'
 $certPassword  = Read-Host 'Password for output certificate file .pfx' -AsSecureString
@@ -309,7 +309,7 @@ foreach ($uri in @($portalURI, $armURI)) {
 If you prefer to control certificate generation, here's an example you can modify to create CSRs and issue certificates.
 
 ```powershell
-$fqdn = "autonomous.cloud.private" 
+$fqdn = "aldo.cloud.private" 
 $caName = "<CA Computer Name>\<CA Name>" # Replace with your CA server and CA name (Run certutil -config - -ping to find the names)
 
 $extCertFilePath = "C:\AzureLocalDisconnectedOperations\Certs\IngressEndpointsCerts"

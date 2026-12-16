@@ -4,7 +4,7 @@ description: Learn how to configure Azure CLI for disconnected operations on Azu
 ms.topic: how-to
 author: scompton1045
 ms.author: scompton
-ms.date: 02/23/2026
+ms.date: 12/16/2026
 ms.reviewer: haraldfianbakken
 ms.subservice: hyperconverged
 ai-usage: ai-assisted
@@ -154,19 +154,19 @@ To set up Azure CLI for disconnected operations on Azure Local, follow these ste
     $cloudConfig = @"
     {
         "suffixes":  {
-                        "keyvaultDns":  ".vault.autonomous.cloud.private",
-                        "storageEndpoint":  "autonomous.cloud.private",
-                        "acrLoginServerEndpoint":  ".edgeacr.autonomous.cloud.private"
+                        "keyvaultDns":  ".vault.aldo.cloud.private",
+                        "storageEndpoint":  "aldo.cloud.private",
+                        "acrLoginServerEndpoint":  ".edgeacr.aldo.cloud.private"
                     },
         "endpoints":  {
-                        "activeDirectory":  "https://login.autonomous.cloud.private/adfs",
-                        "activeDirectoryGraphResourceId":  "https://graph.autonomous.cloud.private",
-                        "resourceManager":  "https://armmanagement.autonomous.cloud.private",
-                        "microsoftGraphResourceId":  "https://graph.autonomous.cloud.private",
-                        "activeDirectoryResourceId":  "https://armmanagement.autonomous.cloud.private"
+                        "activeDirectory":  "https://login.aldo.cloud.private/adfs",
+                        "activeDirectoryGraphResourceId":  "https://graph.aldo.cloud.private",
+                        "resourceManager":  "https://armmanagement.aldo.cloud.private",
+                        "microsoftGraphResourceId":  "https://graph.aldo.cloud.private",
+                        "activeDirectoryResourceId":  "https://armmanagement.aldo.cloud.private"
                     }
     }
-    "@ -replace "autonomous.cloud.private", $fqdn
+    "@ -replace "aldo.cloud.private", $fqdn
 
     if ($exportToFile)
     {
@@ -181,7 +181,7 @@ To set up Azure CLI for disconnected operations on Azure Local, follow these ste
     ```azurecli
     az config set core.enable_broker_on_windows=false
     az config set core.instance_discovery=false
-    $fqdn = "autonomous.cloud.private"
+    $fqdn = "aldo.cloud.private"
     $cloudConfigJson = Get-ApplianceAzCliCloudConfig -fqdn $fqdn
 
     # Write the content to a file cloudConfig.json
@@ -193,16 +193,16 @@ To set up Azure CLI for disconnected operations on Azure Local, follow these ste
     ```json
     { 
         "suffixes":  {
-                      "keyvaultDns":  ".vault.autonomous.cloud.private",
-                      "storageEndpoint":  "autonomous.cloud.private",
-                      "acrLoginServerEndpoint":  ".edgeacr.autonomous.cloud.private"
+                      "keyvaultDns":  ".vault.aldo.cloud.private",
+                      "storageEndpoint":  "aldo.cloud.private",
+                      "acrLoginServerEndpoint":  ".edgeacr.aldo.cloud.private"
                   },
          "endpoints":  {
-                       "activeDirectory":  "https://login.autonomous.cloud.private/adfs",
-                       "activeDirectoryGraphResourceId":  "https://graph.autonomous.cloud.private",
-                       "resourceManager":  "https://armmanagement.autonomous.cloud.private",
-                       "microsoftGraphResourceId":  "https://graph.autonomous.cloud.private",
-                       "activeDirectoryResourceId":  "https://armmanagement.autonomous.cloud.private"
+                       "activeDirectory":  "https://login.aldo.cloud.private/adfs",
+                       "activeDirectoryGraphResourceId":  "https://graph.aldo.cloud.private",
+                       "resourceManager":  "https://armmanagement.aldo.cloud.private",
+                       "microsoftGraphResourceId":  "https://graph.aldo.cloud.private",
+                       "activeDirectoryResourceId":  "https://armmanagement.aldo.cloud.private"
                    }
     }
     ```
