@@ -5,7 +5,7 @@ author: scompton1045
 ms.author: scompton
 ms.topic: release-notes
 ms.service: azure-local
-ms.date: 12/09/2026
+ms.date: 12/16/2026
 ms.subservice: hyperconverged
 ai-usage: ai-assisted
 ---
@@ -73,12 +73,17 @@ The following table summarizes supported Azure Local versions and includes each 
 
 Before you apply an update, review that build's release notes, known issues, and security update details. You don't need to install every build in a release train, but you must follow supported update paths and stay within the N-6 support window.
 
+> [!NOTE]
+> Azure Local 2611 is the last release for calendar year 2026. The latest version of Azure Local 2611 includes the December 2026 security update. For more information, see [December OS security update (KB5134635) for Azure Local](./security-update/security-update.md#december-os-security-update-kb5134635-for-azure-local).
+
 | Release train | Solution version | OS build | Security update | What's new | Known issues |
 | ------ | ------ | ------- | --------------- | ---------- | ------------ |
-| 2611 | **12.2611.1004.12**<br>Availability date: 2026-12-10 | 26100.34029 | [December OS security update](./security-update/security-update.md#december-os-security-update-kb5134635-for-azure-local) | [Features and improvements](./whats-new.md#features-and-improvements-in-2611) | [Known issues](./known-issues.md?view=azloc-2611&preserve-view=true) |
+| 2611 | **12.2611.1004.13**<br>Availability date: 2026-12-17 | 26100.34029 | [December OS security update](./security-update/security-update.md#december-os-security-update-kb5134635-for-azure-local) | [Features and improvements](./whats-new.md#features-and-improvements-in-2611) | [Known issues](./known-issues.md?view=azloc-2611&preserve-view=true) |
+|  | **12.2611.1004.12**<br>Availability date: 2026-12-10 | 26100.34029 | [December OS security update](./security-update/security-update.md#december-os-security-update-kb5134635-for-azure-local) | [Features and improvements](./whats-new.md#features-and-improvements-in-2611) | [Known issues](./known-issues.md?view=azloc-2611&preserve-view=true) |
 |  | **12.2611.1004.10**<br>Availability date: 2026-12-02<br>Superseded by: 12.2611.1004.12 | 26100.33822 | [November OS security update](./security-update/security-update.md?view=azloc-2611&preserve-view=true#november-os-security-update-kb5131080-for-azure-local) | [Features and improvements](./whats-new.md#features-and-improvements-in-2611) | [Known issues](./known-issues.md?view=azloc-2611&preserve-view=true) |
 |  | **12.2611.1004.9**<br>Availability date: 2026-11-20<br>Superseded by: 12.2611.1004.10 | 26100.33822 | [November OS security update](./security-update/security-update.md?view=azloc-2611&preserve-view=true#november-os-security-update-kb5131080-for-azure-local) | [Features and improvements](./whats-new.md#features-and-improvements-in-2611) | [Known issues](./known-issues.md?view=azloc-2611&preserve-view=true) |
-| 2610 | **12.2610.1004.57**<br>Availability date: 2026-12-02 | 26100.33822 | [November OS security update](security-update/security-update.md?view=azloc-2610&preserve-view=true#november-os-security-update-kb5131080-for-azure-local) | [Features and improvements](./whats-new.md?view=azloc-2610&preserve-view=true#features-and-improvements-in-2610) | [Known issues](./known-issues.md?view=azloc-2610&preserve-view=true) |
+| 2610 | **12.2610.1004.59**<br>Availability date: 2026-12-17 | 26100.33822 | [November OS security update](security-update/security-update.md?view=azloc-2610&preserve-view=true#november-os-security-update-kb5131080-for-azure-local) | [Features and improvements](./whats-new.md?view=azloc-2610&preserve-view=true#features-and-improvements-in-2610) | [Known issues](./known-issues.md?view=azloc-2610&preserve-view=true) |
+|  | **12.2610.1004.57**<br>Availability date: 2026-12-02<br>Superseded by: 12.2610.1004.59 | 26100.33822 | [November OS security update](security-update/security-update.md?view=azloc-2610&preserve-view=true#november-os-security-update-kb5131080-for-azure-local) | [Features and improvements](./whats-new.md?view=azloc-2610&preserve-view=true#features-and-improvements-in-2610) | [Known issues](./known-issues.md?view=azloc-2610&preserve-view=true) |
 |  | **12.2610.1004.55**<br>Availability date: 2026-11-20<br>Superseded by: 12.2610.1004.57 | 26100.33822 | [November OS security update](security-update/security-update.md?view=azloc-2610&preserve-view=true#november-os-security-update-kb5131080-for-azure-local) | [Features and improvements](./whats-new.md?view=azloc-2610&preserve-view=true#features-and-improvements-in-2610) | [Known issues](./known-issues.md?view=azloc-2610&preserve-view=true) |
 |  | **12.2610.1004.54**<br>Availability date: 2026-11-14<br>Superseded by: 12.2610.1004.55 | 26100.33822 | [November OS security update](security-update/security-update.md?view=azloc-2610&preserve-view=true#november-os-security-update-kb5131080-for-azure-local) | [Features and improvements](./whats-new.md?view=azloc-2610&preserve-view=true#features-and-improvements-in-2610) | [Known issues](./known-issues.md?view=azloc-2610&preserve-view=true) |
 |  | **12.2610.1004.50**<br>Availability date: 2026-11-02<br>Superseded by: 12.2610.1004.54 | 26100.33650 | [October OS security update](security-update/security-update.md?view=azloc-2610&preserve-view=true&tabs=new-deployments) | [Features and improvements](./whats-new.md?view=azloc-2610&preserve-view=true#features-and-improvements-in-2610) | [Known issues](./known-issues.md?view=azloc-2610&preserve-view=true) |
