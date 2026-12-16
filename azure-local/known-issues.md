@@ -27,7 +27,7 @@ For the 2611 release of Azure Local, Microsoft released the following update:
 
 | Solution version | OS build |
 | -- | -- |
-| 12.2611.1004.13 | 26100.34029 |
+| 12.2611.1004.13 | 26100.34034 |
 
 > [!IMPORTANT]
 > New deployments of this software use the **12.2611.1004.13** build.
