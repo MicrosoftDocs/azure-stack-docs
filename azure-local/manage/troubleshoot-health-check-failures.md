@@ -1,8 +1,8 @@
 ---
 title: Troubleshoot health check failures for Azure Local
 description: Learn how to troubleshoot health check failures for Azure Local.
-author: dominicbetts
-ms.author: dobett
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.date: 12/07/2026
 ms.custom: sfi-image-nochange

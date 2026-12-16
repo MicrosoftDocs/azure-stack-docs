@@ -1,8 +1,8 @@
 ---
 title: Deploy an Azure Local Cluster via Azure Resource Manager deployment template for confidential VMs
 description: Learn how to deploy a confidential virtual machine (CVM) ready Azure Local cluster by using an Azure Resource Manager deployment template.
-author: dominicbetts
-ms.author: dobett
+author: scompton1045
+ms.author: scompton
 ms.date: 11/02/2026
 ms.topic: how-to
 ms.service: azure-local
