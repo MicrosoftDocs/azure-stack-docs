@@ -676,7 +676,7 @@ With the control plane deployed and configured - you can complete the management
 Follow these steps to create an Azure Local instance (cluster):
 
 1. Access the local portal from a browser of your choice.
-1. Navigate to `portal.FQDN`. For example, `https://portal.aldo.cloud.private`.
+1. Go to `portal.FQDN`. For example, `https://portal.aldo.cloud.private`.
 1. Select your nodes and complete the deployment steps outlined in [Deploy Azure Local using the Azure portal](../deploy/deploy-via-portal.md).  
 
 > [!NOTE]
