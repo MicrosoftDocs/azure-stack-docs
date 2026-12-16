@@ -3,7 +3,7 @@ title: Monitor Disconnected Operations on Azure Local With Grafana
 description: Set up point-in-time monitoring for disconnected operations on Azure Local to ensure system reliability and performance.
 author: scompton1045
 ms.topic: concept-article
-ms.date: 08/17/2026
+ms.date: 12/16/2026
 ms.author: scompton
 ms.reviewer: robess
 ms.service: azure-local
@@ -89,7 +89,7 @@ To install the Grafana plugin, follow these steps:
 
 1. In Grafana, select **Connections** > **Data sources** > **Add data source**.
 1. Search for **AzureLocal-Observability**.
-1. Enter your Azure Resource Manager endpoint, `https://armmanagement.<ExternalDomainSuffix>` (for example, `https://armmanagement.autonomous.cloud.private`).
+1. Enter your Azure Resource Manager endpoint, `https://armmanagement.<ExternalDomainSuffix>` (for example, `https://armmanagement.aldo.cloud.private`).
 1. Enter the tenant ID, client ID, and client secret from the service principal creation step. To retrieve the tenant ID and subscription ID, run `az account show` on any cluster node.
 1. Select **Load Subscriptions** and select your subscription.
 1. Select **Save & test**.
