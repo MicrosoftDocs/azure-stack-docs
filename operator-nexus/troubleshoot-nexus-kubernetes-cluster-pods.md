@@ -4,12 +4,14 @@ description: Troubleshooting Nexus Kubernetes Cluster pods stuck in ContainerCre
 ms.service: azure-operator-nexus
 ms.custom: troubleshooting
 ms.topic: troubleshooting
-ms.date: 08/12/2024
+ms.date: 12/17/2026
 ms.author: ekarandjeff
 author: eak13
 ---
 # Troubleshooting Nexus Kubernetes Cluster pods stuck in ContainerCreating status
-This guide provides detailed steps for troubleshooting Nexus Kubernetes Cluster pods stuck in `ContainerCreating` status
+This guide provides detailed steps for troubleshooting Nexus Kubernetes Cluster pods stuck in `ContainerCreating` status.
+
+If running pods still report I/O errors after storage connectivity returns, see [Troubleshoot unresponsive Nexus Kubernetes workloads](troubleshoot-kubernetes-cluster-data-plane-loss.md).
 
 ## Prerequisites
 
