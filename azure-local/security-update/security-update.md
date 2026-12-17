@@ -3,7 +3,7 @@ title:  Security updates for Azure Local
 description: Security updates for Azure Local.
 author: scompton1045
 ms.topic: release-notes
-ms.date: 12/08/2026
+ms.date: 12/16/2026
 ms.author: scompton
 ms.subservice: hyperconverged
 ---
@@ -13,6 +13,44 @@ ms.subservice: hyperconverged
 This article lists the security updates that are available for Azure Local.
 
 ::: moniker range="=azloc-2611"
+
+## December OS security out-of-band (OOB) update (KB5143580) for Azure Local
+
+This section describes the security updates for Azure Local associated with OS build **26100.34034** released on December 10, 2026 ([KB5143580](https://support.microsoft.com/help/5143580)).
+
+For more information about Windows update terminology, see [Types of Windows updates](/troubleshoot/windows-client/deployment/standard-terminology-software-updates) and the [monthly quality update types](https://techcommunity.microsoft.com/t5/windows-it-pro-blog/windows-monthly-updates-explained/ba-p/3773544).
+
+### Announcements and messages
+
+This section provides key notifications related to this release, including announcements, change logs, and end-of-support notices.
+
+### Improvements
+
+This security update contains fixes and quality improvements from [KB5134635](https://support.microsoft.com/servicing/os/windows-server/2026/12/kb5134635-windows-server-2025-security-update) (released December 8, 2026). The following summary outlines key issues addressed by this update. Also, included are available new features. The bold text within the brackets indicates the item or area of the change.
+
+- **[Internet Information Services (IIS)]** Security: This out-of-band update addresses [CVE-2026-105519](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519), a vulnerability in IIS that could allow an unauthenticated attacker to bypass certain application access restrictions.
+
+Note: This update is separate from the cumulative update for .NET Framework released on December 8, 2026, which addresses [CVE-2026-142748](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748). Install the latest applicable Windows and .NET Framework security updates for your configuration to ensure both vulnerabilities are addressed.
+
+To learn more about this vulnerability and recommended actions, see [CVE-2026-105519 customer guidance](https://aka.ms/IIS-customer-guidance).
+
+### Known issues
+
+#### Windows Server Update Services (WSUS) doesn't display error details
+
+After you install [KB5070881](https://support.microsoft.com/topic/october-23-2025-kb5070881-os-build-26100-6905-out-of-band-8e7ac742-6785-4677-87e4-b73dd8ac0122?preview=true) or later updates, Windows Server Update Services (WSUS) doesn't display synchronization error details within its error reporting. To address the Remote Code Execution Vulnerability [CVE-2025-59287](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-59287), Microsoft temporarily removed this functionality.
+
+### To install
+
+#### Before you install this update
+
+Microsoft combines the latest servicing stack update (SSU) for your operating system with the latest cumulative update (LCU). For general information about SSUs, see [Servicing stack updates](/windows/deployment/update/servicing-stack-updates) and [Servicing Stack Updates (SSU): Frequently Asked Questions](https://support.microsoft.com/topic/servicing-stack-updates-ssu-frequently-asked-questions-06b62771-1cb0-368c-09cf-87c4efc4f2fe).
+
+For more information about security vulnerabilities addressed by this update, see the [Security Update Guide](https://portal.msrc.microsoft.com/security-guidance) and the [December 2026 Security Updates](https://msrc.microsoft.com/update-guide/releaseNote/2026-Dec).
+
+### File information
+
+To get a list of the files provided in this update, download the file information for [cumulative update 5143580](https://go.microsoft.com/fwlink/?LinkId=2392335).
 
 ## December OS security update (KB5134635) for Azure Local
 
