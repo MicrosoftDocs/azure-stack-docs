@@ -2,9 +2,9 @@
 title: Deploy Disconnected Operations for Azure Local 
 description: Learn how to deploy disconnected operations for Azure Local in your datacenter 
 ms.topic: how-to
-author: ronmiab
-ms.author: robess
-ms.date: 10/19/2026
+author: scompton1045
+ms.author: scompton
+ms.date: 12/16/2026
 ms.reviewer: haraldfianbakken
 ms.subservice: hyperconverged
 ai-usage: ai-assisted
@@ -66,7 +66,7 @@ Before you deploy Azure Local with disconnected operations, you need the followi
 
 ## Deployment sequence  
 
-Deploy Azure Local with disconnected operations on non-premier hardware stock keeping units (SKUs). For more information, see [Azure Local Catalog](https://azurelocalsolutions.azure.microsoft.com/).
+Deploy Azure Local with disconnected operations on premier hardware stock keeping units (SKUs). For more information, see [Azure Local Catalog](https://azurelocalsolutions.azure.microsoft.com/).
 
 You deploy and configure Azure Local with disconnected operations in multiple steps. The following image shows the overall journey, including post-deployment.
 
@@ -200,7 +200,7 @@ Populate the required parameters based on your deployment planning. Modify the e
         IngressNetworkGateway = $NodeGw  
         IngressIpAddress = $IngressIpAddress  
         IngressNetworkPrefixLength = $NICPrefixLength  
-        ExternalDomainSuffix = "autonomous.cloud.private"
+        ExternalDomainSuffix = "aldo.cloud.private"
     }  
     $ingressNetworkConfiguration = New-ApplianceIngressNetworkConfiguration @ingressNetworkConfigurationParams  
     ```  
@@ -367,7 +367,7 @@ For environments prior to version 2607, use the legacy `Add-AzEnvironment` appro
 ```powershell
 # Legacy approach from prior to 2607 adding a private cloud environment
 $applianceCloudName = "azure.local"
-$applianceFQDN = "autonomous.cloud.private"
+$applianceFQDN = "aldo.cloud.private"
 
 $AdminManagementEndPointUri = "https://armmanagement.$($applianceFQDN)/"
 $DirectoryTenantId = "98b8267d-e97f-426e-8b3f-7956511fd63f"
@@ -493,15 +493,15 @@ Verify the deployment before creating local Azure resources.
 
 To initialize each node, run this PowerShell script. Modify the variables necessary to match your environment details:
 
-| Azure Local Disconnected Operations | Target Solution Version |
+| Azure Local disconnected operations | Target solution version |
 | --- | --- |
-| 2604 | 12.2604.1003.1005 |
-| 2605 | 12.2605.1003.1003 |
-| 2606 | 12.2606.1003.205 |
-| 2607 | 12.2607.1003.73 |
-| 2608 | 12.2608.1003.9 | 
-| 2609 | 12.2609.1003.7 | 
 | 2610 | 12.2610.1004.41 |
+| 2609 | 12.2609.1003.7 |
+| 2608 | 12.2608.1003.9 |
+| 2607 | 12.2607.1003.73 |
+| 2606 | 12.2606.1003.205 |
+| 2605 | 12.2605.1003.1003 |
+| 2604 | 12.2604.1003.1005 |
 
 ::: moniker-end
 
@@ -518,7 +518,7 @@ To initialize each node, run this PowerShell script. Modify the variables necess
 $resourcegroup = 'azurelocal-management-cluster' 
 $applianceCloudName = "azure.local"
 $applianceConfigBasePath = "C:\AzureLocalDisconnectedOperations\"
-$applianceFQDN = "autonomous.cloud.private"
+$applianceFQDN = "aldo.cloud.private"
 $subscriptionName = "Operator subscription"
 $targetSolutionVersion = '12.2604.1003.1005' 
 
@@ -657,6 +657,18 @@ For a code example, see [Known issues](./disconnected-operations-known-issues.md
 
 After you create the Key Vault, wait 5 minutes before you continue with the next portal deployment step.
 
+## Review Azure Local update platform expansion packs
+
+In some cases - there might be security fixes or hotfixes to Azure Local that is shipped after the control plane monthly release. 
+Always review if there are newer Azure Local updates available that should be installed prior to deploying Azure Local instances.
+
+Follow these steps:
+1. Access the Azure portal from a browser of your choice.
+1. Navigate to your Azure Local disconnected operations instance
+1. Navigate to Platform expansion packs
+1. Look for the name 'azure-local-platform' and compatible with version matching your control plane version
+1. Download the expansion pack and install it using the steps in [Manage platform expansion packs for disconnected operations](../manage/disconnected-operations-platform-expansion-packs.md).  
+
 ## Deploy the management cluster (first Azure Local instance)
 
 With the control plane deployed and configured - you can complete the management cluster by deploying Azure Local using your local control plane.
@@ -664,7 +676,7 @@ With the control plane deployed and configured - you can complete the management
 Follow these steps to create an Azure Local instance (cluster):
 
 1. Access the local portal from a browser of your choice.
-1. Navigate to `portal.FQDN`. For example, `https://portal.autonomous.cloud.private`.
+1. Go to `portal.FQDN`. For example, `https://portal.aldo.cloud.private`.
 1. Select your nodes and complete the deployment steps outlined in [Deploy Azure Local using the Azure portal](../deploy/deploy-via-portal.md).  
 
 > [!NOTE]

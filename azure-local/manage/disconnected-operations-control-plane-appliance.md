@@ -1,8 +1,8 @@
 ---
 title: Dedicated Management Cluster for Disconnected Operations
 description: Learn hardware, topology, and capacity planning concepts to deploy a dedicated management cluster for disconnected operations.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.reviewer: lihou
 ms.date: 06/02/2026
 ms.topic: concept-article

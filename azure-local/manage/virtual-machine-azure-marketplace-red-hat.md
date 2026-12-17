@@ -2,8 +2,8 @@
 title: Prepare Red Hat Enterprise Azure Marketplace Image for Azure Local VM Deployment
 description: Learn how to prepare and export a Red Hat Enterprise Azure Marketplace VM image for use with Azure Local clusters.
 ms.topic: how-to
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.date: 01/14/2026
 ai-usage: ai-assisted
 ms.custom:

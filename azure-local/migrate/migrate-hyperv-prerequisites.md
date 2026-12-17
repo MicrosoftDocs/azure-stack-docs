@@ -1,10 +1,10 @@
 --- 
 title: Prerequisites for Hyper-V VM migration to Azure Local using Azure Catalyst (preview)
 description: Learn prerequisites for Hyper-V migration to Azure Local using Azure Catalyst (preview).
-author: ronmiab
+author: scompton1045
 ms.topic: how-to
 ms.date: 11/13/2026
-ms.author: robess
+ms.author: scompton
 ms.subservice: hyperconverged
 ---
 
@@ -42,7 +42,7 @@ The following list contains the prerequisites and considerations that must be me
 
 ## Create an Azure Catalyst project
 
-Before you can migrate, create an Azure Catalyst project in Azure portal by using the following procedure. For more information, see [Create and manage projects](/azure/migrate/create-manage-projects).
+Before you can migrate, create an Azure Catalyst project in Azure portal by using the following procedure. For more information, see [Create and manage projects](/azure/migrate/quickstart-create-project).
 
 > [!IMPORTANT]
 > To migrate to Azure Local, you must create the Azure Catalyst project in the Azure portal. Azure Local migrations don't support projects that you create by using any other method - such as an Azure Resource Manager (ARM) template, the REST API, Azure CLI, Azure PowerShell, or the [Create a project in a specific region](/azure/migrate/quickstart-create-project#create-a-project-in-a-specific-region) quickstart. If you use one of these methods, you can't replicate VMs to Azure Local. You must create a new project in the Azure portal to continue.

@@ -3,7 +3,7 @@ title: Install the Azure Local Operating System for Disaggregated Deployments
 description: Learn how to install the Azure Local operating system on each machine of your disaggregated deployment using SConfig.
 author: troettinger
 ms.topic: how-to
-ms.date: 11/04/2026
+ms.date: 12/03/2026
 ms.author: thoroet
 ms.reviewer: thoroet
 ms.service: azure-local
@@ -28,7 +28,7 @@ Before you begin, make sure you complete the following steps:
 - Create a LUN with a minimum size of 20 GB for performance history.
 
 > [!NOTE]
- > Sysprep is not supported for the operating system.
+> Sysprep is not supported for the operating system.
 
 ## Boot and install the operating system
 
@@ -171,7 +171,9 @@ If you don't domain join beforehand, the machines are automatically joined to a 
 You must complete the following steps for connecting to the SAN on every machine.
 
 > [!IMPORTANT]
-> Starting with Azure Local version 2610, for connected and disconnected deployments, **don't manually enable iSCSI on the machines before deployment**. The deployment wizard now includes iSCSI configuration as part of the deployment process. For earlier versions, follow the steps in this section to enable iSCSI manually.
+> Starting with Azure Local version 2610, for connected and disconnected deployments, **don't manually enable iSCSI on the machines before deployment**. The deployment wizard now includes iSCSI configuration as part of the deployment process. To learn more, see [Specify configuration settings](deploy-via-portal-disaggregated.md#specify-configuration-settings) in the disaggregated deployment via Azure portal article.
+> 
+> For earlier versions, follow the steps in this section to enable iSCSI manually.
 
 # [FC](#tab/fc)
 

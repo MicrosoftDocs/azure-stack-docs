@@ -2,9 +2,9 @@
 title: Use Azure PowerShell for Disconnected Operations on Azure Local
 description:  Learn how to use Azure PowerShell for disconnected operations on Azure Local.
 ms.topic: how-to
-author: ronmiab
-ms.author: robess
-ms.date: 04/05/2026
+author: scompton1045
+ms.author: scompton
+ms.date: 12/16/2026
 ms.reviewer: haraldfianbakken
 ms.subservice: hyperconverged
 ai-usage: ai-assisted
@@ -36,7 +36,7 @@ To add your private cloud, run the following command:
 
 ```powershell
 $applianceCloudName = "azure.local"
-$applianceFQDN = "autonomous.cloud.private"
+$applianceFQDN = "aldo.cloud.private"
 
 $AdminManagementEndPointUri = "https://armmanagement.$($applianceFQDN)/"
 $DirectoryTenantId = "<Tenant ID>"
@@ -77,7 +77,7 @@ Here's a sample output:
 | AzureChinaCloud   | https://management.chinacloudapi.cn/            | https://login.chinacloudapi.cn/         |
 | AzureCloud        | https://management.azure.com/                   | https://login.microsoftonline.com       |
 | AzureUSGovernment | https://management.usgovcloudapi.net/           | https://login.microsoftonline.us/       |
-| azure.local       | https://armmanagement.autonomous.cloud.private/ | https://login.autonomous.cloud.private/ |
+| azure.local       | https://armmanagement.aldo.cloud.private/ | https://login.aldo.cloud.private/ |
 ```
 
 ## Sign in to your private cloud (using device authentication)

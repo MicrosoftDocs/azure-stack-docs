@@ -1,7 +1,7 @@
 ---
 title: Troubleshoot Azure Managed Lustre cluster deployment issues
 description: Learn how to troubleshoot common cluster deployment issues in Azure Managed Lustre
-author: pauljewellmsft
+author: diberry
 ms.author: pauljewell
 ms.service: azure-managed-lustre
 ms.topic: troubleshooting-general

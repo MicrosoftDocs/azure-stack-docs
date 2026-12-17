@@ -2,7 +2,7 @@
 title: Connect Clients to an Azure Managed Lustre File System
 description: Learn how to connect Linux clients with supported software versions to an Azure Managed Lustre file system.
 ms.topic: overview
-author: pauljewellmsft
+author: diberry
 ms.author: pauljewell
 ms.date: 04/23/2026
 ms.reviewer: dsundarraj

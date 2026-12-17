@@ -4,10 +4,10 @@ metadata:
   titleSuffix: Azure Stack Hub
   description: List of Azure Stack Hub FAQs for  Azure Container Registry.
   ms.service: azure-stack-hub
-  author: sethmanheim
+  author: scompton1045
   ms.topic: faq
   ms.date: 07/25/2024
-  ms.author: sethm
+  ms.author: scompton
   ms.reviewer: dgarrity
   ms.lastreviewed: 04/10/2024
   

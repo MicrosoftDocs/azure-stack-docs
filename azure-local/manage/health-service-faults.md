@@ -1,9 +1,9 @@
 ---
 title: View Health Service faults
 description: Learn more about Health Service faults
-ms.author: robess
+ms.author: scompton
 ms.topic: how-to
-author: ronmiab
+author: scompton1045
 ms.date: 07/16/2025
 ms.subservice: hyperconverged
 ---

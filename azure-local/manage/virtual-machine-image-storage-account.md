@@ -1,8 +1,8 @@
 ---
 title: Create Azure Local VMs enabled by Azure Arc in Azure Storage account
 description: Learn how to create Azure Local VMs enabled by Azure Arc using source images from Azure Storage account via Azure portal and Azure CLI.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.service: azure-local
 ms.date: 07/12/2026

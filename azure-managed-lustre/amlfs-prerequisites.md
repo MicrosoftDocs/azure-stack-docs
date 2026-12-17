@@ -4,7 +4,7 @@ description: Learn about network and storage prerequisites to complete before yo
 ms.topic: overview
 ms.date: 10/16/2026
 author: wolfgang-desalvador
-ms.author: akashdubey
+ms.author: diberry
 ms.reviewer: rohogue
 
 # Intent: As an IT Pro, I need to understand network and storage requirements for using an Azure Managed Lustre file system, and I need to configure resource settings.
@@ -60,7 +60,7 @@ az amlfs get-subnets-size --sku [SKU] --storage-capacity [capacity]
 
 When you plan your virtual network and subnet, consider the requirements for any other services you want to locate within the Azure Managed Lustre subnet or virtual network.
 
-If you're using an Azure Kubernetes Service (AKS) cluster with your Azure Managed Lustre file system, you can locate the AKS cluster in the same subnet as the file system. In this case, you must provide enough IP addresses for the AKS nodes and pods in addition to the address space for the Lustre file system. If you use more than one AKS cluster within the virtual network, ensure the virtual network has enough capacity for all resources in all of the clusters. To learn more about network strategies for Azure Managed Lustre and AKS, see [AKS subnet access](use-container-storage-interface-driver-network-planning.md#determine-the-network-type-to-use-with-aks).
+If you're using Azure Kubernetes Service (AKS), follow [Plan network architecture for AKS with Azure Managed Lustre](/azure/aks/azure-managed-lustre-network-planning) for subnet, address-space, and connectivity requirements.
 
 If you plan to host compute VMs on a different resource in the same virtual network, review the requirements before you create the virtual network and subnet for your Azure Managed Lustre system. When planning multiple clusters within the same subnet, you need to use an address space large enough to accommodate the total requirements for all clusters.
 

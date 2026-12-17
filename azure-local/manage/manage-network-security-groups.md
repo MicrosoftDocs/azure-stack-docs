@@ -1,8 +1,8 @@
 ---
 title: Manage network security groups and network security rules on Azure Local VMs
 description: Learn how to manage network security groups and network security rules for Azure Local virtual machines.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.date: 09/05/2025
 ms.service: azure-local

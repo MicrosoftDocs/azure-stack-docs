@@ -2,8 +2,8 @@
 title: Use Azure Policy in a Disconnected Azure Local Environment
 description: Learn how to use Azure Policy to enforce compliance and manage resources in a disconnected Azure Local environment.
 ms.topic: concept-article
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.date: 02/23/2026
 ms.subservice: hyperconverged
 ai-usage: ai-assisted

@@ -1,8 +1,8 @@
 ---
 title: Use built-in RBAC roles to manage infrastructure in Azure Local (preview)
 description: Learn how to use Azure role-based access control to manage access to infrastructure resources in Azure Local (preview).
-author: dominicbetts
-ms.author: dobett
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.date: 10/07/2026
 ms.subservice: hyperconverged

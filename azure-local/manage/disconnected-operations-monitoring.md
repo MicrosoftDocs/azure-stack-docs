@@ -1,10 +1,10 @@
 ---
 title: Monitor Disconnected Operations in Azure Local
 description: Learn how to monitor disconnected operations for Azure Local to ensure system reliability and performance.
-author: ronmiab
+author: scompton1045
 ms.topic: concept-article
 ms.date: 02/23/2026
-ms.author: robess
+ms.author: scompton
 ms.reviewer: robess
 ms.service: azure-local
 ms.subservice: hyperconverged

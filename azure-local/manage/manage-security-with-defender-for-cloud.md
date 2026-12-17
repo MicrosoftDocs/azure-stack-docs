@@ -1,8 +1,8 @@
 ---
 title: Manage system security with Microsoft Defender for Cloud (preview)
 description: This article describes how to use Microsoft Defender for Cloud to secure Azure Local (preview).
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.date: 06/29/2026
 ms.service: azure-local

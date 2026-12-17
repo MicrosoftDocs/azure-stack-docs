@@ -1,8 +1,8 @@
 ---
 title: System Requirements for Azure Local Disaggregated Deployments
 description: Learn how to choose machines, storage, and networking components for Azure Local disaggregated deployments.
-author: alkohli
-ms.author: cedward
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.service: azure-local
 ms.custom: references_regions

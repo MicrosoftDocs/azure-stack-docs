@@ -1,8 +1,8 @@
 ---
 title: Troubleshoot Confidential VMs on Azure Local
 description: Learn how to troubleshoot cluster deployment, VM creation, attestation, and image build problems for confidential VMs (CVMs) on Azure Local.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.service: azure-local
 ms.date: 07/27/2026

@@ -1,8 +1,8 @@
 ---
-author: sethmanheim
+author: scompton1045
 ms.topic: include
 ms.date: 01/15/2025
-ms.author: sethm
+ms.author: scompton
 ---
 
 When you're evaluating an Azure Stack Hub solution, consider the hardware configuration choices that have a direct impact on the overall capacity of the Azure Stack Hub cloud.

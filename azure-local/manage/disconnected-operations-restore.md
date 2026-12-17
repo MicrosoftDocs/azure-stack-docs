@@ -1,8 +1,8 @@
 ---
 title: Restore Azure Local Disconnected Environments
 description: Learn how to restore an Azure Local environment running in disconnected mode. Configure restore parameters and trigger a restore operation.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.date: 09/02/2026
 ms.topic: concept-article
 ms.service: azure-local

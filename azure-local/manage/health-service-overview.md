@@ -1,9 +1,9 @@
 ---
 description: "Learn more about how to use the Health Service to monitor clusters"
 title: Monitor clusters with the Health Service
-ms.author: robess
+ms.author: scompton
 ms.topic: how-to
-author: ronmiab
+author: scompton1045
 ms.date: 02/11/2026
 ms.subservice: hyperconverged
 ---

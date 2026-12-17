@@ -2,8 +2,8 @@
 title: Update infrastructure for SDN managed by on-premises tools for Azure Local
 description: Learn to update infrastructure for SDN managed by on-premises tools.
 ms.topic: how-to
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.date: 09/05/2025
 ms.subservice: hyperconverged
 ---

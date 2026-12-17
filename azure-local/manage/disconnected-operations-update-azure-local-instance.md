@@ -1,11 +1,11 @@
 ---
 title: Update an Azure Local instance running on disconnected operations
 description: Learn how to download and import solution update packages for an Azure Local instance running on disconnected operations.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.reviewer: arduppal
-ms.date: 11/12/2026
+ms.date: 12/16/2026
 ms.subservice: hyperconverged
 ---
 
@@ -16,7 +16,8 @@ This article describes how to identify, download, import, and install an eligibl
 ## Prerequisites
 
 - Before you download an update package, choose an Azure Local solution version that your installed disconnected operations control-plane version supports. The two versions don't need to match. For more information, see [Recommended update sequence and version compatibility](./disconnected-operations-plan-updates.md#recommended-update-sequence-and-version-compatibility).
-
+- Download the latest supported Azure Local update platform expansion pack(s) and install the platform expansion pack to make the Azure Local update available through the local control plane. 
+- You can't apply an Azure Local update with a higher major (monthly) version than the control plane version. For example, if you're on Azure Local disconnected operations version 2610.*, you can only apply platform expansion packs for 2610.* for your Azure Local clusters.
 - Before you apply your first solution update, run the following command in an elevated PowerShell session on each node of the target Azure Local instance to set the machine-level environment variable:
 
    ```powershell
@@ -57,7 +58,7 @@ This article describes how to identify, download, import, and install an eligibl
 Use the following PowerShell script to patch and update each Azure Local node in a disconnected environment.
 
 ```powershell
-$applianceFQDN = 'autonomous.cloud.private'
+$applianceFQDN = 'aldo.cloud.private'
 # Reboot the node for this to take effect
 [System.Environment]::SetEnvironmentVariable("NUGET_CERT_REVOCATION_MODE", "offline", "Machine")
 
@@ -102,6 +103,9 @@ Start-MonitoringActionplanInstanceToComplete -EceClient $eceClient -actionPlanIn
 
 ## Download, import, and install an update package
 
+> [!NOTE]
+> Before downloading a solution update from the local control plane, check that you applied any newer Azure Local update Platform expansion packs that might have released after your control plane update. This check ensures that you have the latest Azure Local solution updates in the system before updating the Azure Local instances.   
+
 Follow these steps to download, import, and install a solution update package for your Azure Local instance running on disconnected operations.
 
 1. To update your Azure Local instance to the same version as your installed disconnected operations control plane, download the script for that version from the local disconnected operations endpoint:
@@ -113,7 +117,7 @@ Follow these steps to download, import, and install a solution update package fo
    Replace `<FQDN>` with your disconnected operations fully qualified domain name, and `<YYMM>` with your installed disconnected operations control-plane version. For example, if your control-plane version is 2607 and you want to update your Azure Local version to 2607, use the following URL:
 
    ```https
-   https://edgeartifacts.blob.autonomous.cloud.private/clouddeployment/Download-SolutionUpdate_2607.ps1
+   https://edgeartifacts.blob.aldo.cloud.private/clouddeployment/Download-SolutionUpdate_2607.ps1
    ```
 
 1. Run the script. It downloads the update bundle for Azure Local instance from disconnected operations storage.
@@ -137,7 +141,7 @@ Follow these steps to download, import, and install a solution update package fo
    For example, use the following PowerShell script to patch and update each Azure Local node in a disconnected environment.
 
    ```powershell
-   $applianceFQDN = 'autonomous.cloud.private'
+   $applianceFQDN = 'aldo.cloud.private'
    # Reboot the node for this to take effect
    [System.Environment]::SetEnvironmentVariable("NUGET_CERT_REVOCATION_MODE", "offline", "Machine")
 

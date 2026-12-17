@@ -2,7 +2,7 @@
 title: Create an Azure Managed Lustre file system by using Terraform
 description: Learn how to create an Azure Managed Lustre file system by using Terraform.
 services: azure-stack
-author: pauljewellmsft
+author: diberry
 ms.service: azure-stack
 ms.topic: how-to
 ms.custom: devx-track-terraform

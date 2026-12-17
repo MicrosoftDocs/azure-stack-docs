@@ -1,8 +1,8 @@
 ---
 title: Manage Application Control for Azure Local, version 23H2
 description: This article describes how to use Application Control on Azure Local, version 23H2.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.date: 10/03/2026
 ms.service: azure-local

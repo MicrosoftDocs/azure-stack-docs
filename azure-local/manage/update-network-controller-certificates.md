@@ -1,8 +1,8 @@
 ---
 title: Renew certificates for Network Controller
 description: This article describes how to renew Network Controller certificates.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.date: 09/17/2025
 ms.custom: sfi-image-nochange

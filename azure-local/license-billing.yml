@@ -3,8 +3,8 @@ metadata:
   title: OEM license and billing FAQ for Azure Local
   description: The FAQ provides information on the OEM license and billing for Azure Local.
   ms.topic: faq
-  author: ronmiab
-  ms.author: robess
+  author: scompton1045
+  ms.author: scompton
   ms.service: azure-local
   ms.date: 03/04/2026
   ms.subservice: hyperconverged

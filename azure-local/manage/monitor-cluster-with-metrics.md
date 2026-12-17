@@ -1,8 +1,8 @@
 ---
 title: Monitor Azure Local with Azure Monitor Metrics
 description: Learn how to monitor Azure Local with Azure Monitor Metrics.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.reviewer: saniyaislam
 ms.topic: how-to
 ms.service: azure-local

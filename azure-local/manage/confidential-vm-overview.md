@@ -1,8 +1,8 @@
 ---
 title: What are Confidential Virtual Machines (VMs) for Azure Local?
 description: Learn how confidential virtual machines (CVMs) on Azure Local bring hardware-based memory encryption and attestation to customer-owned edge infrastructure for stateless, security-sensitive workloads.
-author: dominicbetts
-ms.author: dobett
+author: scompton1045
+ms.author: scompton
 ms.date: 10/26/2026
 ms.topic: overview
 ms.service: azure-local

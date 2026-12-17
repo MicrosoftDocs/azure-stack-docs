@@ -3,8 +3,8 @@ title: Export data to Azure Blob Storage from Azure Managed Lustre
 description: Learn how to export data from an Azure Managed Lustre file system to Azure Blob Storage using manual export jobs and the auto-export feature.
 ms.topic: how-to
 ms.date: 10/16/2026
-author: pauljewellmsft
-ms.author: akashdubey
+author: diberry
+ms.author: diberry
 ms.reviewer: brianl
 
 # Intent: As an IT Pro, I need to be able to export files from my Azure Managed Lustre file system to long-term Azure Blob Storage.

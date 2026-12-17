@@ -1,9 +1,9 @@
 ---
 description: "Learn more about: Health Service actions"
 title: Track Health Service actions
-ms.author: robess
+ms.author: scompton
 ms.topic: concept-article
-author: ronmiab
+author: scompton1045
 ms.date: 01/16/2025
 ms.subservice: hyperconverged
 ---

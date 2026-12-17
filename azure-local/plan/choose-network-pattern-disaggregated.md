@@ -2,8 +2,8 @@
 title: Azure Local disaggregated deployment network reference patterns
 description: Select a network reference pattern for disaggregated Azure Local deployments.
 ms.topic: overview
-author: alkohli
-ms.author: cedward
+author: scompton1045
+ms.author: scompton
 ms.service: azure-local
 ms.date: 04/13/2026
 ms.subservice: hyperconverged

@@ -1,8 +1,8 @@
 ---
 title: Replace a failed NIC in an existing Network ATC intent on Azure Local
 description: Learn how to replace a failed physical network adapter that's part of an existing Network ATC intent on an Azure Local instance.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.reviewer: shisab
 ms.date: 04/23/2026
