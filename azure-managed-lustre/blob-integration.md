@@ -12,6 +12,8 @@ ms.reviewer: brianl
 
 Azure Managed Lustre integrates with Azure Blob Storage so that you can import data into a file system and export file system data for long-term storage. Configure a compatible blob container when you create the file system. For requirements and configuration details, see [Blob integration prerequisites](amlfs-prerequisites.md#blob-integration-prerequisites).
 
+Before creating a file system with blob integration, assign **Storage Account Contributor** and **Storage Blob Data Contributor** roles at the storage account scope to both the creation caller and the **HPC Cache Resource Provider** service principal. The caller's permissions are required in addition to the resource provider's permissions. For details, see [Access roles for blob integration](amlfs-prerequisites.md#access-roles-for-blob-integration).
+
 ## How blob integration works
 
 You can import data from the configured blob container after the file system is created. An import creates the Lustre namespace and imports file metadata. When a client first accesses a file, Lustre Hierarchical Storage Management (HSM) retrieves the corresponding blob contents. This first access can introduce a delay. If your workload needs data before first access, you can prefetch it. For instructions, see [Restore data from Azure Blob Storage](restore-data.md).
