@@ -2,8 +2,8 @@
 title: Set up log alerts for Azure Local
 description: How to set up log alerts for various Azure Local system resources using Insights for Azure Local and sample log queries.
 ms.topic: how-to
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.service: azure-local
 ms.reviewer: kimlam
 ms.date: 10/10/2025

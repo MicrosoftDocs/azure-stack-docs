@@ -1,8 +1,8 @@
 ---
 title: Monitor Azure Local features with Insights
 description: Monitor Azure Local features with Insights.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.reviewer: saniyaislam
 ms.topic: how-to
 ms.service: azure-local

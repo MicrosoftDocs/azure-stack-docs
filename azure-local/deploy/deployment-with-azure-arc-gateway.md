@@ -1,10 +1,10 @@
 --- 
 title: Register Azure Local with Azure Arc using Arc Gateway
 description: Learn how to register Azure Local by using Azure Arc gateway Arc proxy. Both scenarios with and without proxy are configured. 
-author: ronmiab
+author: scompton1045
 ms.topic: how-to
-ms.date: 10/13/2026
-ms.author: robess
+ms.date: 12/01/2026
+ms.author: scompton
 ms.service: azure-local
 zone_pivot_groups: register-arc-options
 ms.subservice: hyperconverged
@@ -116,6 +116,8 @@ $ArmAccessToken = [System.Net.NetworkCredential]::new("", $armTokenResponse.Toke
 $TargetSolutionVersion = "<solution-version>" 
 
 ```
+
+[!INCLUDE [optional-handle-target-solution-version](../includes/optional-handle-target-solution-version.md)]
 
 ## Step 4: Run the registration script
 
@@ -266,6 +268,8 @@ $ArmAccessToken = [System.Net.NetworkCredential]::new("", $armTokenResponse.Toke
 $TargetSolutionVersion = "<solution-version>" 
 
 ```
+
+[!INCLUDE [optional-handle-target-solution-version](../includes/optional-handle-target-solution-version.md)]
 
 ## Step 4: Run the registration script
 

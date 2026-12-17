@@ -4,7 +4,7 @@ description: Learn how Azure Managed Lustre integrates with Azure Blob Storage f
 ms.topic: overview
 ms.date: 10/06/2026
 author: akashdubey
-ms.author: akashdubey
+ms.author: diberry
 ms.reviewer: brianl
 ---
 

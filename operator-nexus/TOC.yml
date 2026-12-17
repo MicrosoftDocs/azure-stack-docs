@@ -456,6 +456,8 @@
           href: troubleshoot-cluster-heartbeat-connection-status-disconnected.md
         - name: Troubleshoot Nexus logs disrupted post prolonged disconnection period
           href: troubleshoot-logs-disrupted-post-prolonged-disconnection.md
+        - name: Recover OpenTelemetry collectors after storage-path loss
+          href: troubleshoot-opentelemetry-storage-path-loss.md
     - name: Network Fabric
       expanded: false
       items:

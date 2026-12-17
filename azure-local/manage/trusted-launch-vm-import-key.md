@@ -1,8 +1,8 @@
 ---
 title: Manual backup and recovery of guest state protection keys for Trusted launch Azure Local VMs enabled by Azure Arc
 description: Learn how to perform a manual backup and recovery of guest state protection keys for Trusted launch Azure Local VMs enabled by Azure Arc.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.service: azure-local
 ms.date: 09/22/2025

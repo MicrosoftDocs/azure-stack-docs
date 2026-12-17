@@ -1,8 +1,8 @@
 ---
 title: Manage security after upgrading Azure Local.
 description: Learn how to manage security posture after you upgrade your Azure Local system.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.service: azure-local
 ms.date: 06/29/2026

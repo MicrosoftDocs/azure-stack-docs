@@ -1,8 +1,8 @@
 ---
 title: Create Azure Local VM from Azure Compute Gallery Images via Azure CLI
 description: Learn how to create Azure Local VM images using Azure Compute Gallery images.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.service: azure-local
 ms.custom:
@@ -62,7 +62,7 @@ To transfer your Azure Compute Gallery image to be an Azure Local compatible ima
     ```
 
     ```azurecli
-    az disk grant-access --resource-group $resource_group --name $diskName --duration-in-seconds $sasExpiryDuration --query [accessSas] -o tsv
+    az disk grant-access --resource-group $resource_group --name $diskName --duration-in-seconds $sasExpiryDuration --query [accessSAS] -o tsv
     ```
 
 ### Set parameters

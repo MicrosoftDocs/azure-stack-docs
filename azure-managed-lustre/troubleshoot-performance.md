@@ -2,7 +2,7 @@
 title: Troubleshoot Azure Managed Lustre cluster performance issues
 description: Learn how to troubleshoot common cluster performance issues in Azure Managed Lustre
 author: barbisch
-ms.author: akashdubey
+ms.author: diberry
 ms.service: azure-managed-lustre
 ms.topic: troubleshooting-general
 ms.date: 02/20/2026

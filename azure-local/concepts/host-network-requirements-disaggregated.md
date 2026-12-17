@@ -1,10 +1,10 @@
 ---
 title: Host Network Requirements for Azure Local Disaggregated Deployments
 description: Learn the host network requirements for Azure Local disaggregated deployments.
-author: alkohli
+author: scompton1045
 ms.topic: how-to
 ms.date: 04/09/2026
-ms.author: cedward
+ms.author: scompton
 ms.subservice: hyperconverged
 ---
 

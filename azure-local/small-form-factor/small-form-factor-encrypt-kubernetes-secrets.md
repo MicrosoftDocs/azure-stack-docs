@@ -1,10 +1,10 @@
 ---
 title: Encrypt Kubernetes secrets on K3s on small form factor deployments of Azure Local (preview)
 description: Learn how to Encrypt Kubernetes secrets on K3s for small form factor deployments of Azure Local (preview).
-author: aditimittal
+author: scompton1045
 ms.topic: how-to
 ms.date: 07/06/2026
-ms.author: sipastak
+ms.author: scompton
 ms.service: azure-local
 ms.subservice: small-form-factor
 ---

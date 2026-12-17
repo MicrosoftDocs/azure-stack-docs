@@ -1,8 +1,8 @@
 ---
 title: Drift detection for Azure Local
 description: Learn how the Azure Local drift detection framework continuously validates component states against a baseline to help ensure system reliability.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.reviewer: pradwivedi
 ms.subservice: hyperconverged
 ms.date: 10/12/2026

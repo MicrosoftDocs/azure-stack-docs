@@ -1,8 +1,8 @@
 ---
 title: Monitor multiple Azure Local, version 23H2 systems with Insights
 description: How to use Insights to monitor the health, performance, and usage of multiple Azure Local, version 23H2 systems.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.reviewer: saniyaislam
 ms.topic: how-to
 ms.service: azure-local

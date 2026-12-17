@@ -2,8 +2,8 @@
 title: Workloads Resiliency for Azure Local
 description: Disaster recovery workloads for Azure Local.
 ms.topic: concept-article
-author: sipastak
-ms.author: sipastak
+author: scompton1045
+ms.author: scompton
 ms.date: 10/23/2025
 ms.subservice: hyperconverged
 ---

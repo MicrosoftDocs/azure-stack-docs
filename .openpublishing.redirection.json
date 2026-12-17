@@ -1,6 +1,46 @@
 {
   "redirections": [
     {
+      "source_path": "azure-managed-lustre/azure-managed-lustre-introduction.md",
+      "redirect_url": "/azure/aks/azure-managed-lustre-introduction",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "azure-managed-lustre/use-container-storage-interface-driver-install.md",
+      "redirect_url": "/azure/aks/azure-managed-lustre-install",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "azure-managed-lustre/use-container-storage-interface-driver-upgrade.md",
+      "redirect_url": "/azure/aks/azure-managed-lustre-uninstall",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "azure-managed-lustre/use-container-storage-interface-driver-image-security.md",
+      "redirect_url": "/azure/aks/azure-managed-lustre-image-security",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "azure-managed-lustre/use-csi-driver-kubernetes.md",
+      "redirect_url": "/azure/aks/azure-managed-lustre-overview",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "azure-managed-lustre/use-container-storage-interface-driver-network-planning.md",
+      "redirect_url": "/azure/aks/azure-managed-lustre-network-planning",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "azure-managed-lustre/use-container-storage-interface-driver-dynamic-provisioning.md",
+      "redirect_url": "/azure/aks/azure-managed-lustre-dynamic-provisioning-reference",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "azure-managed-lustre/use-container-storage-interface-driver-static-provisioning.md",
+      "redirect_url": "/azure/aks/azure-managed-lustre-static-provisioning",
+      "redirect_document_id": false
+    },
+    {
       "source_path": "azure-stack/partner/azure-stack-vaas-automate-with-powershell.md",
       "redirect_url": "/previous-versions/azure/partner/azure-stack-vaas-automate-with-powershell",
       "redirect_document_id": false,
@@ -2438,22 +2478,22 @@
     },
     {
       "source_path": "azure-managed-lustre/aks-csi-driver-dynamic-provisioning.md",
-      "redirect_url": "/azure/azure-managed-lustre/use-container-storage-interface-driver-dynamic-provisioning",
+      "redirect_url": "/azure/aks/azure-managed-lustre-dynamic-provisioning-reference",
       "redirect_document_id": true
     },
     {
       "source_path": "azure-managed-lustre/aks-csi-driver-static-provisioning.md",
-      "redirect_url": "/azure/azure-managed-lustre/use-container-storage-interface-driver-static-provisioning",
+      "redirect_url": "/azure/aks/azure-managed-lustre-static-provisioning",
       "redirect_document_id": true
     },
     {
       "source_path": "azure-managed-lustre/aks-csi-driver-network-planning.md",
-      "redirect_url": "/azure/azure-managed-lustre/use-container-storage-interface-driver-network-planning",
+      "redirect_url": "/azure/aks/azure-managed-lustre-network-planning",
       "redirect_document_id": true
     },
     {
       "source_path": "azure-managed-lustre/aks-csi-driver-image-security.md",
-      "redirect_url": "/azure/azure-managed-lustre/use-container-storage-interface-driver-image-security",
+      "redirect_url": "/azure/aks/azure-managed-lustre-image-security",
       "redirect_document_id": true
     }
   ]

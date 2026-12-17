@@ -1,8 +1,8 @@
 ---
 title: Azure Local VM management prerequisites
 description: Learn about the prerequisites for deploying Azure Local VMs enabled by Azure Arc.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.service: azure-local
 ms.date: 02/23/2026

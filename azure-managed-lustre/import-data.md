@@ -3,8 +3,8 @@ title: Import data from Azure Blob Storage to Azure Managed Lustre
 description: Learn how to import data from an Azure Blob Storage container into an Azure Managed Lustre file system using manual import jobs and the auto-import feature.
 ms.topic: how-to
 ms.date: 10/16/2026
-author: pauljewellmsft
-ms.author: akashdubey
+author: diberry
+ms.author: diberry
 ms.reviewer: brianl
 ms.custom: sfi-image-nochange
 ---

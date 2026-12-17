@@ -8,8 +8,8 @@ metadata:
   description: Azure Local is a distributed infrastructure solution enabled by Azure Arc that lets you run virtual machines, containers, and select Azure services.
 #  ms.service: service #Required; service per approved list. service slug assigned to your service by ACOM.
   ms.topic: landing-page
-  author: ronmiab
-  ms.author: robess
+  author: scompton1045
+  ms.author: scompton
   ms.date: 02/23/2026
 
 # linkListType: architecture | concept | deploy | download | get-started | how-to-guide | learn | overview | quickstart | reference | sample | tutorial | video | whats-new

@@ -2,8 +2,8 @@
 title: Disaster Recovery for Azure Local Virtual Machines
 description: Disaster recovery considerations for Azure Local virtual machines.
 ms.topic: concept-article
-author: sipastak
-ms.author: sipastak
+author: scompton1045
+ms.author: scompton
 ms.date: 09/12/2025
 ms.subservice: hyperconverged
 ---

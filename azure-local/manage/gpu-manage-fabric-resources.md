@@ -1,8 +1,8 @@
 ---
 title: Manage GPU Fabric Resources in Azure Local (preview)
 description: Learn how to monitor and manage GPU fabric resources in Azure Local clusters by using the Azure portal (preview).
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.date: 10/08/2026
 ms.service: azure-local
@@ -28,15 +28,16 @@ For information about GPU-P limitations, see the [Limitations](./gpu-manage-via-
 ## Prerequisites
 
 - [Prepare GPUs for an Azure Local instance](./gpu-preparation.md).
-- You must be assigned the **Azure Stack HCI Administrator** role to run the API. For more information, see [Use Role-based Access Control to manage Azure Local VMs enabled by Azure Arc](../manage/assign-vm-rbac-roles.md).
-- You must have the appropriate Azure Local infrastructure RBAC role:
-    - **Azure Local Infrastructure Reader** for read-only GPU operations.
-    - **Azure Local Infrastructure Contributor** to perform GPU management actions.
+- Assign the following roles at the resource group or subscription scope, not just on the cluster:
+  
+  - **Azure Local Infrastructure Reader** to view GPUs, or **Azure Local Infrastructure Contributor** to manage them. See [Infrastructure RBAC roles](/azure/azure-local/manage/assign-infrastructure-rbac-roles.md).
+        
+  - **Azure Stack HCI VM Contributor** to assign GPUs to VMs or remove GPU assignments. See [VM RBAC roles](/azure/azure-local/manage/assign-vm-rbac-roles.md).
+              
+    After assigning the required roles, wait approximately 15 minutes before using GPU management. During this period, role assignments might not have taken effect, and GPU management operations might return inconsistent results.
     
-   For more information, see [Use built-in RBAC roles to manage infrastructure in Azure Local](./assign-infrastructure-rbac-roles.md).
-- For VM-related actions, such as assigning or unassigning resources, you must also have the **Azure Stack HCI VM Contributor** role. For more information, see [Use built-in RBAC roles for Azure Local VM to manage Azure Local VMs enabled by Azure Arc](./assign-vm-rbac-roles.md).  
 - A machine with a supported GPU model. For more information, see [Supported GPU models](./gpu-preparation.md#supported-gpu-models).
-- The GPU APIs support only edge machines. If needed, run the [Edge machine creation script](https://github.com/Azure-Samples/AzureLocal/tree/main/GpuFabricManagement/EdgeMachineCreationScript) before proceeding.
+- The GPU APIs support only edge machines. Starting with Azure Local 2611, edge machine resources are created automatically. For earlier releases, run the [Edge machine creation script](https://github.com/Azure-Samples/AzureLocal/tree/main/GpuFabricManagement/EdgeMachineCreationScript) before proceeding.
 - Run the `Sync-AzureStackHci` cmdlet on one of the cluster nodes to ensure that GPU capabilities appear on the cluster.
 - To use GPU management, you must have solution version 12.2604.1003.x or later. For more information, see [Azure Local release information](../release-information-23h2.md).
 

@@ -2,8 +2,8 @@
 title: Set up metric alerts for Azure Local
 description: How to set up metric alerts for Azure Local.
 ms.topic: how-to
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.service: azure-local
 ms.date: 10/15/2024
 ms.subservice: hyperconverged

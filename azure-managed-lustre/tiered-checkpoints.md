@@ -4,7 +4,7 @@ description: Learn how to use Azure Managed Lustre with Azure Blob Storage as a 
 ms.date: 06/30/2026
 ms.topic: concept-article
 author: wolfgang-desalvador
-ms.author: akashdubey
+ms.author: diberry
 ms.service: azure-managed-lustre
 ---
 

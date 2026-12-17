@@ -8,7 +8,7 @@ metadata:
   description: The Azure Managed Lustre File System enables you to quickly create an Azure-based Lustre file system to use in cloud-based high-performance computing jobs.
   ms.topic: landing-page
   author: ronhogue
-  ms.author: akashdubey 
+  ms.author: diberry 
   ms.date: 09/01/2026
 
 landingContent:
@@ -81,7 +81,7 @@ landingContent:
           - text: Use Azure Managed Lustre with Secure Boot
             url: client-secure-boot.md
           - text: Use Azure Lustre CSI driver for Kubernetes
-            url: use-csi-driver-kubernetes.md
+            url: /azure/aks/azure-managed-lustre-overview
   - title: Manage a file system
     linkLists:
       - linkListType: how-to-guide

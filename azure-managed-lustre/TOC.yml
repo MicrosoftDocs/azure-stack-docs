@@ -51,20 +51,14 @@
     - name: Use Azure Managed Lustre with Secure Boot
       href: client-secure-boot.md
 - name: Use Azure Kubernetes Service with Azure Managed Lustre
+  href: azure-managed-lustre-introduction.md
+- name: CSI driver documentation
   items:
-    - name: Azure Lustre CSI driver overview
-      href: use-csi-driver-kubernetes.md
-    - name: Plan network architecture for AKS
-      href: use-container-storage-interface-driver-network-planning.md
     - name: Install the CSI driver
       href: use-container-storage-interface-driver-install.md
-    - name: Use dynamic provisioning
-      href: use-container-storage-interface-driver-dynamic-provisioning.md
-    - name: Use static provisioning
-      href: use-container-storage-interface-driver-static-provisioning.md
     - name: Upgrade or uninstall the CSI driver
       href: use-container-storage-interface-driver-upgrade.md
-    - name: Validate CSI driver image security
+    - name: Driver image verification
       href: use-container-storage-interface-driver-image-security.md
 - name: Manage a file system
   items:

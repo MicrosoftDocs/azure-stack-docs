@@ -1,8 +1,8 @@
 ---
 title: Create Azure Local VM image from an existing Azure Local VM enabled by Azure Arc
 description: Learn how to create Azure Local VM images using an existing Azure Local VM enabled by Azure Arc via Azure CLI.
-author: ronmiab
-ms.author: robess
+author: scompton1045
+ms.author: scompton
 ms.topic: how-to
 ms.service: azure-local
 ms.custom: devx-track-azurecli

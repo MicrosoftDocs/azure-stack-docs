@@ -2,7 +2,7 @@
 title: Automatically Mount Lustre Clients with fstab
 description: Learn how to automount Lustre clients by using fstab.
 ms.topic: how-to
-author: pauljewellmsft
+author: diberry
 ms.author: pauljewell
 ms.date: 11/11/2024
 ms.reviewer: dsundarraj

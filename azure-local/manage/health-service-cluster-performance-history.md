@@ -1,9 +1,9 @@
 ---
 description: "Learn more about: Cluster performance history"
 title: Cluster performance history
-ms.author: robess
+ms.author: scompton
 ms.topic: how-to
-author: ronmiab
+author: scompton1045
 ms.date: 07/30/2025
 ms.subservice: hyperconverged
 ---

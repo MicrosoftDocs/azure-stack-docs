@@ -3,7 +3,7 @@ title: Create an Azure Managed Lustre file system by using the Azure portal
 description: Learn how to create an Azure Managed Lustre file system from the Azure portal.
 ms.topic: how-to
 author: barbisch
-ms.author: akashdubey
+ms.author: diberry
 ms.date: 09/29/2026
 ms.lastreviewed: 06/06/2023
 ms.reviewer: brlepore
