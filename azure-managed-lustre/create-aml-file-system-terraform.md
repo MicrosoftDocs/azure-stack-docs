@@ -36,6 +36,7 @@ In this article, you learn how to:
 ## Prerequisites
 
 * [Install and configure Terraform](/azure/developer/terraform/quickstart-configure)
+* If you configure Blob integration, both the identity that Terraform uses to create the file system and the **HPC Cache Resource Provider** service principal must have **Storage Account Contributor** and **Storage Blob Data Contributor** roles at the storage account scope before file system creation. See [Access roles for blob integration](amlfs-prerequisites.md#access-roles-for-blob-integration).
 
 ## Implement the Terraform code
 
