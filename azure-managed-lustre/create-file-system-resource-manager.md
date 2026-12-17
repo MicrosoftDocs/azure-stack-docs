@@ -89,6 +89,8 @@ To create an Azure Managed Lustre file system by using an ARM template, you need
 
 #### HSM settings
 
+Before deploying a template with Blob integration, ensure that both the caller submitting the deployment and the **HPC Cache Resource Provider** service principal have **Storage Account Contributor** and **Storage Blob Data Contributor** at the storage account scope. For automated deployments, assign the caller's roles to the principal ID of the identity used by your deployment tool or pipeline. For instructions, see [Access roles for blob integration](amlfs-prerequisites.md#access-roles-for-blob-integration).
+
 | Name | Description | Value |
 | --- | --- | --- |
 | container | Resource ID of storage container used for hydrating the namespace and archiving from the namespace. The resource provider must have permission to create SAS tokens on the storage account. | string (required) |

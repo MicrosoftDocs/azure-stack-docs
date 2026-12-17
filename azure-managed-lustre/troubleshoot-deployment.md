@@ -66,13 +66,17 @@ Configure the blob container to allow private access only. You can disallow publ
 
 ### Cause 2: Blob container can't be accessed by the file system
 
-If the file system can't access the blob container, the deployment fails. You must add role assignments at the storage account scope or higher to allow the file system to access the container.
+If the file system can't access the blob container, the deployment fails. Deployment can also fail if the caller that submits the file system creation request lacks the required storage account permissions, even when the HPC Cache Resource Provider has access. Verify role assignments for both principals at the storage account scope.
 
 ### Solution: Authorize access to the storage account
 
-To authorize access to the storage account, add the following role assignments to the service principal **HPC Cache Resource Provider**:
+To authorize access to the storage account, assign both of the following roles at the storage account scope to both the creation caller and the **HPC Cache Resource Provider** service principal:
 
 - [Storage Account Contributor](/azure/role-based-access-control/built-in-roles#storage-account-contributor)
 - [Storage Blob Data Contributor](/azure/role-based-access-control/built-in-roles#storage-blob-data-contributor)
 
-To learn more, see [Access role for blob integration](amlfs-prerequisites.md#access-roles-for-blob-integration).
+For portal deployments, the caller is the signed-in user. For automated deployments, verify the principal ID of the identity used by the deployment tool or pipeline. Assigning the roles only to the HPC Cache Resource Provider doesn't satisfy the caller's requirements. Allow time for new role assignments to propagate before retrying deployment.
+
+To verify the caller's assignments, [check access with Azure CLI](amlfs-prerequisites.md#check-the-callers-access-with-azure-cli) or open the storage account's **Access control (IAM)** > **Check access** > **View my access** in the Azure portal. For details and instructions for checking another principal, see [Check your access in the Azure portal](amlfs-prerequisites.md#check-your-access-in-the-azure-portal).
+
+To learn more, see [Access roles for blob integration](amlfs-prerequisites.md#access-roles-for-blob-integration).
