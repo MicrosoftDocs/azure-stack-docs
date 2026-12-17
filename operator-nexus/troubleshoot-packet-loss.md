@@ -4,12 +4,14 @@ description: Troubleshoot packet loss between NAKS worker nodes, and learn how t
 ms.service: azure-operator-nexus
 ms.custom: troubleshooting
 ms.topic: troubleshooting
-ms.date: 12/10/2024
+ms.date: 12/17/2026
 ms.author: bhumikashah
 author: MSbhumika-shah
 ---
 # Troubleshoot packet loss between NAKS worker nodes for Azure Operator Nexus
 This guide provides detailed steps for troubleshooting packet loss between NAKS worker nodes.
+
+If connectivity is restored but applications still don't respond, see [Troubleshoot unresponsive Nexus Kubernetes workloads](troubleshoot-kubernetes-cluster-data-plane-loss.md).
 
 ## Prerequisites
 

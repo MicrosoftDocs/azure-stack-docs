@@ -5,7 +5,7 @@ author: eak13
 ms.author: ekarandjeff
 ms.service: azure-operator-nexus
 ms.topic: concept-article
-ms.date: 09/17/2026
+ms.date: 12/17/2026
 ms.custom: template-concept
 ---
 
@@ -321,3 +321,7 @@ The CSN shared storage pool that backs `nexus-shared` PVCs has the following lim
 ## Limitations
 
 - Azure Operator Nexus does not support [CSI ephemeral volumes](https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/#csi-ephemeral-volumes).
+
+## Related content
+
+- [Troubleshoot unresponsive Nexus Kubernetes workloads](troubleshoot-kubernetes-cluster-data-plane-loss.md)

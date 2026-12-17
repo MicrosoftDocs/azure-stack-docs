@@ -5,7 +5,7 @@ ms.topic: overview
 author: scompton1045
 ms.author: scompton
 ms.service: azure-local
-ms.date: 12/02/2026
+ms.date: 12/16/2026
 ms.subservice: hyperconverged
 ---
 
@@ -19,19 +19,24 @@ This article lists the features and improvements that are available in hyperconv
 
 This section describes release highlights and any subsequent security updates for hyperconverged deployments of Azure Local. For available solution builds and the default build for new deployments, see [Release information summary](./release-information-23h2.md).
 
+> [!NOTE]
+> Azure Local 2611 is the last release for calendar year 2026. The latest version of Azure Local 2611 includes the December 2026 security update. For more information, see [December OS out-of-band security update (KB5143580)](./security-update/security-update.md#december-os-security-out-of-band-oob-update-kb5143580-for-azure-local) and [December OS security update (KB5134635)](./security-update/security-update.md#december-os-security-update-kb5134635-for-azure-local).
+
 ### Security updates
 
-#### December 2026 (solution version 12.2611.1004.12)
+#### December 2026 (solution version 12.2611.1004.13)
 
-The December 2026 security update to Azure Local 2611 for hyperconverged deployments is version **12.2611.1004.12**, displayed as **2026.11 Feature Update + December Security Updates**. For more information, see [December OS security update for Azure Local](./security-update/security-update.md#december-os-security-update-kb5134635-for-azure-local).
+The December 2026 security update to Azure Local 2611 for hyperconverged deployments is version **12.2611.1004.13**, displayed as **2026.11 Feature Update + December Security Updates**. For more information, see [December OS out-of-band security update for Azure Local](./security-update/security-update.md#december-os-security-out-of-band-oob-update-kb5143580-for-azure-local).
 
 - **OS changes**:
-  - This update includes OS build **26100.34029**. For available solution builds and the default build for new deployments, see [Release information summary](./release-information-23h2.md).
+  - This update includes OS build **26100.34034**. For available solution builds and the default build for new deployments, see [Release information summary](./release-information-23h2.md).
 
 - **.NET updates**:
   - This build uses .NET version **8.0.34** for both .NET Runtime and ASP.NET Core. For more information, see [Download .NET 8.0](https://dotnet.microsoft.com/download/dotnet/8.0).
 
   - This build uses .NET version **10.0.16** for both .NET Runtime and ASP.NET Core. For more information, see [Download .NET 10.0](https://dotnet.microsoft.com/download/dotnet/10.0).
+  
+  - This build includes updates for .NET Framework **3.5** and **4.8.1**. For more information, see [KB5137282](https://support.microsoft.com/servicing/dotnetframework/windows-11/25h2/december-8-2026-5137282).
 
 - **PowerShell updates**: This build uses PowerShell version **7.6.11** (built on .NET 10). For more information, see [PowerShell 7.6 changelog](https://github.com/PowerShell/PowerShell/blob/master/CHANGELOG/7.6.md).
 
@@ -69,9 +74,9 @@ This section describes release highlights and any subsequent security updates fo
 
 ### Security updates
 
-#### November 2026 (solution version 12.2610.1004.57)
+#### November 2026 (solution version 12.2610.1004.59)
 
-The November 2026 security update to Azure Local 2610 for hyperconverged deployments is version **12.2610.1004.57**, displayed as **2026.10 Feature Update + November Security Updates**. For more information, see [November OS security update for Azure Local](./security-update/security-update.md?view=azloc-2610&preserve-view=true#november-os-security-update-kb5131080-for-azure-local).
+The November 2026 security update to Azure Local 2610 for hyperconverged deployments is version **12.2610.1004.59**, displayed as **2026.10 Feature Update + November Security Updates**. For more information, see [November OS security update for Azure Local](./security-update/security-update.md?view=azloc-2610&preserve-view=true#november-os-security-update-kb5131080-for-azure-local).
 
 - **OS changes**:
   - This update includes OS build **26100.33822**. For available solution builds and the default build for new deployments, see [Release information summary](./release-information-23h2.md).

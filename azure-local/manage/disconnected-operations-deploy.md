@@ -557,8 +557,6 @@ Invoke-AzStackHciArcInitialization -SubscriptionID $subscription.Id -TenantID $s
 
 ### Prerequisites
 
-- Download **CombinedSolutionBundle**. For more information, see [Solution update bundle](../update/import-discover-updates-offline-23h2.md).
-
 - On a connected machine, [download the bootstrap package](https://aka.ms/BootstrapBundle).
 
 
