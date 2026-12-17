@@ -3,13 +3,13 @@ author: diberry
 ms.author: diberry
 ms.service: azure-local
 ms.topic: include
-ms.date: 12/03/2026
+ms.date: 12/17/2026
 ai-usage: ai-assisted
 ---
 
 | OS Build | Download URI | Notes / SHA256 |
 | -- | -- | -- |
-| 26100.34029 | [12.2611.1004.12](https://azurestackreleases.download.prss.microsoft.com/dbazure/AzureLocal/CombinedSolutionBundle/12.2611.1004.12/CombinedSolutionBundle.12.2611.1004.12.zip) <br><br> Availability date: 2026-12-10 | BC35B5373802F0D8AAEE5DDE13A1675715FB8CE1362A63AC88B7AB2206A5AAC5 |
+| 26100.34034 | [12.2611.1004.13](https://azurestackreleases.download.prss.microsoft.com/dbazure/AzureLocal/CombinedSolutionBundle/12.2611.1004.13/CombinedSolutionBundle.12.2611.1004.13.zip) <br><br> Availability date: 2026-12-17 | 4E3F26BDCE856873388DE2015EEA38FDA932AFCB1842DDD77B23922789015B0A |
 | 26100.33822 | [12.2610.1004.57](https://azurestackreleases.download.prss.microsoft.com/dbazure/AzureLocal/CombinedSolutionBundle/12.2610.1004.57/CombinedSolutionBundle.12.2610.1004.57.zip) <br><br> Availability date: 2026-12-02 | SHA256: 9E647DD75D098A433D34E2FE41619D1E2D7AA092667524171967A4AB0CDAA22B |
 | 26100.33438 | [12.2609.1003.7](https://azurestackreleases.download.prss.microsoft.com/dbazure/AzureLocal/CombinedSolutionBundle/12.2609.1003.7/CombinedSolutionBundle.12.2609.1003.7.zip) <br><br> Availability date: 2026-09-11 | C0DD738362B3B44FBA9E801483C297011B706B740A2A5F5482B0A71D0A70F054 |
 | 26100.33296 | [12.2608.1003.9](https://azurestackreleases.download.prss.microsoft.com/dbazure/AzureLocal/CombinedSolutionBundle/12.2608.1003.9/CombinedSolutionBundle.12.2608.1003.9.zip) <br><br> Availability date: 2026-09-01 | 150ED78820BE0E8EA75ACF9F1D3F7F375199D98749C1A762134E674CE406FAC4 |
