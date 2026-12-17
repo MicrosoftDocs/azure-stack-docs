@@ -42,7 +42,7 @@ The following table lists the issues fixed in this release:
 
 | Feature | Issue | Comments | Solution version |
 | --- | --- | --- | --- |
-| <!-- 41178448 --> Security | The operating system and inbox .NET components require the latest platform updates. | Operating system and inbox .NET components now include the December 2026 out-of-band updates. | 12.2611.1004.13 |
+| <!-- 41178448 --> Security | The operating system and inbox .NET components require the latest platform updates. | This build includes the [December 2026 out-of-band OS security update (KB5143580)](./security-update/security-update.md#december-os-security-out-of-band-oob-update-kb5143580-for-azure-local) and updates for inbox .NET components. | 12.2611.1004.13 |
 | <!-- 41142304 --> Deployment and node lifecycle | Known Issue Rollback (KIR) enablement settings aren't honored in production builds. | Enablement logic now honors the KIR settings. | 12.2611.1004.13 |
 | <!-- 41138255 --> Security | Secret rotation can fail when initializing the cluster service client. | Secret rotation now initializes the cluster service client. | 12.2611.1004.13 |
 | <!-- 40710170 --> Azure Local VMs | Run Command secret parameters aren't restricted to the guest namespace. | Run Command secret parameters are now restricted to the guest namespace. | 12.2611.1004.13 |
