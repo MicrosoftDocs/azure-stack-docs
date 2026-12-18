@@ -3,7 +3,7 @@ title: Release Notes for Disconnected Operations for Azure Local
 description: Read about the known issues and fixed issues for disconnected operations for Azure Local.
 author: scompton1045
 ms.topic: concept-article
-ms.date: 10/26/2026
+ms.date: 12/17/2026
 ms.author: scompton
 ms.reviewer: haraldfianbakken
 ai-usage: ai-assisted
@@ -23,6 +23,20 @@ You see an error with the following message: ***Unable to locate a file named Ro
 
 **Mitigation**:
 - Open a support case from the Azure portal to get a fix.
+
+### Arc-enabled VM and network interface operations time out after an update
+
+<!--41182756-->
+
+**Applies to**: Disconnected operations for Azure Local after you update from version 2608 to 2609.
+
+The update might not refresh existing provider authorizations. When you create or update an Azure Arc-enabled virtual machine (VM) or network interface (NIC), the operation might stay in the **Accepted** state in the local Azure portal and then time out. VM deployments can fail with `ResourceDeploymentFailure` and the message: `The resource provision operation did not complete within the allowed timeout period.`
+
+**Mitigation**: Use the [Azure CLI for disconnected operations](./disconnected-operations-cli.md) to re-register the `Microsoft.KubernetesConfiguration` resource provider. Replace `<subscription-id>` with the subscription ID from the affected resource's custom location resource ID.
+
+```azurecli
+az provider register --subscription <subscription-id> --namespace Microsoft.KubernetesConfiguration --wait
+```
 
 ::: moniker-end
 
