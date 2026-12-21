@@ -102,7 +102,7 @@ For information about GPU-P limitations, see the [Limitations](./gpu-manage-via-
 
 1. Confirm the action.
 
-1. After the operation finishes, verify that the assignment status updates to **Unassigned**. For information about delays in the VM list, see [Delayed GPU assignment status](#delayed-gpu-assignment-status).
+1. After the operation finishes, verify that the assignment status updates to **Unassigned**.
 
 ## Configure GPU partitions (GPU-P only)
 
