@@ -5,7 +5,7 @@ author: scompton1045
 ms.author: scompton
 ms.topic: release-notes
 ms.service: azure-local
-ms.date: 12/16/2026
+ms.date: 12/18/2026
 ms.subservice: hyperconverged
 ai-usage: ai-assisted
 ---

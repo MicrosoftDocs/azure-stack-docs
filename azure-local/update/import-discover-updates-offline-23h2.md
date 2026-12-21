@@ -24,10 +24,9 @@ The static payload for a solution update includes the OS security update, extens
 ## Prerequisites
 
 - Make sure you run Azure Local 2411.3 or later to use this feature.
-
 - Review [About updates for Azure Local](./about-updates-23h2.md) to learn more about the update process.
-
 - Review [Azure Local release information](../release-information-23h2.md) to check which paths are supported.
+- Complete the prerequisites in [Update Azure Local by using PowerShell](./update-via-powershell-23h2.md#prerequisites) before you begin.
 
 ## Solution update bundle
 
