@@ -4,7 +4,7 @@ description: Learn how to use PowerShell to apply operating system, service, and
 author: scompton1045
 ms.author: scompton
 ms.topic: how-to
-ms.date: 12/07/2026
+ms.date: 12/18/2026
 ms.subservice: hyperconverged
 ---
 
@@ -61,6 +61,7 @@ Before you begin, make sure that you meet the following prerequisites:
 - You have access to a client that can connect to your Azure Local.
 - You have access to the solution update over the network. <!--A typical quarterly update downloads around XX GB of files.-->
 - If the `AzureEdgeAlerts` extension is installed, update it to version 12.2607.5.0 or later before updating Azure Local to version 2610.
+- Backup jobs are paused.
 
 ## Connect to your Azure Local
 
@@ -444,7 +445,7 @@ Track cluster update progress in the Azure portal after the update starts. The p
 
 Follow these steps to track update progress by using PowerShell.
 
-1. To track the update progress, monitor the update state. Run the following command:
+- To track the update progress, monitor the update state. Run the following command:
 
     ```powershell
     Get-SolutionUpdate -Id <ResourceId> | ft Version,State,UpdateStateProperties,HealthState
