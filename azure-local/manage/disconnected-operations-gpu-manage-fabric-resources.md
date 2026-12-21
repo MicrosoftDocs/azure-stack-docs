@@ -72,8 +72,6 @@ For information about GPU-P limitations, see the [Limitations](./gpu-manage-via-
 
 ## Assign a GPU to a VM
 
-For limitations that affect the VM list and assignment status, see [Known issues](#known-issues).
-
 > [!NOTE]
 > The system automatically assigns GPUs. You can't select a specific physical GPU or partition.
 
@@ -91,8 +89,6 @@ For limitations that affect the VM list and assignment status, see [Known issues
     :::image type="content" source="media/disconnected-operations-gpu-manage-fabric-resources/gpu-assignment-pane.png" alt-text="Screenshot of the GPU management Assign GPU pane showing an unassigned VM selected for GPU assignment." lightbox="media/disconnected-operations-gpu-manage-fabric-resources/gpu-assignment-pane.png":::
 
 ## Unassign a GPU from a VM
-
-For limitations that affect the VM list and assignment status, see [Known issues](#known-issues).
 
 1. On the **Configuration** tab, select **Unassign** to detach a GPU or GPU partition from a VM.
 
