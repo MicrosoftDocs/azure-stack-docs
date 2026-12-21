@@ -170,16 +170,6 @@ The GPU assignment can fail when the cluster node is down or the target VM isn't
 1. Start or recover the target VM and verify that it's running and healthy.
 1. Retry the GPU assignment operation.
 
-## Known issues
-
-### Delayed GPU assignment status
-
-After you assign or unassign a GPU, the VM list in the assignment and unassignment panes can take approximately 45 minutes to reflect the updated assignment status. During this period, the displayed status might not reflect the current GPU assignment.
-
-### Empty VM list
-
-The assignment and unassignment panes might display an empty VM list. Refresh the list to reload the VMs. You might need to refresh more than once.
-
 ## Next steps
 
 - [Manage GPUs via partitioning](./gpu-manage-via-partitioning.md)
