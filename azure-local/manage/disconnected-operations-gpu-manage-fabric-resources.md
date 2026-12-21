@@ -72,8 +72,6 @@ For information about GPU-P limitations, see the [Limitations](./gpu-manage-via-
 
 ## Assign a GPU to a VM
 
-For limitations that affect the VM list and assignment status, see [Known issues](#known-issues).
-
 > [!NOTE]
 > The system automatically assigns GPUs. You can't select a specific physical GPU or partition.
 
@@ -92,8 +90,6 @@ For limitations that affect the VM list and assignment status, see [Known issues
 
 ## Unassign a GPU from a VM
 
-For limitations that affect the VM list and assignment status, see [Known issues](#known-issues).
-
 1. On the **Configuration** tab, select **Unassign** to detach a GPU or GPU partition from a VM.
 
     :::image type="content" source="media/disconnected-operations-gpu-manage-fabric-resources/unassign-gpu.png" alt-text="Screenshot of the GPU management Configuration tab showing assigned and unassigned DDA and GPU-P devices, with the Unassign option available for selected GPU resources." lightbox="media/disconnected-operations-gpu-manage-fabric-resources/unassign-gpu.png":::
@@ -106,7 +102,7 @@ For limitations that affect the VM list and assignment status, see [Known issues
 
 1. Confirm the action.
 
-1. After the operation finishes, verify that the assignment status updates to **Unassigned**. For information about delays in the VM list, see [Delayed GPU assignment status](#delayed-gpu-assignment-status).
+1. After the operation finishes, verify that the assignment status updates to **Unassigned**.
 
 ## Configure GPU partitions (GPU-P only)
 
@@ -173,16 +169,6 @@ The GPU assignment can fail when the cluster node is down or the target VM isn't
 1. Bring the cluster node back online if it's down.
 1. Start or recover the target VM and verify that it's running and healthy.
 1. Retry the GPU assignment operation.
-
-## Known issues
-
-### Delayed GPU assignment status
-
-After you assign or unassign a GPU, the VM list in the assignment and unassignment panes can take approximately 45 minutes to reflect the updated assignment status. During this period, the displayed status might not reflect the current GPU assignment.
-
-### Empty VM list
-
-The assignment and unassignment panes might display an empty VM list. Refresh the list to reload the VMs. You might need to refresh more than once.
 
 ## Next steps
 
