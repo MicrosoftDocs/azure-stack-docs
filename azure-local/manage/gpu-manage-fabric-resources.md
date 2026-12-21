@@ -170,7 +170,7 @@ The GPU prerequisites might be incomplete.
 
 Verify that you completed all GPU prerequisites, including installing the required drivers and disabling and dismounting the GPUs. For more information, see [Prepare GPUs for Azure Local](./gpu-preparation.md).
 
-### Partition configuration fails
+### Partition configuration blocked
 
 **Possible causes**
 
