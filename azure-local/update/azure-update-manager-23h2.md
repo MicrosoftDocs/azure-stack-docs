@@ -5,7 +5,7 @@ author: scompton1045
 ms.author: scompton
 ms.topic: how-to
 ms.reviewer: mindydiep
-ms.date: 11/30/2026
+ms.date: 12/18/2026
 ms.subservice: hyperconverged
 ---
 
@@ -40,6 +40,7 @@ The pre-update readiness checks that run during the [prepare updates](#optional-
 ## Prerequisites
 
 - An Azure Local system deployed and registered with Azure.
+- Complete the prerequisites in [Update Azure Local by using PowerShell](./update-via-powershell-23h2.md#prerequisites) before you begin.
 - Apply updates through a supported method. Microsoft only supports applying updates by using:
     - The [Azure portal](https://portal.azure.com):
         - **Azure Update Manager** > **Resources** > **Azure Local**.
