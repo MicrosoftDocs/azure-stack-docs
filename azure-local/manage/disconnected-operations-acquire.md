@@ -119,8 +119,8 @@ Make sure you have the ISO available to install on your Azure Local nodes.
 | Disconnected Operations Milestone | Disconnected Operations Build | Azure Local Build | TargetSolution Version |
 |--|--|--|--|
 | 2611 | 2611.1.26824 | AzureLocal24H2.26100.32230.LCM.12.2610.0.3098 | 12.2611.1004.10 |
-| 2610 | 2610.2.26835 | AzureLocal24H2.26100.32230.LCM.12.2610.0.3098 | 12.2610.1004.41 |
-| 2609 | 2609.3.26842 | AzureLocal24H2.26100.32230.LCM.12.2609.0.3009 | 12.2609.1003.7 |
+| 2610 | 2610.2.26835* | AzureLocal24H2.26100.32230.LCM.12.2610.0.3098 | 12.2610.1004.41 |
+| 2609 | 2609.3.26842* | AzureLocal24H2.26100.32230.LCM.12.2609.0.3009 | 12.2609.1003.7 |
 | 2608 | 2608.1.26197 | AzureLocal24H2.26100.32230.LCM.12.2608.0.3020 | 12.2608.1003.9 |
 | 2607 | 2607.1.26162 | AzureLocal24H2.26100.32230.LCM.12.2607.0.3096 | 12.2607.1003.73 |
 | 2606 | 2606.1.26063 | AzureLocal24H2.26100.32230.LCM.12.2606.0.3008 | 12.2606.1003.205 |
@@ -139,6 +139,8 @@ Make sure you have the ISO available to install on your Azure Local nodes.
 >[!NOTE]
 > For new deployments, ensure you have the matching Azure Local build with your Azure Local deployment.
 > Azure Local can never be on a newer version than your Disconnected operations build (control plane).
+>
+> * The previous disconnected operations builds for 2610 (`2610.1.26525`) and 2609 (`2609.1.26316`) are no longer available for download. Use the replacement builds marked with an asterisk in the table.
 
 ## Original equipment manufacturer (OEM) golden images with lower version
 
