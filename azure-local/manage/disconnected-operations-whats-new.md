@@ -13,13 +13,44 @@ ai-usage: ai-assisted
 
 This article describes new features and improvements in disconnected operations for Azure Local. Before you deploy disconnected operations with Azure Local, review the [Known issues](./disconnected-operations-known-issues.md) to understand current limitations and available workarounds.
 
+::: moniker range="=azloc-2611"
+## Features and improvements in 2611
+ - **Security and quality updates.**
+ - **Support for Azure Local 2611** and its associated capabilities.
+ - **Automatic backup support**. Added ability to automatically back up the appliance before and after control plane updates, minimizing operational risk, and improving recovery readiness.
+ - **Portal improvements:**
+    - Single instance update support added.
+    - ISCSI option enabled for SAN.
+    - Two-node cluster deployment.
+    - Cluster disk witness for cluster deployment.
+    - File share witness for cluster deployment.
+    - GPU support.
+    - Foundry Local tile added.
+    - Marketplace.
+    - Adless cluster deployment.
+    - Increased polling for extension installation.
+ - **Azure Resource Graph (ARG)** performance and quality improvements.
+- **GPU management in disconnected environments**: GPU management REST APIs and the portal experience are now supported in Azure Local disconnected environments, enabling you to manage GPU resources. For more information, see [REST APIs for GPU management in Azure Local disconnected operations](./disconnected-operations-gpu-manage-fabric-resources.md).
+
+- **Infrastructure RBAC roles in disconnected environments**: The new Infrastructure Reader and Infrastructure Contributor roles are now available in disconnected environments, enabling role-based access control for GPU management operations. For more information, see [Manage GPU Fabric Resources in Azure Local disconnected operations](./disconnected-operations-gpu-rest-api-reference.md).
+
+- **Automatic control-plane backups for disconnected operations**: Azure Local disconnected operations 2611 introduces optional automatic control-plane backups before and after appliance updates. You can opt in when you start an update. For more information, see [Back up before and after an update](./disconnected-operations-update.md#back-up-before-and-after-an-update).
+
+ - **Cluster deployment templates**. You can now retrieve cluster deployment templates and parameter files directly from your ALDO appliance by using PowerShell, either as editable objects or as files for deployment automation.
+ - **Kubernetes SSH configuration**. Added an SSH key input to the portal UX for AKS creation.
+
+ - **Optional directory synchronization**. External identity configuration no longer requires LDAP pull synchronization. Omit all LDAP synchronization settings to leave it disabled, or provide the complete set to enable it.
+ - **Network configuration.** Added support for management and ingress VLAN settings for appliance VM, including tagged and untagged configurations. 
+ 
+::: moniker-end
+
 
 ::: moniker range="=azloc-2610"
 ## Features and improvements in 2610
  - Security and quality updates.
  - Fixed issue in Operationsmodule and certificate generation for conditions where CA Name contained whitespace.
  - Support for Azure Local 2610 and its associated capabilities.
- - Added support for Azure Local updates through platform expansion packs 
+ - Added support for Azure Local updates through platform extension packs 
  
 ::: moniker-end
 
