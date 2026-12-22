@@ -4,7 +4,7 @@ description: Learn about public key infrastructure (PKI) requirements for discon
 ms.topic: concept-article
 author: scompton1045
 ms.author: scompton
-ms.date: 12/16/2026
+ms.date: 12/22/2026
 ms.reviewer: haraldfianbakken
 ai-usage: ai-assisted
 ms.subservice: hyperconverged
@@ -44,29 +44,32 @@ Group mandatory certificates by area with the appropriate Subject Alternative Na
 
 This table lists the mandatory certificates required for disconnected operations on Azure Local.
 
-| Service | Required certificate subject and Subject Alternative Name (SAN) |
-| ------------------- | ---------------------- |  
-| Azure Blob storage | `*.blob.fqdn` |
-| Azure Container Registry | `*.edgeacr.fqdn` |
-| Azure queue storage | `*.queue.fqdn` |
-| Azure Service Bus | `*.servicebus.fqdn` |
-| Azure Table storage | `*.table.fqdn` |
-| Azure Key Vault | `*.vault.fqdn` |
-| Admin management | `adminmanagement.fqdn` |
-| Arc for Server Agent data service | `agentserviceapi.fqdn` |
-| Arc configuration data plane <br></br> Azure Arc-enabled Kubernetes | `arckubernetesconfig.fqdn` |
-| Azure Resource Manager | `armmanagement.fqdn` <br></br> `management.fqdn` |
-| Public portal catalog apis| `catalogapi.fqdn` |
-| Azure Data Policy | `data.policy.fqdn` |
-| Azure Arc resource bridge data plane | `dp.appliances.fqdn` |
-| Licensing | `dp.aszrp.fqdn` |
-| Front end appliances | `frontend.appliances.fqdn` |
-| Graph | `graph.fqdn` |
-| Arc guest notification service | `guestnotificationservice.fqdn` |
-| Arc for server | `his.fqdn` |
-| Public portal hosting | `hosting.fqdn` |
-| Secure token service | `login.fqdn` |
-| Public portal | `portal.fqdn` |
+| Service | Required certificate subject (SN)  |  Subject Alternative Name (SAN) |
+| ------------------- | ---------------------- |  ---------------------- |  
+| Azure Blob storage |  `*.blob.fqdn` | `*.blob.fqdn` |
+| Azure Container Registry |  `*.edgeacr.fqdn` |   `*.edgeacr.fqdn` |
+| Azure queue storage |  `*.queue.fqdn` | `*.queue.fqdn` |
+| Azure Service Bus |  `*.servicebus.fqdn` | `*.servicebus.fqdn` |
+| Azure Table storage |  `*.table.fqdn` |   `*.table.fqdn` |
+| Azure Key Vault |  `*.vault.fqdn` | `*.vault.fqdn` | 
+| Admin management |  `adminmanagement.fqdn` |  `adminmanagement.fqdn` |
+| Arc for Server Agent data service |  `agentserviceapi.fqdn` |  `agentserviceapi.fqdn` |
+| Arc configuration data plane <br></br> Azure Arc-enabled Kubernetes |  `arckubernetesconfig.fqdn` |  `arckubernetesconfig.fqdn` |
+| Azure Resource Manager |  `armmanagement.fqdn`  | `armmanagement.fqdn``management.fqdn` |
+| Public portal catalog apis|  `catalogapi.fqdn` |  `catalogapi.fqdn` |
+| Azure Data Policy |  `data.policy.fqdn` |   `data.policy.fqdn` |
+| Azure Arc resource bridge data plane |  `dp.appliances.fqdn` | `dp.appliances.fqdn` |
+| Licensing |  `dp.aszrp.fqdn` | `dp.aszrp.fqdn` |
+| Front end appliances |  `frontend.appliances.fqdn` | `frontend.appliances.fqdn` |
+| Graph |  `graph.fqdn` | `graph.fqdn` |
+| Arc guest notification service |  `guestnotificationservice.fqdn` | `guestnotificationservice.fqdn` |
+| Arc for server |  `his.fqdn` |  `his.fqdn` |
+| Public portal hosting |  `hosting.fqdn` |   `hosting.fqdn` |
+| Secure token service |  `login.fqdn` | `login.fqdn` |
+| Public portal |  `portal.fqdn` |   `portal.fqdn` |
+
+> [!NOTE]
+> **The Azure Resource Manager certificate** must be a single certificate with subject `armmanagement.fqdn` and Subject Alternative Names `armmanagement.fqdn` and `management.fqdn`. Starting with 2611, deployment and certificate rotation reject an ARM certificate missing either name, and updates are blocked until it is rotated with `Set-ApplianceExternalEndpointCertificates`. `Get-ApplianceHealthState` warns if the current certificate is missing a name.
 
 
 ### Management endpoints
@@ -185,8 +188,107 @@ For more information, see [Active Directory Certificate Services](/troubleshoot/
 > **Root certificate is required.** Use the explicit root certificate, not an intermediate certificate. Deployment fails if the full trust chain for the ingress endpoint certificate is missing.
 
 
-## Obtain certificate information for identity integration
 
+## Obtain certificate information for identity integration
+::: moniker-end
+
+::: moniker range=">=azloc-2611"
+### OIDC certificate trust change and recovery
+Previously, when no OIDC certificates were supplied through the Winfield module, the identity service accepted any certificate presented by the external identity provider.
+
+Starting with 2611, an empty tlsTrustBundle uses normal operating-system TLS certificate validation instead. It doesn't disable validation or reject every certificate. The relevant trust store is the ALDO backend's OS trust store, not the administrator's workstation.
+
+Customers using private-CA or self-signed ADFS certificates that the backend OS doesn't trust must configure the certificate chain by using either of the following approaches:
+
+| When |	How |
+|------|---------|
+| Before upgrading the appliance to 2611 | 	Patch OidcCertChainInfo through the Operations module. |
+| After upgrading to 2611 | Patch the IdP's tlsTrustBundle through the Graph API, directly or with the general Update-AzLocalIdentityProvider helper provided in the [appendix](#update-azlocalidentityprovider-script).  |
+
+These approaches are alternative paths; customers don't need to do both. Configuring trust before upgrading avoids potential sign-in interruption. If external sign-in is already broken after upgrading, use the automation service principal to authenticate and perform the Graph update.
+
+### Update trust chain 
+Prepare the public certificate chain
+Obtain the required public root and intermediate certificates through your trusted PKI process. 
+
+Here's an example using public DER .cer files.
+```powershell
+
+$certificatePaths = @(
+    'C:\Certificates\adfs-root.cer'
+    'C:\Certificates\adfs-intermediate.cer'
+)
+
+$oidcCertificates = @(
+    foreach ($path in $certificatePaths) {
+        [System.Security.Cryptography.X509Certificates.X509Certificate2]::new(
+            [System.IO.File]::ReadAllBytes($path))
+    }
+)
+# Do not use PFX files or private keys
+```
+
+#### Option A - Patch certificates before the appliance upgrade
+
+Use `Update-ApplianceExternalIdentityConfiguration`, which patches the supplied settings and preserves omitted settings. **Don't submit a partial configuration through `Set-ApplianceExternalIdentityConfiguration`**, which replaces the configuration. This approach allows the configuration to converge before proceeding with the appliance upgrade.
+
+Here's an example using the OperationsModule.
+```powershell
+$applianceConfigBasePath = 'C:\AzureLocalDisconnectedOperations'
+Import-Module "$applianceConfigBasePath\OperationsModule\Azure.Local.DisconnectedOperations.psd1" -Force    
+$password = ConvertTo-SecureString 'RETRACTED' -AsPlainText -Force  
+$managementIp = "169.254.53.25"
+$context = Set-DisconnectedOperationsClientContext -ManagementEndpointClientCertificatePath "${env:localappdata}\AzureLocalOpModuleDev\certs\ManagementEndpoint\ManagementEndpointClientAuth.pfx" -ManagementEndpointClientCertificatePassword $password -ManagementEndpointIpAddress $managementIp 
+
+
+$config = New-AppliancePartialExternalIdentityConfiguration `
+    -OidcCertChainInfo $oidcCertificates
+
+Update-ApplianceExternalIdentityConfiguration `
+    -DisconnectedOperationsClientContext $context `
+    -Config $config
+```
+
+#### Option B - Patch certificates through Graph after the upgrade
+After migration, you must use Graph to make IdP certificate changes. The system rejects IdP settings submitted through SysConfig.
+
+Use the standalone [Update-AzLocalIdentityProvider.ps1](#update-azlocalidentityprovider-script) from the appendix. 
+
+If normal administrative sign-in still works, connect to the appropriate ALDO tenant and proceed to the Graph update. If regular sign-in is broken, use the recovery path to sign in by using an automation account and run operations.
+
+##### Connect by using your automation account or regular credentials
+
+```powershell
+Connect-AzAccount `
+    -Environment $environmentName `
+    -ServicePrincipal `
+    -Tenant '98b8267d-e97f-426e-8b3f-7956511fd63f' `
+    -ApplicationId '2cb981cc-147e-47cd-a32c-4bb0dfa60573' `
+    -CertificateThumbprint $automationCert.Thumbprint `
+    -SkipContextPopulation `
+    -Scope Process```
+```
+
+**See [appendix](#create-automation-account-post-deployment)** for how to create an automation account post deployment if you don't have an automation account.
+
+##### Patch the trust bundle
+
+```powershell
+. .\Update-AzLocalIdentityProvider.ps1
+
+$trustBundle = @(
+    $oidcCertificates | ForEach-Object {
+        [Convert]::ToBase64String($_.RawData)
+    }
+)
+
+Update-AzLocalIdentityProvider -TlsTrustBundle $trustBundle -WhatIf
+Update-AzLocalIdentityProvider -TlsTrustBundle $trustBundle -Confirm -PassThru
+```
+
+::: moniker-end
+
+::: moniker range=">=azloc-2602"
 To secure your identity integration, pass these two parameters:
 
 - LdapsCertChainInfo
@@ -232,7 +334,8 @@ param (
 
 
 $portalURI = "https://portal.$domainFQDN"
-$armURI = "https://armmanagement.$domainFQDN/metadata/endpoints?api-version=2022-09-01"
+# For deployments prior to 2611 use armmanagement.$domainFQDN/metadata/endpoints?api-version=2022-09-01
+$armURI = "https://management.$domainFQDN/metadata/endpoints?api-version=2022-09-01"
  
 
 Add-Type -AssemblyName System.Net.Http
@@ -333,9 +436,8 @@ $AzLCerts = @(
   "his.$fqdn"
   "guestnotificationservice.$fqdn"
   "dp.appliances.$fqdn"
-  "armmanagement.$fqdn"
+  "armmanagement.$fqdn,management.$fqdn"
   "adminmanagement.$fqdn"
-  "management.$fqdn"
   "frontend.appliances.$fqdn"
   "graph.$fqdn"
   "dp.aszrp.$fqdn"
@@ -489,6 +591,334 @@ _continue_ = "DNS=$subject"
 }
 ```
 
+
+### Update-AzLocalIdentityProvider script
+```powershell
+#requires -Version 5.1
+#requires -Modules @{ ModuleName = 'Az.Accounts'; ModuleVersion = '5.5.1' }
+
+function Update-AzLocalIdentityProvider {
+    <#
+    .SYNOPSIS
+    Updates an existing ALDO external OIDC identity provider through Graph.
+    .DESCRIPTION
+    Standalone sample derived from Az.LocalIdentity. Uses the current Az context,
+    or DefaultProfile, and sends only explicitly supplied properties. Requires
+    Global Administrator or External Identity Provider Administrator in that tenant.
+    Omit Id when the tenant has exactly one provider. Discovery follows pagination;
+    zero or multiple providers cause an error without updating anything.
+    Arrays and claim mappings replace their existing values. MetadataUrl is immutable.
+    .PARAMETER Id
+    Optional provider object ID. Required when more than one provider exists.
+    .PARAMETER InputObject
+    Provider returned by this sample or Az.LocalIdentity, accepted from the pipeline.
+    Only its ID is used; update fields remain explicit parameters.
+    .PARAMETER DisplayName
+    Replacement friendly name.
+    .PARAMETER ClientId
+    Replacement external client/application ID, including correction of deployment input.
+    .PARAMETER Domains
+    Complete replacement array of routing domains.
+    .PARAMETER InboundClaimMapping
+    Replacement hashtable. Include userPrincipalNameClaim and every optional mapping
+    to retain: onPremisesImmutableIdClaim, displayName, givenName, surname, email.
+    .PARAMETER ClientAuthenticationMethod
+    client_secret or private_key_jwt. Switching to private_key_jwt removes the stored secret.
+    .PARAMETER ClientSecret
+    Replacement SecureString. Omit both authentication parameters to preserve credentials.
+    .PARAMETER ResponseType
+    Replacement OIDC response_type.
+    .PARAMETER ResponseMode
+    Replacement OIDC response_mode.
+    .PARAMETER Scope
+    Replacement external OIDC scopes.
+    .PARAMETER TlsTrustBundle
+    Complete replacement array of base64-encoded public DER CA certificates.
+    Omit to preserve trust; an empty array clears custom trust. Not file paths or PFX.
+    .PARAMETER EnableJitProvisioning
+    Explicit Boolean; false disables just-in-time provisioning.
+    .PARAMETER PassThru
+    Read and return the updated Graph object. A failed read reports that PATCH succeeded;
+    the update is never retried or rolled back. Write-only secrets are not returned.
+    .PARAMETER DefaultProfile
+    Optional Az context/profile; defaults to the active context. No subscription is required.
+    .OUTPUTS
+    Nothing by default; a provider object with PassThru. WhatIf never writes, but may
+    read the provider collection to resolve an omitted Id.
+    .EXAMPLE
+    Update-AzLocalIdentityProvider -ClientId $correctClientId
+    .EXAMPLE
+    Update-AzLocalIdentityProvider -TlsTrustBundle $certificates -WhatIf
+    .EXAMPLE
+    Update-AzLocalIdentityProvider -EnableJitProvisioning $false -PassThru
+    #>
+    [CmdletBinding(SupportsShouldProcess, DefaultParameterSetName = 'Id')]
+    param(
+        [Parameter(ParameterSetName = 'Id')]
+        [guid] $Id,
+        [Parameter(Mandatory, ValueFromPipeline, ParameterSetName = 'InputObject')]
+        [PSTypeName('Az.LocalIdentity.ExternalOidcIdentityProvider')]
+        [ValidateNotNull()]
+        [psobject] $InputObject,
+        [string] $DisplayName,
+        [string] $ClientId,
+        [string[]] $Domains,
+        [ValidateNotNull()]
+        [hashtable] $InboundClaimMapping,
+        [ValidateSet('private_key_jwt', 'client_secret')]
+        [string] $ClientAuthenticationMethod,
+        [ValidateNotNull()]
+        [securestring] $ClientSecret,
+        [AllowEmptyString()]
+        [string] $ResponseType,
+        [AllowEmptyString()]
+        [string] $ResponseMode,
+        [AllowEmptyString()]
+        [string] $Scope,
+        [AllowEmptyCollection()]
+        [string[]] $TlsTrustBundle,
+        [bool] $EnableJitProvisioning,
+        [switch] $PassThru,
+        [Microsoft.Azure.Commands.Common.Authentication.Abstractions.Core.IAzureContextContainer] $DefaultProfile
+    )
+    process {
+        $body = @{}
+        foreach ($name in @('DisplayName', 'ClientId', 'Domains', 'ResponseType',
+                'ResponseMode', 'Scope', 'TlsTrustBundle', 'EnableJitProvisioning')) {
+            if ($PSBoundParameters.ContainsKey($name)) {
+                $body[$name.Substring(0, 1).ToLowerInvariant() + $name.Substring(1)] = $PSBoundParameters[$name]
+            }
+        }
+        if ($PSBoundParameters.ContainsKey('InboundClaimMapping')) {
+            $body.inboundClaimMapping = @{}
+            $claimNames = @('userPrincipalNameClaim', 'onPremisesImmutableIdClaim',
+                'displayName', 'givenName', 'surname', 'email')
+            foreach ($key in $InboundClaimMapping.Keys) {
+                $canonicalName = $claimNames | Where-Object { $_ -ieq $key }
+                if (-not $canonicalName) {
+                    throw "Unknown inbound claim mapping '$key'."
+                }
+                $value = $InboundClaimMapping[$key]
+                if ($null -ne $value) {
+                    if ($value -isnot [string]) {
+                        throw "Inbound claim mapping '$key' must be a string."
+                    }
+                    $body.inboundClaimMapping[$canonicalName] = $value
+                }
+            }
+            if ([string]::IsNullOrWhiteSpace($body.inboundClaimMapping.userPrincipalNameClaim)) {
+                throw 'InboundClaimMapping must include a nonempty userPrincipalNameClaim.'
+            }
+        }
+        if ($PSBoundParameters.ContainsKey('ClientAuthenticationMethod') -or
+            $PSBoundParameters.ContainsKey('ClientSecret')) {
+            $body.clientAuthentication = @{}
+            if ($PSBoundParameters.ContainsKey('ClientAuthenticationMethod')) {
+                $body.clientAuthentication.method = $ClientAuthenticationMethod
+            }
+        }
+        if ($body.Count -eq 0) {
+            throw 'Supply at least one identity provider property to update.'
+        }
+
+        $contextParameters = @{ ErrorAction = 'Stop' }
+        if ($null -ne $DefaultProfile) {
+            $contextParameters.DefaultProfile = $DefaultProfile
+        }
+        $context = Get-AzContext @contextParameters
+        if ($null -eq $context -or $null -eq $context.Account -or
+            [string]::IsNullOrWhiteSpace($context.Tenant.Id)) {
+            throw 'Connect to the intended ALDO directory tenant with Connect-AzAccount first.'
+        }
+        $graph = $null
+        $audience = $null
+        if (-not [uri]::TryCreate($context.Environment.GraphUrl, [UriKind]::Absolute, [ref] $graph) -or
+            $graph.Scheme -ne 'https' -or $graph.UserInfo -or $graph.Query -or $graph.Fragment -or
+            -not [uri]::TryCreate($context.Environment.GraphEndpointResourceId, [UriKind]::Absolute, [ref] $audience) -or
+            $audience.UserInfo -or $audience.Fragment) {
+            throw 'The selected Az environment must have an HTTPS Graph base URL and the exact Graph audience.'
+        }
+        $collectionUri = [uri] ($graph.AbsoluteUri.TrimEnd('/') + '/v1.0/identityProviders')
+        $secret = $null
+
+        function Protect-GraphText([string] $Text) {
+            if ($secret) {
+                $Text = $Text.Replace($secret, '[REDACTED]')
+                $escaped = ConvertTo-Json -InputObject $secret -Compress
+                $Text = $Text.Replace($escaped.Substring(1, $escaped.Length - 2), '[REDACTED]')
+                $Text = $Text.Replace([uri]::EscapeDataString($secret), '[REDACTED]')
+            }
+            $Text = [regex]::Replace($Text,
+                '(?i)("(?:clientSecret|client_secret|secretText|password|access_token|refresh_token|id_token|authorization)"\s*:\s*)"(?:\\.|[^"\\])*"',
+                '$1"[REDACTED]"')
+            return [regex]::Replace($Text, '(?i)\bBearer\s+[A-Za-z0-9._~+/-]+=*', 'Bearer [REDACTED]')
+        }
+
+        function Invoke-ProviderRequest([uri] $Uri, [string] $Method, [string] $Payload) {
+            $request = @{
+                Uri = $Uri
+                ResourceId = $context.Environment.GraphEndpointResourceId
+                DefaultProfile = $context
+                Method = $Method
+                ErrorAction = 'Stop'
+                Debug = $false
+                Verbose = $false
+                WhatIf = $false
+                Confirm = $false
+            }
+            if ($Method -eq 'PATCH') {
+                $request.Payload = $Payload
+            }
+            try {
+                $response = Invoke-AzRestMethod @request
+            }
+            catch {
+                $detail = if ($_.ErrorDetails.Message) { $_.ErrorDetails.Message } else { $_.Exception.Message }
+                throw [InvalidOperationException]::new("Graph $Method failed: $(Protect-GraphText $detail)")
+            }
+            finally {
+                $request.Remove('Payload')
+            }
+            $expectedStatus = if ($Method -eq 'PATCH') { 204 } else { 200 }
+            if ($null -eq $response -or [int] $response.StatusCode -ne $expectedStatus) {
+                $exception = [InvalidOperationException]::new(
+                    "Graph $Method returned HTTP $($response.StatusCode): $(Protect-GraphText ([string] $response.Content))")
+                $exception.Data['StatusCode'] = [int] $response.StatusCode
+                throw $exception
+            }
+            if ($Method -eq 'GET') {
+                try {
+                    return ConvertFrom-Json -InputObject $response.Content -ErrorAction Stop
+                }
+                catch {
+                    throw 'Graph returned invalid JSON.'
+                }
+            }
+        }
+
+        $targetId = [guid]::Empty
+        if ($PSCmdlet.ParameterSetName -eq 'InputObject') {
+            if (-not [guid]::TryParse([string] $InputObject.id, [ref] $targetId) -or $targetId -eq [guid]::Empty) {
+                throw 'InputObject must have a valid, nonempty identity provider ID.'
+            }
+        }
+        elseif ($PSBoundParameters.ContainsKey('Id')) {
+            if ($Id -eq [guid]::Empty) {
+                throw 'Id must be a nonempty identity provider ID.'
+            }
+            $targetId = $Id
+        }
+        else {
+            $uri = [uri] ($collectionUri.AbsoluteUri + '?$select=id,displayName&$top=2')
+            $visited = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+            $providers = [Collections.Generic.List[guid]]::new()
+            do {
+                if (-not $visited.Add($uri.AbsoluteUri)) {
+                    throw 'Graph returned a repeated paging link; no provider was updated.'
+                }
+                $page = Invoke-ProviderRequest -Uri $uri -Method GET
+                if ($null -eq $page -or $page.value -isnot [array]) {
+                    throw 'Graph did not return a provider collection with a value array.'
+                }
+                foreach ($provider in $page.value) {
+                    $providerId = [guid]::Empty
+                    if (-not [guid]::TryParse([string] $provider.id, [ref] $providerId) -or $providerId -eq [guid]::Empty) {
+                        throw 'Graph returned a provider without a valid ID; no provider was updated.'
+                    }
+                    $providers.Add($providerId)
+                    if ($providers.Count -gt 1) {
+                        throw "Multiple identity providers exist in this tenant. Specify -Id explicitly. Returned IDs include: $($providers -join ', ')."
+                    }
+                }
+                $next = $page.'@odata.nextLink'
+                if ($null -eq $next) {
+                    break
+                }
+                if ($next -isnot [string] -or [string]::IsNullOrWhiteSpace($next)) {
+                    throw 'Graph returned an invalid paging link; no provider was updated.'
+                }
+                $uri = [uri]::new($uri, $next)
+                if ($uri.Scheme -ne $collectionUri.Scheme -or $uri.Authority -ne $collectionUri.Authority -or
+                    $uri.AbsolutePath -cne $collectionUri.AbsolutePath -or $uri.UserInfo -or $uri.Fragment) {
+                    throw 'Graph paging left the selected identityProviders collection; no provider was updated.'
+                }
+            } while ($true)
+            if ($providers.Count -eq 0) {
+                throw 'No identity provider exists in the selected tenant. This cmdlet updates an existing provider; it does not create one.'
+            }
+            $targetId = $providers[0]
+        }
+
+        $target = "$targetId in tenant $($context.Tenant.Id), environment $($context.Environment.Name)"
+        if ($PSCmdlet.ShouldProcess($target, 'Update identity provider')) {
+            $resourceUri = [uri] ($collectionUri.AbsoluteUri + '/' + $targetId.ToString('D'))
+            $payload = $null
+            try {
+                if ($PSBoundParameters.ContainsKey('ClientSecret')) {
+                    $pointer = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($ClientSecret)
+                    try {
+                        $secret = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($pointer)
+                        $body.clientAuthentication.clientSecret = $secret
+                    }
+                    finally {
+                        [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($pointer)
+                    }
+                }
+                $payload = ConvertTo-Json -InputObject $body -Depth 10 -Compress -WarningAction Stop -ErrorAction Stop
+                Invoke-ProviderRequest -Uri $resourceUri -Method PATCH -Payload $payload
+                if ($PassThru) {
+                    try {
+                        $updated = Invoke-ProviderRequest -Uri $resourceUri -Method GET
+                        if ($null -eq $updated -or $updated.id -ne $targetId.ToString('D')) {
+                            throw 'Graph did not return the updated provider.'
+                        }
+                        $updated.PSObject.Properties.Remove('clientSecret')
+                        if ($null -ne $updated.clientAuthentication) {
+                            $updated.clientAuthentication.PSObject.Properties.Remove('clientSecret')
+                        }
+                        $updated.PSObject.TypeNames.Insert(0, 'Az.LocalIdentity.ExternalOidcIdentityProvider')
+                        $updated
+                    }
+                    catch {
+                        $exception = [InvalidOperationException]::new(
+                            "Update succeeded for '$targetId', but reading it back failed. It was not rolled back or retried. $(Protect-GraphText $_.Exception.Message)")
+                        $exception.Data['ResourceId'] = $targetId.ToString('D')
+                        $exception.Data['UpdateSucceeded'] = $true
+                        throw $exception
+                    }
+                }
+            }
+            finally {
+                $payload = $null
+                $secret = $null
+                if ($body.ContainsKey('clientAuthentication')) {
+                    $body.clientAuthentication.Remove('clientSecret')
+                }
+            }
+        }
+    }
+}
+```
+
+### Create automation account post deployment
+```powershell
+# Create an automation account for recovery (post deployment)
+$managementContext = Get-ApplianceClientContext
+$automationCert = Get-Item `
+    'Cert:\CurrentUser\My\<automation-certificate-thumbprint>'
+
+if (-not $automationCert.HasPrivateKey) {
+    throw 'The matching private key is required for Azure PowerShell authentication.'
+}
+
+$config = New-AppliancePartialExternalIdentityConfiguration `
+    -AutomationCertificate $automationCert
+
+Update-ApplianceExternalIdentityConfiguration `
+    -DisconnectedOperationsClientContext $managementContext `
+    -Config $config
+
+```
 ## Related content
 
 - [Plan hardware for Azure local with disconnected operations](disconnected-operations-overview.md#eligibility-criteria).

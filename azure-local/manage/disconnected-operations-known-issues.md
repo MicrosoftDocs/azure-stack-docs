@@ -13,6 +13,12 @@ ai-usage: ai-assisted
 This article identifies critical known issues and their workarounds in disconnected operations for Azure Local.
 
 These release notes are updated continuously to include critical issues and required workarounds. Review this information carefully before you deploy disconnected operations for Azure Local.
+::: moniker range="=azloc-2611"
+## Known issues for version 2611
+- In the 2611 release, the previous subscription ownership-recovery API is unavailable and its replacement elevation flow isn't enabled. If a subscription owner is no longer available and no remaining principal has permission to assign a new owner, you can't use the previous self-service recovery procedure. 
+
+::: moniker-end
+
 
 ::: moniker range="=azloc-2609"
 ## Known issues for version 2609

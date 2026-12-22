@@ -37,8 +37,8 @@ To add your private cloud, run the following command:
 ```powershell
 $applianceCloudName = "azure.local"
 $applianceFQDN = "aldo.cloud.private"
-
-$AdminManagementEndPointUri = "https://armmanagement.$($applianceFQDN)/"
+# prior to 2611 use https://armmanagement.$($applianceFQDN)/
+$AdminManagementEndPointUri = "https://management.$($applianceFQDN)/"
 $DirectoryTenantId = "<Tenant ID>"
 
 #retrieve ALDO endpoints
@@ -77,7 +77,7 @@ Here's a sample output:
 | AzureChinaCloud   | https://management.chinacloudapi.cn/            | https://login.chinacloudapi.cn/         |
 | AzureCloud        | https://management.azure.com/                   | https://login.microsoftonline.com       |
 | AzureUSGovernment | https://management.usgovcloudapi.net/           | https://login.microsoftonline.us/       |
-| azure.local       | https://armmanagement.aldo.cloud.private/ | https://login.aldo.cloud.private/ |
+| azure.local       | https://management.aldo.cloud.private/ | https://login.aldo.cloud.private/ |
 ```
 
 ## Sign in to your private cloud (using device authentication)
