@@ -102,6 +102,7 @@ After you finish the initial setup, the system synchronizes groups with group me
 
 Use this checklist to plan your identity integration with disconnected operations.
 
+- Certificate trust to the identity store
 - Identify IP addresses or a fully qualified domain name (FQDN) for the:  
   - LDAP endpoint (Active Directory)  
   - Login endpoint (AD FS/OIDC)  
@@ -398,6 +399,314 @@ To enable the IDPInitiated Signon test page, follow these steps:
 
 1. Sign in by using your operator account to confirm that ADFS functionality.  
 
+
+### Update-AzLocalIdentityProvider script
+```powershell
+#requires -Version 5.1
+#requires -Modules @{ ModuleName = 'Az.Accounts'; ModuleVersion = '5.5.1' }
+
+function Update-AzLocalIdentityProvider {
+    <#
+    .SYNOPSIS
+    Updates an existing ALDO external OIDC identity provider through Graph.
+    .DESCRIPTION
+    Standalone sample derived from Az.LocalIdentity. Uses the current Az context,
+    or DefaultProfile, and sends only explicitly supplied properties. Requires
+    Global Administrator or External Identity Provider Administrator in that tenant.
+    Omit Id when the tenant has exactly one provider. Discovery follows pagination;
+    zero or multiple providers cause an error without updating anything.
+    Arrays and claim mappings replace their existing values. MetadataUrl is immutable.
+    .PARAMETER Id
+    Optional provider object ID. Required when more than one provider exists.
+    .PARAMETER InputObject
+    Provider returned by this sample or Az.LocalIdentity, accepted from the pipeline.
+    Only its ID is used; update fields remain explicit parameters.
+    .PARAMETER DisplayName
+    Replacement friendly name.
+    .PARAMETER ClientId
+    Replacement external client/application ID, including correction of deployment input.
+    .PARAMETER Domains
+    Complete replacement array of routing domains.
+    .PARAMETER InboundClaimMapping
+    Replacement hashtable. Include userPrincipalNameClaim and every optional mapping
+    to retain: onPremisesImmutableIdClaim, displayName, givenName, surname, email.
+    .PARAMETER ClientAuthenticationMethod
+    client_secret or private_key_jwt. Switching to private_key_jwt removes the stored secret.
+    .PARAMETER ClientSecret
+    Replacement SecureString. Omit both authentication parameters to preserve credentials.
+    .PARAMETER ResponseType
+    Replacement OIDC response_type.
+    .PARAMETER ResponseMode
+    Replacement OIDC response_mode.
+    .PARAMETER Scope
+    Replacement external OIDC scopes.
+    .PARAMETER TlsTrustBundle
+    Complete replacement array of base64-encoded public DER CA certificates.
+    Omit to preserve trust; an empty array clears custom trust. Not file paths or PFX.
+    .PARAMETER EnableJitProvisioning
+    Explicit Boolean; false disables just-in-time provisioning.
+    .PARAMETER PassThru
+    Read and return the updated Graph object. A failed read reports that PATCH succeeded;
+    the update is never retried or rolled back. Write-only secrets are not returned.
+    .PARAMETER DefaultProfile
+    Optional Az context/profile; defaults to the active context. No subscription is required.
+    .OUTPUTS
+    Nothing by default; a provider object with PassThru. WhatIf never writes, but may
+    read the provider collection to resolve an omitted Id.
+    .EXAMPLE
+    Update-AzLocalIdentityProvider -ClientId $correctClientId
+    .EXAMPLE
+    Update-AzLocalIdentityProvider -TlsTrustBundle $certificates -WhatIf
+    .EXAMPLE
+    Update-AzLocalIdentityProvider -EnableJitProvisioning $false -PassThru
+    #>
+    [CmdletBinding(SupportsShouldProcess, DefaultParameterSetName = 'Id')]
+    param(
+        [Parameter(ParameterSetName = 'Id')]
+        [guid] $Id,
+        [Parameter(Mandatory, ValueFromPipeline, ParameterSetName = 'InputObject')]
+        [PSTypeName('Az.LocalIdentity.ExternalOidcIdentityProvider')]
+        [ValidateNotNull()]
+        [psobject] $InputObject,
+        [string] $DisplayName,
+        [string] $ClientId,
+        [string[]] $Domains,
+        [ValidateNotNull()]
+        [hashtable] $InboundClaimMapping,
+        [ValidateSet('private_key_jwt', 'client_secret')]
+        [string] $ClientAuthenticationMethod,
+        [ValidateNotNull()]
+        [securestring] $ClientSecret,
+        [AllowEmptyString()]
+        [string] $ResponseType,
+        [AllowEmptyString()]
+        [string] $ResponseMode,
+        [AllowEmptyString()]
+        [string] $Scope,
+        [AllowEmptyCollection()]
+        [string[]] $TlsTrustBundle,
+        [bool] $EnableJitProvisioning,
+        [switch] $PassThru,
+        [Microsoft.Azure.Commands.Common.Authentication.Abstractions.Core.IAzureContextContainer] $DefaultProfile
+    )
+    process {
+        $body = @{}
+        foreach ($name in @('DisplayName', 'ClientId', 'Domains', 'ResponseType',
+                'ResponseMode', 'Scope', 'TlsTrustBundle', 'EnableJitProvisioning')) {
+            if ($PSBoundParameters.ContainsKey($name)) {
+                $body[$name.Substring(0, 1).ToLowerInvariant() + $name.Substring(1)] = $PSBoundParameters[$name]
+            }
+        }
+        if ($PSBoundParameters.ContainsKey('InboundClaimMapping')) {
+            $body.inboundClaimMapping = @{}
+            $claimNames = @('userPrincipalNameClaim', 'onPremisesImmutableIdClaim',
+                'displayName', 'givenName', 'surname', 'email')
+            foreach ($key in $InboundClaimMapping.Keys) {
+                $canonicalName = $claimNames | Where-Object { $_ -ieq $key }
+                if (-not $canonicalName) {
+                    throw "Unknown inbound claim mapping '$key'."
+                }
+                $value = $InboundClaimMapping[$key]
+                if ($null -ne $value) {
+                    if ($value -isnot [string]) {
+                        throw "Inbound claim mapping '$key' must be a string."
+                    }
+                    $body.inboundClaimMapping[$canonicalName] = $value
+                }
+            }
+            if ([string]::IsNullOrWhiteSpace($body.inboundClaimMapping.userPrincipalNameClaim)) {
+                throw 'InboundClaimMapping must include a nonempty userPrincipalNameClaim.'
+            }
+        }
+        if ($PSBoundParameters.ContainsKey('ClientAuthenticationMethod') -or
+            $PSBoundParameters.ContainsKey('ClientSecret')) {
+            $body.clientAuthentication = @{}
+            if ($PSBoundParameters.ContainsKey('ClientAuthenticationMethod')) {
+                $body.clientAuthentication.method = $ClientAuthenticationMethod
+            }
+        }
+        if ($body.Count -eq 0) {
+            throw 'Supply at least one identity provider property to update.'
+        }
+
+        $contextParameters = @{ ErrorAction = 'Stop' }
+        if ($null -ne $DefaultProfile) {
+            $contextParameters.DefaultProfile = $DefaultProfile
+        }
+        $context = Get-AzContext @contextParameters
+        if ($null -eq $context -or $null -eq $context.Account -or
+            [string]::IsNullOrWhiteSpace($context.Tenant.Id)) {
+            throw 'Connect to the intended ALDO directory tenant with Connect-AzAccount first.'
+        }
+        $graph = $null
+        $audience = $null
+        if (-not [uri]::TryCreate($context.Environment.GraphUrl, [UriKind]::Absolute, [ref] $graph) -or
+            $graph.Scheme -ne 'https' -or $graph.UserInfo -or $graph.Query -or $graph.Fragment -or
+            -not [uri]::TryCreate($context.Environment.GraphEndpointResourceId, [UriKind]::Absolute, [ref] $audience) -or
+            $audience.UserInfo -or $audience.Fragment) {
+            throw 'The selected Az environment must have an HTTPS Graph base URL and the exact Graph audience.'
+        }
+        $collectionUri = [uri] ($graph.AbsoluteUri.TrimEnd('/') + '/v1.0/identityProviders')
+        $secret = $null
+
+        function Protect-GraphText([string] $Text) {
+            if ($secret) {
+                $Text = $Text.Replace($secret, '[REDACTED]')
+                $escaped = ConvertTo-Json -InputObject $secret -Compress
+                $Text = $Text.Replace($escaped.Substring(1, $escaped.Length - 2), '[REDACTED]')
+                $Text = $Text.Replace([uri]::EscapeDataString($secret), '[REDACTED]')
+            }
+            $Text = [regex]::Replace($Text,
+                '(?i)("(?:clientSecret|client_secret|secretText|password|access_token|refresh_token|id_token|authorization)"\s*:\s*)"(?:\\.|[^"\\])*"',
+                '$1"[REDACTED]"')
+            return [regex]::Replace($Text, '(?i)\bBearer\s+[A-Za-z0-9._~+/-]+=*', 'Bearer [REDACTED]')
+        }
+
+        function Invoke-ProviderRequest([uri] $Uri, [string] $Method, [string] $Payload) {
+            $request = @{
+                Uri = $Uri
+                ResourceId = $context.Environment.GraphEndpointResourceId
+                DefaultProfile = $context
+                Method = $Method
+                ErrorAction = 'Stop'
+                Debug = $false
+                Verbose = $false
+                WhatIf = $false
+                Confirm = $false
+            }
+            if ($Method -eq 'PATCH') {
+                $request.Payload = $Payload
+            }
+            try {
+                $response = Invoke-AzRestMethod @request
+            }
+            catch {
+                $detail = if ($_.ErrorDetails.Message) { $_.ErrorDetails.Message } else { $_.Exception.Message }
+                throw [InvalidOperationException]::new("Graph $Method failed: $(Protect-GraphText $detail)")
+            }
+            finally {
+                $request.Remove('Payload')
+            }
+            $expectedStatus = if ($Method -eq 'PATCH') { 204 } else { 200 }
+            if ($null -eq $response -or [int] $response.StatusCode -ne $expectedStatus) {
+                $exception = [InvalidOperationException]::new(
+                    "Graph $Method returned HTTP $($response.StatusCode): $(Protect-GraphText ([string] $response.Content))")
+                $exception.Data['StatusCode'] = [int] $response.StatusCode
+                throw $exception
+            }
+            if ($Method -eq 'GET') {
+                try {
+                    return ConvertFrom-Json -InputObject $response.Content -ErrorAction Stop
+                }
+                catch {
+                    throw 'Graph returned invalid JSON.'
+                }
+            }
+        }
+
+        $targetId = [guid]::Empty
+        if ($PSCmdlet.ParameterSetName -eq 'InputObject') {
+            if (-not [guid]::TryParse([string] $InputObject.id, [ref] $targetId) -or $targetId -eq [guid]::Empty) {
+                throw 'InputObject must have a valid, nonempty identity provider ID.'
+            }
+        }
+        elseif ($PSBoundParameters.ContainsKey('Id')) {
+            if ($Id -eq [guid]::Empty) {
+                throw 'Id must be a nonempty identity provider ID.'
+            }
+            $targetId = $Id
+        }
+        else {
+            $uri = [uri] ($collectionUri.AbsoluteUri + '?$select=id,displayName&$top=2')
+            $visited = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+            $providers = [Collections.Generic.List[guid]]::new()
+            do {
+                if (-not $visited.Add($uri.AbsoluteUri)) {
+                    throw 'Graph returned a repeated paging link; no provider was updated.'
+                }
+                $page = Invoke-ProviderRequest -Uri $uri -Method GET
+                if ($null -eq $page -or $page.value -isnot [array]) {
+                    throw 'Graph did not return a provider collection with a value array.'
+                }
+                foreach ($provider in $page.value) {
+                    $providerId = [guid]::Empty
+                    if (-not [guid]::TryParse([string] $provider.id, [ref] $providerId) -or $providerId -eq [guid]::Empty) {
+                        throw 'Graph returned a provider without a valid ID; no provider was updated.'
+                    }
+                    $providers.Add($providerId)
+                    if ($providers.Count -gt 1) {
+                        throw "Multiple identity providers exist in this tenant. Specify -Id explicitly. Returned IDs include: $($providers -join ', ')."
+                    }
+                }
+                $next = $page.'@odata.nextLink'
+                if ($null -eq $next) {
+                    break
+                }
+                if ($next -isnot [string] -or [string]::IsNullOrWhiteSpace($next)) {
+                    throw 'Graph returned an invalid paging link; no provider was updated.'
+                }
+                $uri = [uri]::new($uri, $next)
+                if ($uri.Scheme -ne $collectionUri.Scheme -or $uri.Authority -ne $collectionUri.Authority -or
+                    $uri.AbsolutePath -cne $collectionUri.AbsolutePath -or $uri.UserInfo -or $uri.Fragment) {
+                    throw 'Graph paging left the selected identityProviders collection; no provider was updated.'
+                }
+            } while ($true)
+            if ($providers.Count -eq 0) {
+                throw 'No identity provider exists in the selected tenant. This cmdlet updates an existing provider; it does not create one.'
+            }
+            $targetId = $providers[0]
+        }
+
+        $target = "$targetId in tenant $($context.Tenant.Id), environment $($context.Environment.Name)"
+        if ($PSCmdlet.ShouldProcess($target, 'Update identity provider')) {
+            $resourceUri = [uri] ($collectionUri.AbsoluteUri + '/' + $targetId.ToString('D'))
+            $payload = $null
+            try {
+                if ($PSBoundParameters.ContainsKey('ClientSecret')) {
+                    $pointer = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($ClientSecret)
+                    try {
+                        $secret = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($pointer)
+                        $body.clientAuthentication.clientSecret = $secret
+                    }
+                    finally {
+                        [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($pointer)
+                    }
+                }
+                $payload = ConvertTo-Json -InputObject $body -Depth 10 -Compress -WarningAction Stop -ErrorAction Stop
+                Invoke-ProviderRequest -Uri $resourceUri -Method PATCH -Payload $payload
+                if ($PassThru) {
+                    try {
+                        $updated = Invoke-ProviderRequest -Uri $resourceUri -Method GET
+                        if ($null -eq $updated -or $updated.id -ne $targetId.ToString('D')) {
+                            throw 'Graph did not return the updated provider.'
+                        }
+                        $updated.PSObject.Properties.Remove('clientSecret')
+                        if ($null -ne $updated.clientAuthentication) {
+                            $updated.clientAuthentication.PSObject.Properties.Remove('clientSecret')
+                        }
+                        $updated.PSObject.TypeNames.Insert(0, 'Az.LocalIdentity.ExternalOidcIdentityProvider')
+                        $updated
+                    }
+                    catch {
+                        $exception = [InvalidOperationException]::new(
+                            "Update succeeded for '$targetId', but reading it back failed. It was not rolled back or retried. $(Protect-GraphText $_.Exception.Message)")
+                        $exception.Data['ResourceId'] = $targetId.ToString('D')
+                        $exception.Data['UpdateSucceeded'] = $true
+                        throw $exception
+                    }
+                }
+            }
+            finally {
+                $payload = $null
+                $secret = $null
+                if ($body.ContainsKey('clientAuthentication')) {
+                    $body.clientAuthentication.Remove('clientSecret')
+                }
+            }
+        }
+    }
+}
+```
 ::: moniker-end
 
 ::: moniker range="<=azloc-2601"

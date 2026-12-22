@@ -2019,6 +2019,11 @@
       "source_path": "azure-local/small-form-factor/small-form-factor-subscription-setup.md",
       "redirect_url": "/azure/azure-local/small-form-factor/small-form-factor-prepare-to-deploy",
       "redirect_document_id": false
+    },
+    {
+      "source_path": "azure-local/manage/disconnected-operations-platform-expansion-packs.md",
+      "redirect_url": "/azure/azure-local/manage/disconnected-operations-platform-extension-packs",
+      "redirect_document_id": false
     }
   ]
 }

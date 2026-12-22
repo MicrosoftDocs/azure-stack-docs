@@ -92,13 +92,17 @@ Prepare your Azure Local machines for disconnected operations by completing thes
     Copy-Item \\fileserver\share\azurelocalcerts\publicroot.cer $applianceRootCertFile
     ```
 
-1. Copy to the **APPData/AzureLocal** folder and name it **azureLocalRootCert**. Use this information during the Arc appliance deployment.  
+1. Copy to the **APPData/AzureLocal** folder and name it **azureLocalRootCert**.
 
     ```powershell
     New-Item -ItemType Directory "$($env:APPDATA)\AzureLocal" -force
 
     Copy-Item $applianceRootCertFile "$($env:APPDATA)\AzureLocal\AzureLocalRootCert.cer"
+
     ```
+
+    > [!NOTE]
+    > During the Azure Local cluster deployment, this file is picked up and deployment fails if the file doesn't exist or isn't base64 encoded.
 
 1. On each node, import the public key into the local store:
 

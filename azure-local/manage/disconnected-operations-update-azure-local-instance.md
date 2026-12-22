@@ -17,7 +17,7 @@ This article describes how to identify, download, import, and install an eligibl
 ## Prerequisites
 
 - Before you download an update package, choose an Azure Local solution version that your installed disconnected operations control-plane version supports. The two versions don't need to match. For more information, see [Recommended update sequence and version compatibility](./disconnected-operations-plan-updates.md#recommended-update-sequence-and-version-compatibility).
-- You can't apply an Azure Local update with a higher major (monthly) version than the control plane version. For example, if you're on Azure Local disconnected operations version 2610.*, you can only apply platform expansion packs for 2610.* for your Azure Local clusters.
+- You can't apply an Azure Local update with a higher major (monthly) version than the control plane version. For example, if you're on Azure Local disconnected operations version 2610.*, you can only apply platform extension packs for 2610.* for your Azure Local clusters.
 - Before you apply your first solution update, run the following command in an elevated PowerShell session on each node of the target Azure Local instance to set the machine-level environment variable:
 
    ```powershell
@@ -103,7 +103,7 @@ Start-MonitoringActionplanInstanceToComplete -EceClient $eceClient -actionPlanIn
 
 ## Download, import, and install an update package
 
-Microsoft might release fixes for Azure Local after the monthly control plane release. Before you deploy or update an Azure Local instance, check for newer compatible Azure Local platform expansion packs. If one is available, [download and install the expansion pack](#download-and-install-an-azure-local-platform-expansion-pack) before you download the solution update from the local control plane.
+Microsoft might release fixes for Azure Local after the monthly control plane release. Before you deploy or update an Azure Local instance, check for newer compatible Azure Local platform extension packs. If one is available, [download and install the extension pack](#download-and-install-an-azure-local-platform-extension-pack) before you download the solution update from the local control plane.
 
 Follow these steps to download, import, and install a solution update package for your Azure Local instance running on disconnected operations.
 
@@ -179,19 +179,19 @@ Follow these steps to download, import, and install a solution update package fo
    Start-MonitoringActionplanInstanceToComplete -EceClient $eceClient -actionPlanInstanceID $actionPlanInstanceID
    ```
 
-## Download and install an Azure Local platform expansion pack
+## Download and install an Azure Local platform extension pack
 
-To update an Azure Local instance without updating the disconnected operations management cluster, download and install an Azure Local platform expansion pack through the local control plane. The expansion pack contains the artifacts required to update an Azure Local instance in a disconnected environment.
+To update an Azure Local instance without updating the disconnected operations management cluster, download and install an Azure Local platform extension pack through the local control plane. The extension pack contains the artifacts required to update an Azure Local instance in a disconnected environment.
 
 1. Sign in to the Azure portal.
 
-1. Open your disconnected operations resource, and select **Expansion packs**.
+1. Open your disconnected operations resource, and select **extension packs**.
 
 1. Review [Plan updates for Azure Local disconnected operations](./disconnected-operations-plan-updates.md) to choose a compatible update for your Azure Local instance. Then, select the appropriate `azure-local-platform` package version and download it.
 
-   :::image type="content" source="./media/disconnected-operations-update-azure-local-instance/expansion-packs-download-package.png" alt-text="Screenshot of the Azure portal Expansion packs page with an azure-local-platform package selected for download." lightbox="./media/disconnected-operations-update-azure-local-instance/expansion-packs-download-package.png":::
+   :::image type="content" source="./media/disconnected-operations-update-azure-local-instance/expansion-packs-download-package.png" alt-text="Screenshot of the Azure portal extension packs page with an azure-local-platform package selected for download." lightbox="./media/disconnected-operations-update-azure-local-instance/expansion-packs-download-package.png":::
 
-1. Install the expansion pack in your disconnected environment by following [Manage platform expansion packs for disconnected operations](./disconnected-operations-platform-expansion-packs.md).
+1. Install the extension pack in your disconnected environment by following [Manage platform extension packs for disconnected operations](./disconnected-operations-platform-expansion-packs.md).
 
 1. Update your Azure Local instance by following [Download, import, and install an update package](#download-import-and-install-an-update-package).
 
