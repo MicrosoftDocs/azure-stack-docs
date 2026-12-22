@@ -1,7 +1,7 @@
 ---
 title: Validated ISV Solutions for Azure Local Sovereign Cloud
 description: Azure Local validated ISV solutions span security, data, BCDR, and DevOps for Sovereign Private Cloud. Explore partners and confirm supported configurations.
-ms.date: 11/18/2026
+ms.date: 12/19/2026
 ms.topic: overview
 author: bandhand
 ms.author: badutta
@@ -29,14 +29,32 @@ That last point matters. Every validated solution comes with documented informat
 
 | | | | | | |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| [![Carbonite by OpenText logo with a blue double chevron to the left of the black Carbonite name.](media/azure-local-validated-isv-ecosystem/carbonite-logo-validated-isv.png)](#carbonite) | [![Cirrus Data logo, the name CirrusData in bold, italic, dark navy letters.](media/azure-local-validated-isv-ecosystem/cirrus-data-logo.png)](#cirrus-data) | [![CloudCasa by Catalogic logo with interlocking purple and green chevron shapes above blue text.](media/azure-local-validated-isv-ecosystem/cloudcasa-catalogic-logo.png)](#cloudcasa--catalogic) | [![Commvault logo with a purple hexagon framing a white cube icon above the blue Commvault name.](media/azure-local-validated-isv-ecosystem/commvault-logo.png)](#commvault) | [![Confluent logo with a blue circular burst icon and the tagline &quot;an IBM Company,&quot; shown as a validated ISV solution for Azure Local.](media/azure-local-validated-isv-ecosystem/confluent-ibm-company-logo.png)](#confluent-kafka) | [![EnterpriseDB (EDB) logo with a teal, green, and blue looped cloud symbol above the company name.](media/azure-local-validated-isv-ecosystem/enterprisedb-edb-logo.png)](#enterprisedb-edb) |
-| [![F5 logo, a red circle with white &quot;f5&quot; lettering, above the text &quot;F5 BIG-IP&quot; in blue.](media/azure-local-validated-isv-ecosystem/f5-big-ip-ve-logo.png)](#f5-big-ip) | [![F5 logo, a red circle with white &quot;f5&quot; lettering, above the label &quot;F5 EOB&quot; in blue text.](media/azure-local-validated-isv-ecosystem/f5-eob-logo.png)](#f5-eob) | [![Fortinet logo with a red grid icon above the company name in blue text.](media/azure-local-validated-isv-ecosystem/fortinet-logo-validated-isv-solution.png)](#fortinet) | [![IBM QRadar logo with the blue striped IBM wordmark above a green radar icon and the gray Radar name.](media/azure-local-validated-isv-ecosystem/ibm-qradar-logo.png)](#ibm-qradar) | [![Keycloak logo with a gray hexagon and blue angle-bracket shapes above the blue Keycloak wordmark.](media/azure-local-validated-isv-ecosystem/keycloak-logo-validated-isv-solution.png)](#keycloak) | [![LeoStream logo with a multicolored diamond icon in orange, green, cyan, and pink above blue text.](media/azure-local-validated-isv-ecosystem/leostream-logo.png)](#leostream) |
-| [![Mattermost logo with a black circular icon containing a teardrop shape above the black Mattermost name.](media/azure-local-validated-isv-ecosystem/mattermost-logo-globe-icon.png)](#mattermost) | [![MongoDB logo with a green leaf in a dark circle, shown as a validated ISV solution for Azure Local.](media/azure-local-validated-isv-ecosystem/mongodb-logo-validated-isv.png)](#mongodb) | [![Ping Identity logo with a red square to the left of the dark blue Ping Identity name.](media/azure-local-validated-isv-ecosystem/ping-identity-logo.png)](#ping-identity) | [![PostgreSQL logo with a blue elephant head above the PostgreSQL name in blue text.](media/azure-local-validated-isv-ecosystem/postgresql-elephant-logo.png)](#postgresql) | [![Qumulo logo with overlapping blue rounded squares above the company name.](media/azure-local-validated-isv-ecosystem/qumulo-logo-validated-isv-partner.png)](#qumulo) | [![RiverMeadow logo with a cluster of blue dots in varying sizes above the company name in dark blue text.](media/azure-local-validated-isv-ecosystem/rivermeadow-logo.png)](#rivermeadow) |
-| [![Rubrik logo with a ring of teal and blue diamond shapes above the Rubrik name, a validated ISV partner for Azure Local security.](media/azure-local-validated-isv-ecosystem/rubrik-logo.png)](#rubrik) | [![Splunk by Cisco logo with the black &quot;splunk>&quot; wordmark above the text &quot;by CISCO.&quot;](media/azure-local-validated-isv-ecosystem/splunk-cisco-logo.png)](#splunk) | [![Trellix logo with a black X and a blue-to-green gradient stroke above the company name in blue text.](media/azure-local-validated-isv-ecosystem/trellix-logo-security-isv.png)](#trellix) | [![Veeam logo with the white lowercase word veeam on a bright green angled banner.](media/azure-local-validated-isv-ecosystem/veeam-logo-green-square.png)](#veeam) | [![WSO2 logo with an orange heartbeat line inside an orange circle above blue &quot;WSO2&quot; text.](media/azure-local-validated-isv-ecosystem/wso2-company-logo.png)](#wso2) |  |
+| [<img src="media/azure-local-validated-isv-ecosystem/carbonite-logo-validated-isv.png" alt="Carbonite by OpenText logo with a blue double chevron to the left of the black Carbonite name." width="120">](#carbonite) | [<img src="media/azure-local-validated-isv-ecosystem/choreo-labs-horizontal-navy.png" alt="Choreo Labs logo" width="120">](#choreo-labs-formerly-wso2) | [<img src="media/azure-local-validated-isv-ecosystem/cirrus-data-logo.png" alt="Cirrus Data logo, the name CirrusData in bold, italic, dark navy letters." width="120">](#cirrus-data) | [<img src="media/azure-local-validated-isv-ecosystem/cloudcasa-catalogic-logo.png" alt="CloudCasa by Catalogic logo with interlocking purple and green chevron shapes above blue text." width="120">](#cloudcasa--catalogic) | [<img src="media/azure-local-validated-isv-ecosystem/commvault-logo.png" alt="Commvault logo with a purple hexagon framing a white cube icon above the blue Commvault name." width="120">](#commvault) | [<img src="media/azure-local-validated-isv-ecosystem/confluent-ibm-company-logo.png" alt="Confluent logo with a blue circular burst icon and the tagline &quot;an IBM Company,&quot; shown as a validated ISV solution for Azure Local." width="120">](#confluent-kafka) |
+| [<img src="media/azure-local-validated-isv-ecosystem/enterprisedb-edb-logo.png" alt="EnterpriseDB (EDB) logo with a teal, green, and blue looped cloud symbol above the company name." width="120">](#enterprisedb-edb) | [<img src="media/azure-local-validated-isv-ecosystem/f5-big-ip-ve-logo.png" alt="F5 logo, a red circle with white &quot;f5&quot; lettering, above the text &quot;F5 BIG-IP&quot; in blue." width="120">](#f5-big-ip) | [<img src="media/azure-local-validated-isv-ecosystem/f5-eob-logo.png" alt="F5 logo, a red circle with white &quot;f5&quot; lettering, above the label &quot;F5 EOB&quot; in blue text." width="120">](#f5-eob) | [<img src="media/azure-local-validated-isv-ecosystem/fortinet-logo-validated-isv-solution.png" alt="Fortinet logo with a red grid icon above the company name in blue text." width="120">](#fortinet) | [<img src="media/azure-local-validated-isv-ecosystem/ibm-qradar-logo.png" alt="IBM QRadar logo with the blue striped IBM wordmark above a green radar icon and the gray Radar name." width="120">](#ibm-qradar) | [<img src="media/azure-local-validated-isv-ecosystem/keycloak-logo-validated-isv-solution.png" alt="Keycloak logo with a gray hexagon and blue angle-bracket shapes above the blue Keycloak wordmark." width="120">](#keycloak) |
+| [<img src="media/azure-local-validated-isv-ecosystem/leostream-logo.png" alt="LeoStream logo with a multicolored diamond icon in orange, green, cyan, and pink above blue text." width="120">](#leostream) | [<img src="media/azure-local-validated-isv-ecosystem/mattermost-logo-globe-icon.png" alt="Mattermost logo with a black circular icon containing a teardrop shape above the black Mattermost name." width="120">](#mattermost) | [<img src="media/azure-local-validated-isv-ecosystem/mongodb-logo-validated-isv.png" alt="MongoDB logo with a green leaf in a dark circle, shown as a validated ISV solution for Azure Local." width="120">](#mongodb) | [<img src="media/azure-local-validated-isv-ecosystem/n8n-logo-black-accent.png" alt="n8n logo with a pink connected-node icon to the left of the black n8n wordmark." width="120">](#n8n) | [<img src="media/azure-local-validated-isv-ecosystem/ping-identity-logo.png" alt="Ping Identity logo with a red square to the left of the dark blue Ping Identity name." width="120">](#ping-identity) | [<img src="media/azure-local-validated-isv-ecosystem/postgresql-elephant-logo.png" alt="PostgreSQL logo with a blue elephant head above the PostgreSQL name in blue text." width="120">](#postgresql) |
+| [<img src="media/azure-local-validated-isv-ecosystem/qumulo-logo-validated-isv-partner.png" alt="Qumulo logo with overlapping blue rounded squares above the company name." width="120">](#qumulo) | [<img src="media/azure-local-validated-isv-ecosystem/rivermeadow-logo.png" alt="RiverMeadow logo with a cluster of blue dots in varying sizes above the company name in dark blue text." width="120">](#rivermeadow) | [<img src="media/azure-local-validated-isv-ecosystem/rubrik-logo.png" alt="Rubrik logo with a ring of teal and blue diamond shapes above the Rubrik name, a validated ISV partner for Azure Local security." width="120">](#rubrik) | [<img src="media/azure-local-validated-isv-ecosystem/splunk-cisco-logo.png" alt="Splunk by Cisco logo with the black &quot;splunk>&quot; wordmark above the text &quot;by CISCO.&quot;" width="120">](#splunk) | [<img src="media/azure-local-validated-isv-ecosystem/trellix-logo-security-isv.png" alt="Trellix logo with a black X and a blue-to-green gradient stroke above the company name in blue text." width="120">](#trellix) | [<img src="media/azure-local-validated-isv-ecosystem/veeam-logo-green-square.png" alt="Veeam logo with the white lowercase word veeam on a bright green angled banner." width="120">](#veeam) |
 
 ## Security and identity
 
 Security and identity partners help organizations control access to Azure Local workloads and protect them from threats. This category brings together identity and access management, including authentication, authorization, and single sign-on (SSO); security monitoring and security information and event management (SIEM); network security and application delivery; and endpoint protection for Azure Local hosts and workloads. Together, these solutions give operators visibility into infrastructure health and security events, keep authentication available for dependent applications, and help teams detect and contain incidents faster, which can shorten time-to-recovery. They strengthen the security posture and availability of Sovereign Private Cloud deployments, but they don't back up, replicate, or restore workloads. That role belongs to the Business Continuity and Migration category.
+
+### Choreo Labs (formerly WSO2)
+
+Choreo Labs is an open-source technology provider whose platform spans API management, integration, and identity and access management (IAM). Its flagship products include API Manager (API gateway, developer portal, and lifecycle management) and Identity Server (IAM and customer identity). Validated on Azure Local, Choreo Labs lets government and regulated organizations host identity-aware API management and IAM entirely within their own datacenter or edge site, supporting compliance requirements that keep sensitive traffic and identity data on-premises.
+
+Identity Server from Choreo Labs includes several capabilities that help secure hybrid, edge, and regulated deployments like Azure Local:
+
+- OpenID for Verifiable Credential Issuance (OID4VCI)
+- Client-Initiated Backchannel Authentication (CIBA) grant
+- OpenID Connect (OIDC) front-channel logout
+- Enhanced business-to-business (B2B) and multitenant support
+- Access control for noninteractive AI agents
+- Security Assertion Markup Language (SAML) support for API-based authentication
+- Operational hardening, including administrative APIs for enrolled user credentials, automatic certificate refresh for SAML identity providers, session lifetime enforcement, fraud detection through Sift integration, push notifications from multiple providers such as Amazon Simple Notification Service (SNS), and nonpersistent and encrypted ID tokens
+
+On Azure Local, organizations can use Identity Server from Choreo Labs to enforce identity-aware security, agent access governance, and modern authentication flows such as verifiable credentials and CIBA.
+
+*Website: https://choreolabs.com*
 
 ### F5 BIG-IP
 
@@ -72,13 +90,13 @@ Keycloak is an open-source identity and access management (IAM) solution that su
 
 ### Ping Identity
 
-At Ping Identity, we help organizations secure and manage digital identities across customers, employees, partners, and non-human entities. Whether securing millions of users, fighting fraud, simplifying third-party access, or enabling passwordless experiences, establishing trust in every digital moment shouldn't slow you down. Our enterprise identity platform is designed for scale, flexibility, and integration across cloud, hybrid, and on-prem environments. By using our Runtime Identity capabilities, Ping enables organizations to adopt AI and automation by continuously verifying identity, context, and intent at every interaction, helping secure and govern AI agents in real time.
+At Ping Identity, we help organizations secure and manage digital identities across customers, employees, partners, and non-human entities. Whether you're securing millions of users, fighting fraud, simplifying third-party access, or enabling passwordless experiences, establishing trust in every digital moment shouldn't slow you down. Our enterprise identity platform is designed for scale, flexibility, and integration across cloud, hybrid, and on-premises environments. By using our Runtime Identity capabilities, Ping enables organizations to adopt AI and automation by continuously verifying identity, context, and intent at every interaction, helping secure and govern AI agents in real time.
 
 *Website: https://www.pingidentity.com*
 
 ### Splunk
 
-Splunk is a leading platform for collecting, indexing, and analyzing machine-generated data in real time. On Azure Local, Splunk can ingest logs and metrics from the host cluster, virtual machines (VMs), and Arc-enabled resources to provide unified dashboards, alerting, and correlation searches. IT teams can detect performance degradation, security threats, or configuration drift early, which supports faster incident response and a stronger resiliency posture for VM workloads at the edge or in the datacenter.
+Splunk is a leading platform for collecting, indexing, and analyzing machine-generated data in real time. On Azure Local, Splunk can ingest logs and metrics from the host cluster, virtual machines (VMs), and Arc-enabled resources to provide unified dashboards, alerting, and correlation searches. IT teams can detect performance degradation, security threats, or configuration drift early, which supports faster incident response and a stronger resilience posture for VM workloads at the edge or in the datacenter.
 
 *Website: https://www.splunk.com*
 
@@ -87,24 +105,6 @@ Splunk is a leading platform for collecting, indexing, and analyzing machine-gen
 Trellix provides endpoint detection and response (EDR) and extended detection and response (XDR) capabilities that help security teams detect, investigate, and contain threats on hosts and workloads. Trellix is validated on Azure Local connected deployments, with the EDR agent installed on the Hyper-V layer of each host. This validation doesn't apply to Azure Local multi-rack deployments.
 
 *Website: https://www.trellix.com*
-
-### WSO2
-
-WSO2 is an open-source technology provider whose platform spans API management, integration, and identity and access management (IAM). Its flagship products include WSO2 API Manager (API gateway, developer portal, and lifecycle management) and WSO2 Identity Server (IAM and customer identity). Validated on Azure Local, WSO2 lets government and regulated organizations host identity-aware API management and IAM entirely within their own datacenter or edge site, supporting compliance requirements that keep sensitive traffic and identity data on-premises.
-
-WSO2 Identity Server includes several capabilities that help secure hybrid, edge, and regulated deployments like Azure Local:
-
-- OpenID for Verifiable Credential Issuance (OID4VCI)
-- Client-Initiated Backchannel Authentication (CIBA) grant
-- OpenID Connect (OIDC) front-channel logout
-- Enhanced business-to-business (B2B) and multitenant support
-- Access control for noninteractive AI agents
-- Security Assertion Markup Language (SAML) support for API-based authentication
-- Operational hardening, including administrative APIs for enrolled user credentials, automatic certificate refresh for SAML identity providers, session lifetime enforcement, fraud detection through Sift integration, push notifications from multiple providers such as Amazon Simple Notification Service (SNS), and nonpersistent and encrypted ID tokens
-
-On Azure Local, organizations can use WSO2 Identity Server to enforce identity-aware security, agent access governance, and modern authentication flows such as verifiable credentials and CIBA.
-
-*Website: https://wso2.com*
 
 ## Data streaming and AI
 
@@ -118,7 +118,7 @@ Confluent provides an enterprise-grade, fully managed distribution of Apache Kaf
 
 ### MongoDB
 
-MongoDB is a widely adopted NoSQL, document-oriented database used for modern, high-scale applications. Validation on Azure Local confirms that MongoDB replica sets and sharded clusters can be deployed on Azure Local virtual machines (VMs) with predictable performance and storage resiliency, giving customers the flexibility to run cloud-native, data-intensive applications close to where data is generated while maintaining the availability guarantees MongoDB is known for.
+MongoDB is a widely adopted NoSQL, document-oriented database used for modern, high-scale applications. Validation on Azure Local confirms that MongoDB replica sets and sharded clusters can be deployed on Azure Local virtual machines (VMs) with predictable performance and storage resiliency. You get the flexibility to run cloud-native, data-intensive applications close to where data is generated while maintaining the availability guarantees MongoDB is known for.
 
 *Website: https://www.mongodb.com*
 
@@ -176,7 +176,7 @@ Veeam is one of the most widely deployed backup and replication solutions for vi
 
 ## Application platform and DevOps
 
-Application platform and DevOps partners help organizations build, run, and collaborate on business-critical applications within their own infrastructure. This category covers relational databases and enterprise Postgres; secure team collaboration and communications; and remote workstation and desktop access. By using these application platform validations, organizations can keep application databases, sensitive communications, and high-performance desktops on-premises for regulatory, latency, or data-sovereignty reasons. These solutions aren't resiliency tools: the resiliency of these applications still depends on standard backup and high-availability (HA) practices.
+Application platform and DevOps partners help organizations build, run, and collaborate on business-critical applications within their own infrastructure. This category covers relational databases and enterprise Postgres; secure team collaboration and communications; remote workstation and desktop access; and AI workflow automation. By using these application platform validations, organizations can keep application databases, sensitive communications, high-performance desktops, and workflow data on-premises for regulatory, latency, or data-sovereignty reasons. These solutions aren't resiliency tools: the resiliency of these applications still depends on standard backup and high-availability (HA) practices.
 
 ### EnterpriseDB (EDB)
 
@@ -196,13 +196,19 @@ Mattermost is an open-source, self-hosted messaging and collaboration platform b
 
 *Website: https://mattermost.com*
 
+### n8n
+
+n8n is an AI workflow automation platform for building agents and multi-step workflows in a visual editor, with the option to switch to code when a step needs custom logic. It connects to hundreds of business applications through native integrations, any HTTP-based API, or the Model Context Protocol (MCP), and includes built-in controls such as human-in-the-loop approvals, AI guardrails, role-based access, SSO, and audit logs. Validated on Azure Local with n8n deployed on Azure Kubernetes Service (AKS) enabled by Azure Arc, it lets organizations self-host workflows and AI agents on their own infrastructure, keeping workflow data and execution history under local control for sovereign and regulated environments.
+
+*Website: https://n8n.io*
+
 ### PostgreSQL
 
 PostgreSQL is a widely adopted open-source relational database known for its reliability, standards compliance, and extensibility. It has a broad ecosystem of extensions that supports transactional, analytical, and geospatial workloads. By using the validation on Azure Local, PostgreSQL gives organizations an open-source relational database option for running data-tier workloads on local infrastructure, close to where data is generated, while keeping data under local control for sovereign, regulated, and edge deployments.
 
 *Website: https://www.postgresql.org*
 
-Together, these 23 validated ISV integrations demonstrate the breadth of the Azure Local partner ecosystem across four categories: security and identity, data streaming and AI, business continuity and migration, and application platform and DevOps. Only the Business Continuity & Migration category provides direct virtual machine (VM) resiliency capabilities. The other categories validate important supporting platforms that run on Azure Local and contribute indirectly to a well-managed, resilient environment without providing backup or recovery functionality themselves. Validation applies only to the specific capabilities and deployment configurations documented for each product.
+Together, these 24 validated ISV integrations demonstrate the breadth of the Azure Local partner ecosystem across four categories: security and identity, data streaming and AI, business continuity and migration, and application platform and DevOps. Only the Business Continuity & Migration category provides direct virtual machine (VM) resiliency capabilities. The other categories validate important supporting platforms that run on Azure Local and contribute indirectly to a well-managed, resilient environment without providing backup or recovery functionality themselves. Validation applies only to the specific capabilities and deployment configurations documented for each product.
 
 ## Next steps
 

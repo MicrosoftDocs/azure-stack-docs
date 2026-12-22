@@ -4,7 +4,7 @@ description: Learn how to set up disconnected operations for Azure Local. Create
 ms.topic: how-to
 author: scompton1045
 ms.author: scompton
-ms.date: 09/01/2026
+ms.date: 12/21/2026
 ms.reviewer: haraldfianbakken
 ai-usage: ai-assisted
 ms.subservice: hyperconverged
@@ -116,25 +116,25 @@ Make sure you have the ISO available to install on your Azure Local nodes.
 
 ### Review disconnected operations for Azure Local compatible versions
 
-| Disconnected Operations Milestone | Disconnected Operations Build | Azure Local Build |  TargetSolution Version |
-| ------ | ------------- | ---------------- |  --|
-| M1 | 6.1064663200.16860 | AzureLocal24H2.26100.1742.LCM.10.2411.2.3003 |
-| M2 | 7.1064837202.19761 | AzureLocal24H2.26100.1742.LCM.12.2506.0.3136 |
-| 2508 | 8.1064855627.20050 | AzureLocal24H2.26100.1742.LCM.12.2506.0.3136 |
-| 2509 | 9.1064929344.21347 | AzureLocal24H2.26100.1742.LCM.12.2508.0.3201 |
-| 2511 | 10.1064997818.22636 | AzureLocal24H2.26100.1742.LCM.12.2511.0.3038 |
-| 2512 | 10.1065058340.24001 | AzureLocal24H2.26100.1742.LCM.12.2512.0.3021 |
-| 2601 | 2601.1.24997 | AzureLocal24H2.26100.1742.LCM.12.2601.0.3137 |
-| 2602 | 2602.1.25411 | AzureLocal24H2.26100.1742.LCM.12.2602.0.3018 |
-| 2603 | 2603.1.25508 | AzureLocal24H2.26100.1742.LCM.12.2603.0.3012 |
-| 2604 | 2604.3.25706 | AzureLocal24H2.26100.32230.LCM.12.2604.2.3003 | 12.2604.1003.1005
-| 2605 | 2605.1.25825 | AzureLocal24H2.26100.32230.LCM.12.2605.1.3001 | 12.2605.1003.1003
+| Disconnected Operations Milestone | Disconnected Operations Build | Azure Local Build | TargetSolution Version |
+|--|--|--|--|
+| 2611 | 2611.1.26824 | AzureLocal24H2.26100.32230.LCM.12.2610.0.3098 | 12.2611.1004.10 |
+| 2610 | 2610.1.26525 | AzureLocal24H2.26100.32230.LCM.12.2610.0.3098 | 12.2610.1004.41 |
+| 2609 | 2609.1.26316 | AzureLocal24H2.26100.32230.LCM.12.2609.0.3009 | 12.2609.1003.7 |
+| 2608 | 2608.1.26197 | AzureLocal24H2.26100.32230.LCM.12.2608.0.3020 | 12.2608.1003.9 |
+| 2607 | 2607.1.26162 | AzureLocal24H2.26100.32230.LCM.12.2607.0.3096 | 12.2607.1003.73 |
 | 2606 | 2606.1.26063 | AzureLocal24H2.26100.32230.LCM.12.2606.0.3008 | 12.2606.1003.205 |
-| 2607 | 2607.1.26162| AzureLocal24H2.26100.32230.LCM.12.2607.0.3096 | 12.2607.1003.73 |
-| 2608 | 2608.1.26197 | AzureLocal24H2.26100.32230.LCM.12.2608.0.3020| 12.2608.1003.9 | 
-| 2609 | 2609.1.26316 | AzureLocal24H2.26100.32230.LCM.12.2609.0.3009| 12.2609.1003.7 | 
-| 2610 | 2610.1.26525 | AzureLocal24H2.26100.32230.LCM.12.2610.0.3098 | 12.2610.1004.41 | 
-
+| 2605 | 2605.1.25825 | AzureLocal24H2.26100.32230.LCM.12.2605.1.3001 | 12.2605.1003.1003 |
+| 2604 | 2604.3.25706 | AzureLocal24H2.26100.32230.LCM.12.2604.2.3003 | 12.2604.1003.1005 |
+| 2603 | 2603.1.25508 | AzureLocal24H2.26100.32230.LCM.12.2603.0.3012 |
+| 2602 | 2602.1.25411 | AzureLocal24H2.26100.32230.LCM.12.2602.0.3018 |
+| 2601 | 2601.1.24997 | AzureLocal24H2.26100.1742.LCM.12.2601.0.3137 |
+| 2512 | 10.1065058340.24001 | AzureLocal24H2.26100.1742.LCM.12.2512.0.3021 |
+| 2511 | 10.1064997818.22636 | AzureLocal24H2.26100.1742.LCM.12.2511.0.3038 |
+| 2509 | 9.1064929344.21347 | AzureLocal24H2.26100.1742.LCM.12.2508.0.3201 |
+| 2508 | 8.1064855627.20050 | AzureLocal24H2.26100.1742.LCM.12.2506.0.3136 |
+| M2 | 7.1064837202.19761 | AzureLocal24H2.26100.1742.LCM.12.2506.0.3136 |
+| M1 | 6.1064663200.16860 | AzureLocal24H2.26100.1742.LCM.10.2411.2.3003 |
 
 >[!NOTE]
 > For new deployments, ensure you have the matching Azure Local build with your Azure Local deployment.

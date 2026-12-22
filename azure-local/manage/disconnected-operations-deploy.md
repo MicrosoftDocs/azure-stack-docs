@@ -81,7 +81,7 @@ Here's a brief overview of the tools and processes you use during the deployment
 
 ## Deploy disconnected operations (control plane)
 
-Disconnected operations must be deployed on the first machine (seed node). Make sure you complete the following steps on every node in your management cluster. For more information, see [Prepare Azure Local machines](./disconnected-operations-prepare.md#prepare-azure-local-machines).
+Deploy disconnected operations on the first machine (seed node). Before deploying the control plane, complete the following steps on every node in your management cluster. For more information, see [Prepare Azure Local machines](./disconnected-operations-prepare.md#prepare-azure-local-machines).
 
 To prepare the first machine for the disconnected operations appliance, follow these steps:
 
@@ -495,6 +495,7 @@ To initialize each node, run this PowerShell script. Modify the variables necess
 
 | Azure Local disconnected operations | Target solution version |
 | --- | --- |
+| 2611 | 12.2611.1004.10 |
 | 2610 | 12.2610.1004.41 |
 | 2609 | 12.2609.1003.7 |
 | 2608 | 12.2608.1003.9 |
@@ -508,7 +509,7 @@ To initialize each node, run this PowerShell script. Modify the variables necess
 ::: moniker range=">=azloc-2602"
 
 > [!NOTE]
-> If your machines come preinstalled with an OEM image, follow the steps in [Handle preinstalled OEM images in disconnected operations](#handle-preinstalled-oem-images-in-disconnected-operations).
+> If your machines come preinstalled with an OEM image, follow the steps in [updating the azure local image during bootstrap](#updating-the-azure-local-image-during-bootstrap).
 
 ::: moniker-end
 
@@ -553,16 +554,39 @@ Invoke-AzStackHciArcInitialization -SubscriptionID $subscription.Id -TenantID $s
 
 ::: moniker range=">=azloc-2602"
 
-## Handle preinstalled OEM images in disconnected operations
+## Updating the Azure Local image during bootstrap
 
 ### Prerequisites
+- Install the latest supported platform extension pack for the Azure Local platform on disconnected operations.
+- Download the platform package by using the following script or by downloading the correct **CombinedSolutionBundle** through [offline update](../update/import-discover-updates-offline-23h2.md) and extracting the platform package.
+- Use the following URL to download the Solution Update bundle directly from the disconnected operations endpoint.
 
-- On a connected machine, [download the bootstrap package](https://aka.ms/BootstrapBundle).
+    ```powershell
+    $release = '2611' # Replace this with latest version you are looking for.
+    $fqdn = 'aldo.cloud.private'
+    $workingDir = 'C:\zerodayupdate'   # change to your preferred folder
 
+    $uri = "https://edgeartifacts.blob.$($fqdn)/clouddeployment/Download-SolutionUpdate_$release.ps1"
+    # Make sure the working directory exists
+    New-Item -Path $workingDir -ItemType Directory -Force | Out-Null
+    # --- Download the script locally ---
+    $scriptPath = Join-Path $env:TEMP "Download-SolutionUpdate_$release.ps1"
+    Invoke-WebRequest -Uri $uri -OutFile $scriptPath -UseBasicParsing
+
+    # --- Remove the "downloaded from internet" block ---
+    Unblock-File -Path $scriptPath
+
+    # run script to download 
+    & $scriptPath -ALDO_FQDN $fqdn -WorkingDirectory $workingDir
+    ```
+
+- *Alternatively, copy the platform ZIP from the download Solution Update folder to a local directory on every Azure Local cluster node.
 
 ### Update the bootstrap service
 
 If you're using an OEM image prior to 2610, update the bootstrap service. ***Skip this section if you're using an image build with 2610 or newer.***
+
+1. [Download the bootstrap package](https://aka.ms/BootstrapBundle) on a connected machine.
 
 1. Copy and extract the **BootstrapBundle.zip** file. This bundle includes:
 
@@ -582,13 +606,17 @@ If you're using an OEM image prior to 2610, update the bootstrap service. ***Ski
     :::image type="content" source="./media/disconnected-operations-deploy/boot-strap-service-update.png" alt-text="Screenshot showing the bootstrap service update." lightbox=" ./media/disconnected-operations-deploy/boot-strap-service-update.png":::
 
 1. Stop the bootstrap service.
-```powershell
-stop-service *bootstrap*
-```
+
+    ```powershell
+    stop-service *bootstrap*
+    ```
+
 1. Verify services are stopped.
-```powershell
-Get-Service *bootstrap*
-```
+
+    ```powershell
+    Get-Service *bootstrap*
+    ```
+
 1. Modify the bootstrap configuration file.
 
     Edit the following file: `C:\Windows\System32\Bootstrap\content_10.3342.1.3008\Microsoft.Azure.Edge.Bootstrap.ManagementService\windows.mae.config.json`.
@@ -598,23 +626,25 @@ Get-Service *bootstrap*
     - Save the file.
 
 1. Start the bootstrap service.
-```powershell
-start-service *bootstrap*
-```
-1. Verify services are running.
-```powershell
-Get-Service *bootstrap*
-```
 
+    ```powershell
+    start-service *bootstrap*
+    ```
+
+1. Verify services are running.
+
+    ```powershell
+    Get-Service *bootstrap*
+    ```
 
 ### Initialize Azure Arc
-1. Extract **CombinedSolutionBundle.zip** to **c:\temp**.
-1. Copy **Platform.zip** from **C:\temp\Platform** to the **C:\zerodayupdate** directory on each node. Use the name that includes the version for the zip file. For example, **Platform.12.2606.0.3008.zip**.
+1. Copy **Platform.zip** that you downloaded earlier to a directory such as **C:\zerodayupdate** on each node. Use a name for the zip file that includes the version. For example, **Platform.12.2606.0.3008.zip**.
 
 1. On each node, run the `Invoke-AzStackHciArcInitialization` command:
     
     ```powershell
     $targetSolutionVersion = '12.2606.1003.205'     
+    $localPlatformPath = "C:\zerodayupdate\Platform.12.2606.0.3008.zip"
     # Initialize Azure Arc with ALDO-specific parameters
       Invoke-AzStackHciArcInitialization
       -TenantId $Tenant
@@ -624,7 +654,7 @@ Get-Service *bootstrap*
     # cloud must be set to `Azure.local` for disconnected operations
       -Cloud "Azure.local" 
       -TargetSolutionVersion $targetSolutionVersion
-      -LocalPlatformPackagePath "C:\zerodayupdate\Platform.12.2606.0.3008.zip"
+      -LocalPlatformPackagePath $localPlatformPath
 	```
 
     > [!IMPORTANT]
@@ -655,7 +685,7 @@ For a code example, see [Known issues](./disconnected-operations-known-issues.md
 
 After you create the Key Vault, wait 5 minutes before you continue with the next portal deployment step.
 
-## Review Azure Local update platform expansion packs
+## Review Azure Local update platform extension packs
 
 In some cases - there might be security fixes or hotfixes to Azure Local that is shipped after the control plane monthly release. 
 Always review if there are newer Azure Local updates available that should be installed prior to deploying Azure Local instances.
@@ -663,9 +693,9 @@ Always review if there are newer Azure Local updates available that should be in
 Follow these steps:
 1. Access the Azure portal from a browser of your choice.
 1. Navigate to your Azure Local disconnected operations instance
-1. Navigate to Platform expansion packs
+1. Navigate to Platform extension packs.
 1. Look for the name 'azure-local-platform' and compatible with version matching your control plane version
-1. Download the expansion pack and install it using the steps in [Manage platform expansion packs for disconnected operations](../manage/disconnected-operations-platform-expansion-packs.md).  
+1. Download the extension pack and install it by using the steps in [Manage platform extension packs for disconnected operations](../manage/disconnected-operations-platform-expansion-packs.md).
 
 ## Deploy the management cluster (first Azure Local instance)
 
