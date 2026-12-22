@@ -5,7 +5,7 @@ author: scompton1045
 ms.author: scompton
 ms.topic: overview
 ms.reviewer: dandefolo
-ms.date: 07/12/2026
+ms.date: 12/22/2026
 ms.subservice: hyperconverged
 
 #customer intent: As a Senior Content Developer, I want provide customers with the highest level of content for the Solution Builder Extension so that customers gain knowledge and keep their Azure Local up to date in the most efficient way.
@@ -73,6 +73,8 @@ The following table provides the hardware update method for different hardware v
 | Lenovo | ThinkAgileMXPremier family servers:</br><br> ThinkAgile MX455 V3 Edge PR </br> ThinkAgile MX650 V3 PR | Solution Builder Extension | [ThinkAgileMXPremier Family SBE](https://pubs.lenovo.com/thinkagile-mx/mx_sbe) |
 | Lenovo | ThinkAgileMXStandard family servers:</br><br> ThinkAgile MX 455 V3 Edge IS </br> ThinkAgile MX 650 V3 IS </br> ThinkAgile MX 650 V3 CN </br> ThinkAgile MX 450 Edge IS </br> ThinkAgile MX 630 V3 IS </br> ThinkAgile MX 630 V3 CN  | Solution Builder Extension | [ThinkAgileMXStandard Family SBE](https://pubs.lenovo.com/thinkagile-mx/mx_sbe) |
 | Lenovo | Other Integrated Systems and Validated Nodes (not previously listed)  | [Windows Admin Center Extension](https://dev.azure.com/WindowsAdminCenter/Windows%20Admin%20Center%20Feed/_artifacts/feed/WAC/NuGet/lnvgy_sw_xclarity_integrator_for_wac/overview/4.5.1) | [Lenovo XClarity Integrator for Microsoft Windows Admin Center](https://dev.azure.com/WindowsAdminCenter/Windows%20Admin%20Center%20Feed/_artifacts/feed/WAC/NuGet/lnvgy_sw_xclarity_integrator_for_wac/overview/4.5.1) |
+| Pyramid Computer | Performance 1UAZ6<br/>Performance 2UAZ6 | Solution Builder Extension | [Pyramid Azure Local Quick Start Guide](https://downloads.pyramid-computer.com/download/quick-start-akhet-performance-2uaz6-1uaz6-de/) |
+
 
 ## Check for SBE installation
 
