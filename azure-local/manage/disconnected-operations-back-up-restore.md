@@ -34,7 +34,7 @@ Before you back up your system, complete these prerequisites:
 
 - **Server Message Block (SMB) share:** Provision an accessible SMB share as backup target from the Azure Local disconnected operations VM where system state backups are written.
 
-- **Encryption key:** Store the encryption certificate externally (*.cer* for backup) and provide it during the backup process. Use an Azure Key Vault in global Azure in the same subscription where the Azure Local with disconnected operations instance registration entry exists.
+- **Encryption certificate:** Provide the public certificate (`.cer`) when you configure a backup. Keep the matching private key for restores. Store the certificate and private key securely outside the appliance in an Azure Key Vault in global Azure in the same subscription as the disconnected operations instance registration. If you need a certificate, see [Create a self-signed backup encryption certificate](#create-a-self-signed-backup-encryption-certificate).
 
 - **Import backup module (required):** Before running any backup cmdlets, import the backup module from your Operations Module by using its full path:
 
@@ -42,6 +42,26 @@ Before you back up your system, complete these prerequisites:
   # Import the backup cmdlets from the Operations Module (use the full path on your system)
   Import-Module "<full path to Operations Module>\Azure.Local.Backup.psm1"
   ```
+
+## Create a self-signed backup encryption certificate
+
+The following example uses Windows PowerShell to create a self-signed RSA certificate for encryption in the current user's certificate store. It uses a descriptive subject, a 2,048-bit key, SHA-256, and a one-year validity period. Choose the subject and validity period to match your organization's certificate policy.
+
+```powershell
+$cert = New-SelfSignedCertificate -Type Custom -Subject 'CN=Azure Local Backup Encryption' `
+    -CertStoreLocation 'Cert:\CurrentUser\My' -KeyAlgorithm RSA -KeyLength 2048 `
+    -HashAlgorithm SHA256 -KeyUsage KeyEncipherment, DataEncipherment `
+    -KeyExportPolicy Exportable -NotAfter (Get-Date).AddYears(1)
+
+$cerPath = Join-Path (Get-Location).Path 'AzureLocalBackupEncryption.cer'
+Export-Certificate -Cert $cert -FilePath $cerPath
+$encryptionCertBase64 = [Convert]::ToBase64String([System.IO.File]::ReadAllBytes($cerPath))
+
+$pfxPassword = Read-Host -AsSecureString -Prompt 'Enter a password for the PFX'
+Export-PfxCertificate -Cert $cert -FilePath '.\AzureLocalBackupEncryption.pfx' -Password $pfxPassword
+```
+
+Pass `$encryptionCertBase64` to `-EncryptionCertBase64` when you configure a backup. The password-protected `.pfx` contains the private key. Store it securely outside the appliance, protect its password separately, and keep both for as long as you need to restore backups encrypted with this certificate. Don't use the `.pfx` to configure backups.
 
 ## Understand backup types
 
@@ -52,7 +72,7 @@ Azure Local with disconnected operations supports two types of backups:
 
 ## Configure backup access
 
-Before you configure or create backups, configure Azure CLI and the management endpoint client context.
+Before you configure or create backups, configure Azure CLI and the management endpoint client context. For CLI installation and setup instructions, see [Use Azure CLI for disconnected operations on Azure Local](disconnected-operations-cli.md).
 
 1. Open PowerShell as an administrator.
 1. Configure Azure CLI for Azure.Local, sign in, and set the operator subscription. Use the operator subscription ID listed after you sign in.
@@ -144,10 +164,10 @@ Remove-ApplianceBackupConfiguration -Name "nightly"
 
 ## Create an on-demand backup
 
-> [!NOTE]
-> On-demand backups that you trigger with `Start-ApplianceBackup` always use the **default** configuration. To write scheduled backups to a different destination, create a named configuration and reference it when you [create the schedule](#create-or-update-a-backup-schedule).
+> [!IMPORTANT]
+> A **default** backup configuration must exist before you run `Start-ApplianceBackup`. A named configuration doesn't satisfy this requirement. If the default configuration doesn't exist, [create it first](#create-or-update-the-default-configuration).
 
-An on-demand backup captures the disconnected operations control plane state and uses the default backup configuration. The backup operation runs in the background and returns a backup ID that you can use to monitor the operation.
+An on-demand backup captures the disconnected operations control plane state. The backup operation runs in the background and returns a backup ID that you can use to monitor the operation.
 
 To trigger and monitor an on-demand backup, follow these steps:
 
