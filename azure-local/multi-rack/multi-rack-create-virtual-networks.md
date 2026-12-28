@@ -161,7 +161,7 @@ Complete these steps in Azure CLI to configure a virtual network: 
       "tags": null,
       "type": "microsoft.azurestackhci/virtualnetworks"
     }
-    ```  
+    ```
     </details>
 
     Once the virtual network is created, you can create a subnet.
