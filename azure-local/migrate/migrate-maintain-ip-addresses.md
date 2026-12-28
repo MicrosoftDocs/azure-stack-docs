@@ -199,7 +199,7 @@ Follow these steps to set up static IP migration at scale on domain-joined VMs u
 
         ```azurepowershell
         -ExecutionPolicy Bypass -Command "Invoke-WebRequest -Uri [download link] -OutFile [path to static IP migration package] ; Expand-Archive Path [path to static IP migration package] -DestinationPath C:\StaticIp ; & C:\StaticIp\Prepare-MigratedVM.ps1 -StaticIPMigration
-        ```   
+        ```
     1. (Alternate) If you have a remote share hosting the .zip file, add the following arguments, replacing the parameters in brackets:
 
     ```azurepowershell
