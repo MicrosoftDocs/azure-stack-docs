@@ -24,7 +24,7 @@ This article explains how to update disconnected operations for Azure Local. Lea
 ::: moniker range=">=azloc-2611"
 
 > [!IMPORTANT]
-> When you update with `Start-ApplianceUpdate`, use the recommended `-EnableBackup` option to back up the control plane before the update and again after it succeeds. [Create the default backup configuration](disconnected-operations-back-up-restore.md#create-or-update-the-default-configuration) before using this option. For details, see [Back up before and after an update](#back-up-before-and-after-an-update).
+> When you update by using `Start-ApplianceUpdate`, use the recommended `-EnableBackup` option to back up the control plane before the update and again after it succeeds. [Create the default backup configuration](disconnected-operations-back-up-restore.md#create-or-update-the-default-configuration) before using this option. For details, see [Back up before and after an update](#back-up-before-and-after-an-update).
 
 ::: moniker-end
 
