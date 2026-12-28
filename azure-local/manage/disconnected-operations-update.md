@@ -19,6 +19,17 @@ This article explains how to update disconnected operations for Azure Local. Lea
 > [!NOTE]
 > You must update Azure Local disconnected operations regularly to stay supported. Establish an update routine as part of your production planning.
 
+::: moniker-end
+
+::: moniker range=">=azloc-2611"
+
+> [!IMPORTANT]
+> When you update by using `Start-ApplianceUpdate`, use the recommended `-EnableBackup` option to back up the control plane before the update and again after it succeeds. [Create the default backup configuration](disconnected-operations-back-up-restore.md#create-or-update-the-default-configuration) before using this option. For details, see [Back up before and after an update](#back-up-before-and-after-an-update).
+
+::: moniker-end
+
+::: moniker range=">=azloc-2602"
+
 ## Install Microsoft code signing certificate in air-gapped environments
 If you're running fully air-gapped, you must download and install the Microsoft Code Signing certificate before updates and deployments. 
 
