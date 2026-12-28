@@ -30,6 +30,18 @@ Multiple volumes from the SAN array can be presented as Cluster Shared Volumes (
 - **Flexibility**: Choose between Storage Spaces Direct or external SAN volumes per workload requirement.
 - **Enterprise performance**: Uses Fibre Channel-class bandwidth and latency for demanding workloads.
 
+## Choose a storage architecture
+
+Azure Local supports three storage architectures. Use the following table to compare them based on your operating model, existing storage, and workload requirements.
+
+| Consideration | Hyperconverged | Hyperconverged with external SAN (hybrid) | Disaggregated |
+|---|---|---|---|
+|Storage Architecture|Storage Spaces Direct |Storage Spaces Direct and SAN |SAN only |
+|Best for |Simple, integrated infrastructure managed as a single platform |Flexible workload placement across storage types |Modernizing a traditional three-tier architecture, or consolidating storage across workloads |
+|Scaling |Compute and storage typically scale together |External SAN expands the storage capacity of an existing cluster |Compute and storage scale independently, with support for clusters of more than 16 machines |
+|Existing SAN investments |Not used |Reused alongside Storage Spaces Direct |Reused as the only storage |
+|Typical use |Retail stores, branch offices, and back-office environments |Manufacturing and healthcare environments with mixed workload requirements |Enterprise datacenters and financial institutions with established SAN platforms |
+
 ## Supported configurations
 
 - Fibre Channel (FC) based SAN arrays
