@@ -29,13 +29,13 @@ For information about GPU-P limitations, see the [Limitations](./gpu-manage-via-
 
 - [Prepare GPUs for an Azure Local instance](./gpu-preparation.md).
 - Assign the following roles at the resource group or subscription scope, not just on the cluster:
-  
-  - **Azure Local Infrastructure Reader** to view GPUs, or **Azure Local Infrastructure Contributor** to manage them. See [Infrastructure RBAC roles](/azure/azure-local/manage/assign-infrastructure-rbac-roles.md).
-        
-  - **Azure Stack HCI VM Contributor** to assign GPUs to VMs or remove GPU assignments. See [VM RBAC roles](/azure/azure-local/manage/assign-vm-rbac-roles.md).
-              
-    After assigning the required roles, wait approximately 15 minutes before using GPU management. During this period, role assignments might not have taken effect, and GPU management operations might return inconsistent results.
+
+  - **Azure Local Infrastructure Reader** to view GPUs, or **Azure Local Infrastructure Contributor** to manage them. See [Infrastructure RBAC roles](/azure/role-based-access-control/built-in-roles).
     
+  - **Azure Stack HCI VM Contributor** to assign GPUs to VMs or remove GPU assignments. See [VM RBAC roles](/azure/azure-local/manage/assign-vm-rbac-roles).
+  
+      After assigning the required roles, wait approximately 15 minutes before using GPU management. During this period, role assignments might not have taken effect, and GPU management operations might return inconsistent results.
+
 - A machine with a supported GPU model. For more information, see [Supported GPU models](./gpu-preparation.md#supported-gpu-models).
 - The GPU APIs support only edge machines. Starting with Azure Local 2611, edge machine resources are created automatically. For earlier releases, run the [Edge machine creation script](https://github.com/Azure-Samples/AzureLocal/tree/main/GpuFabricManagement/EdgeMachineCreationScript) before proceeding.
 - Run the `Sync-AzureStackHci` cmdlet on one of the cluster nodes to ensure that GPU capabilities appear on the cluster.
@@ -170,7 +170,7 @@ The GPU prerequisites might be incomplete.
 
 Verify that you completed all GPU prerequisites, including installing the required drivers and disabling and dismounting the GPUs. For more information, see [Prepare GPUs for Azure Local](./gpu-preparation.md).
 
-### Partition configuration fails
+### Partition configuration blocked
 
 **Possible causes**
 
